@@ -5,29 +5,25 @@ There are several ways to set mouse cursor:
 2. Using NSCursor class methods that returns standard cursors.
 3. Using NSCursor and providing image to it.
 
-Method 1 is used by X11 applications like WindowMaker to set cursor image for
+Method #1 is used by X11 applications like WindowMaker to set cursor image for
 specific operation.
-Method 2 used by AppKit applications that doesn't have its own cursors and want to
+Method #2 is used by AppKit applications that doesn't have its own cursors and want to
 use standard ones.
-Method 3 used by AppKit applications that have its own cursors and want to set
+Method #3 is used by AppKit applications that have its own cursors and want to set
 cursors for specific actions.
 
-In general, X11 and Xcursor extension have no rules for using mouse cursors.
-This document was written to define those rules for NEXTSPACE applications.
+In general, X11 and Xcursor extension have no rules for naming and using mouse cursors.
+This document was written to gather information about mouse cursor in various aspects and define some rules for NEXTSPACE applications.
 
 For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
 
 ** Resize cursors
-resize*Cursor: - T-shaped cursor with arrow. These types of cursor are
-designed to use inside applications (resizing NSSplitView, resizing columns in
-NSTableView etc.).
+AppKit (and GNUstep GUI) has NSCursor's methods resize*Cursor: - T-shaped cursor with arrow. These types of cursor are
+designed to use inside applications (resizing NSSplitView, resizing columns in NSTableView etc.).
 
-These cursors has names prefixed with "sb_" (sb_down_arrow, sb_up_arrow,
-sb_right_arrow, sb_left_arrow, sb_h_double_arrow, sb_v_double_arrow) inside
-Xorg themes directory.
+These cursors has names prefixed with "sb_" (sb_down_arrow, sb_up_arrow, sb_right_arrow, sb_left_arrow, sb_h_double_arrow, sb_v_double_arrow) inside Xorg themes directory.
 
-Workspace use it's own resizing cursors. These cursors are plain-shaped arrows
-(without perpendicular lines to arrow plane).
+Workspace use it's own resizing cursors. These cursors are plain-shaped arrows (without perpendicular lines to arrow plane).
 
 ** Drag and Drop
 Move operation cursor - green arrow. Recoloured version of arrow cursor
@@ -62,7 +58,7 @@ replaced application menu) should change cursor image on mouse enter.
 ** Summary of mouse cursors
 |                                           | Adwaita             | NSCursor method            | WindowMaker setting       |
 |-------------------------------------------+---------------------+----------------------------+---------------------------|
-|                                           |                     |                            |                           |
+|                                              |                     |                            |                           |
 | [[./AdwaitaCursors/all-scroll.png]]          | all-scroll          |                            |                           |
 | [[./AdwaitaCursors/bd_double_arrow.png]]     | bd_double_arrow     |                            |                           |
 | [[./AdwaitaCursors/bottom_left_corner.png]]  | bottom_left_corner  |                            | BottomLeftResizeCursor    |
