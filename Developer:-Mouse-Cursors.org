@@ -2,20 +2,16 @@
 There are several ways to set mouse cursor:
 1. Directly call to Xcursor's Xorg extension functions. Cursor names defined in
    /usr/include/X11/cursorfont.h and start with "XC_" prefix.
+   Used by X11 applications to set cursor image for specific operation.
 2. Using NSCursor class methods that returns standard cursors.
+   Used by AppKit applications that doesn't have its own cursors and want to use standard ones.
 3. Using NSCursor and providing image to it.
+   Used by AppKit applications that have its own cursors and want to set cursors for specific actions.
 
-Method #1 is used by X11 applications like WindowMaker to set cursor image for
-specific operation.
+Xcursor extension protocol has no rules for naming and using mouse cursors.
+This document was written to gather information about mouse cursor in various
+aspects and define some rules for NEXTSPACE applications.
 
-Method #2 is used by AppKit applications that doesn't have its own cursors and want to
-use standard ones.
-
-Method #3 is used by AppKit applications that have its own cursors and want to set
-cursors for specific actions.
-
-In general, X11 and Xcursor extension have no rules for naming and using mouse cursors.
-This document was written to gather information about mouse cursor in various aspects and define some rules for NEXTSPACE applications.
 
 For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
 
@@ -56,9 +52,13 @@ replaced application menu) should change cursor image on mouse enter.
 
 ** Text cursors
 ** Summary of mouse cursors
-|                                        | Adwaita file        | NSCursor method            | WindowMaker setting       |
+This tables are inteded to connect all points - Xcursor theme files, AppKit
+methods and Workspace (WindowMaker) settings.
+Theme file name without file extension is a Adwaita theme file name.
+File names with 'xmc' file extension are new cursors. These cursors have names that
+corresponds to methods name.
+|                                        | Theme file name     | NSCursor method            | WindowMaker setting       |
 |----------------------------------------+---------------------+----------------------------+---------------------------|
-|
 | [[AdwaitaCursors/all-scroll.png]]          | all-scroll          |                            |                           |
 | [[AdwaitaCursors/bd_double_arrow.png]]     | bd_double_arrow     |                            |                           |
 | [[AdwaitaCursors/bottom_left_corner.png]]  | bottom_left_corner  |                            | BottomLeftResizeCursor    |
@@ -115,20 +115,19 @@ replaced application menu) should change cursor image on mouse enter.
 | [[AdwaitaCursors/xterm.png]]               | xterm               | IBeamCursor:               | TextCursor                |
 | [[AdwaitaCursors/zoom-in.png]]             | zoom-in             |                            |                           |
 | [[AdwaitaCursors/zoom-out.png]]            | zoom-out            |                            |                           |
+|                                        |                     |                            |                           |
+|                                        |                     | disappearingItemCursor:    |                           |
+| [[NextSpace/resizeDown.png]]               | resizeDown.xmc      | resizeDownCursor:          |                           |
+| [[NextSpace/resizeLeft.png]]               | resizeLeft.xmc      | reesizeLeftCursor:         |                           |
+| [[NextSpace/resizeLeftRight.png]]          | resizeLeftRight.xmc | resizeLeftRightCursor:     |                           |
+| [[NextSpace/resizeRight.png]]              | resizeRight.xmc     | resizeRightCursor:         |                           |
+| [[NextSpace/resizeUp.png]]                 | resizeUp.xmc        | resizeUpCursor:            |                           |
+| [[NextSpace/resizeUpDown.png]]             | resizeUpDown.xmc    | resizeUpDownCursor:        |                           |
+| [[NextSpace/dragCopy.png]]                 | dragCopy.png        | dragCopyCursor:            |                           |
+|                                        |                     | dragLinkCursor:            |                           |
 
 NextSpace applications specific cursors.
 (~/Developer/nextspace/Frameworks/Tests/NXAppKit/Cursors/NextSpace/cursors)
-| Method                  | File                |
-|-------------------------+---------------------|
-| disappearingItemCursor: |                     |
-| resizeDownCursor:       | resizeDown.xmc      |
-| reesizeLeftCursor:      | resizeLeft.xmc      |
-| resizeLeftRightCursor:  | resizeLeftRight.xmc |
-| resizeRightCursor:      | resizeRight.xmc     |
-| resizeUpCursor:         | resizeUp.xmc        |
-| resizeUpDownCursor:     | resizeUpDown.xmc    |
-| dragCopyCursor:         | dragCopy.png        |
-| dragLinkCursor:         |                     |
 
 WindowMaker specific ~/Library/Preferences/.WindowMaker/WindowMaker
 | Setting name | Current value |
