@@ -1,0 +1,141 @@
+* Mouse cursors
+There are several ways to set mouse cursor:
+1. Directly call to Xcursor's Xorg extension functions. Cursor names defined in
+   /usr/include/X11/cursorfont.h and start with "XC_" prefix.
+2. Using NSCursor class methods that returns standard cursors.
+3. Using NSCursor and providing image to it.
+
+Method 1 is used by X11 applications like WindowMaker to set cursor image for
+specific operation.
+Method 2 used by AppKit applications that doesn't have its own cursors and want to
+use standard ones.
+Method 3 used by AppKit applications that have its own cursors and want to set
+cursors for specific actions.
+
+In general, X11 and Xcursor extension have no rules for using mouse cursors.
+This document was written to define those rules for NEXTSPACE applications.
+
+For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
+
+** Resize cursors
+resize*Cursor: - T-shaped cursor with arrow. These types of cursor are
+designed to use inside applications (resizing NSSplitView, resizing columns in
+NSTableView etc.).
+
+These cursors has names prefixed with "sb_" (sb_down_arrow, sb_up_arrow,
+sb_right_arrow, sb_left_arrow, sb_h_double_arrow, sb_v_double_arrow) inside
+Xorg themes directory.
+
+Workspace use it's own resizing cursors. These cursors are plain-shaped arrows
+(without perpendicular lines to arrow plane).
+
+** Drag and Drop
+Move operation cursor - green arrow. Recoloured version of arrow cursor
+(arrowCursor:). This cursor is set by AppKit on move drag and drop operation.
+Adwaita theme name: "dnd-move".
+Copy operarion cursor - dragCopyCursor: method. Adwaita theme: "dnd-copy". 
+Link operation cursor - dragLinkCursor: method. Adwaita theme: "dnd-link".
+
+Workspace use the same images as AppKit does.
+
+** Grabbing
+Some applications need to use some sort of drag and drop: grabbing. It is not
+drag and drop by nature (e.g. dragging document or image to scroll visible
+rectangle).
+Application should indicate possibility of such operation by "open hand"
+cursor (openHandCursor: NSCursor's method, no analog in Xorg) while mouse is
+over part of application window that can be grabbed. Clicking and holding mouse
+button action must change cursor image to "closed hand" (closedHandCursor:
+method, "fleur" cursor in Xorg).
+
+Workspace use it's own grabbing cursor: four-side arrows image. Used for
+dragging windows.
+
+** Contextual menu cursor
+Used only inside applications.
+AppKit: contextualMenuCursor:.
+Adwaita: context-menu.
+Every view that has special context menu (called by right-clicking on it:
+replaced application menu) should change cursor image on mouse enter.
+
+** Text cursors
+** Summary of mouse cursors
+|                                           | Adwaita             | NSCursor method            | WindowMaker setting       |
+|-------------------------------------------+---------------------+----------------------------+---------------------------|
+|                                           |                     |                            |                           |
+| [[./AdwaitaCursors/all-scroll.png]]          | all-scroll          |                            |                           |
+| [[./AdwaitaCursors/bd_double_arrow.png]]     | bd_double_arrow     |                            |                           |
+| [[./AdwaitaCursors/bottom_left_corner.png]]  | bottom_left_corner  |                            | BottomLeftResizeCursor    |
+| [[./AdwaitaCursors/bottom_right_corner.png]] | bottom_right_corner |                            | BottomRightResizeCursor   |
+| [[./AdwaitaCursors/bottom_side.png]]         | bottom_side         |                            |                           |
+| [[./AdwaitaCursors/bottom_tee.png]]          | bottom_tee          |                            |                           |
+| [[./AdwaitaCursors/cell.png]]                | cell                |                            |                           |
+| [[./AdwaitaCursors/circle.png]]              | circle              |                            |                           |
+| [[./AdwaitaCursors/context-menu.png]]        | context-menu        | contextualMenuCursor:      |                           |
+| [[./AdwaitaCursors/cross.png]]               | cross               | crosshairCursor:           | SelectCursor              |
+| [[./AdwaitaCursors/crossed_circle.png]]      | crossed_circle      | operationNotAllowedCursor: |                           |
+| [[./AdwaitaCursors/dnd-ask.png]]             | dnd-ask             |                            |                           |
+| [[./AdwaitaCursors/dnd-copy.png]]            | dnd-copy            |                            |                           |
+| [[./AdwaitaCursors/dnd-link.png]]            | dnd-link            |                            |                           |
+| [[./AdwaitaCursors/dnd-move.png]]            | dnd-move            |                            |                           |
+| [[./AdwaitaCursors/dnd-no-drop.png]]         | dnd-no-drop         |                            |                           |
+| [[./AdwaitaCursors/dnd-none.png]]            | dnd-none            |                            |                           |
+| [[./AdwaitaCursors/dotbox.png]]              | dotbox              |                            |                           |
+| [[./AdwaitaCursors/fd_double_arrow.png]]     | fd_double_arrow     |                            |                           |
+| [[./AdwaitaCursors/grabbing.png]]            | grabbing            | closedHandCursor:          | MoveCursor                |
+| [[./AdwaitaCursors/hand1.png]]               | hand1               | openHandCursor:            |                           |
+| [[./AdwaitaCursors/hand2.png]]               | hand2               | pontingHandCursor:         |                           |
+| [[./AdwaitaCursors/left_ptr.png]]            | left_ptr            | arrowCursor:               | ArrowCursor, NormalCursor |
+| [[./AdwaitaCursors/left_ptr_watch.png]]      | left_ptr_watch      |                            |                           |
+| [[./AdwaitaCursors/left_side.png]]           | left_side           |                            |                           |
+| [[./AdwaitaCursors/left_tee.png]]            | left_tee            |                            |                           |
+| [[./AdwaitaCursors/link.png]]                | link                |                            |                           |
+| [[./AdwaitaCursors/ll_angle.png]]            | ll_angle            |                            |                           |
+| [[./AdwaitaCursors/lr_angle.png]]            | lr_angle            |                            |                           |
+| [[./AdwaitaCursors/move.png]]                | move                |                            |                           |
+| [[./AdwaitaCursors/pencil.png]]              | pencil              |                            |                           |
+| [[./AdwaitaCursors/plus.png]]                | plus                |                            |                           |
+| [[./AdwaitaCursors/pointer-move.png]]        | pointer-move        |                            |                           |
+| [[./AdwaitaCursors/question_arrow.png]]      | question_arrow      |                            | QuestionCursor            |
+| [[./AdwaitaCursors/right_ptr.png]]           | right_ptr           |                            |                           |
+| [[./AdwaitaCursors/right_side.png]]          | right_side          |                            |                           |
+| [[./AdwaitaCursors/right_tee.png]]           | right_tee           |                            |                           |
+| [[./AdwaitaCursors/s-resize.png]]            | s-resize            |                            |                           |
+| [[./AdwaitaCursors/sb_down_arrow.png]]       | sb_down_arrow       |                            |                           |
+| [[./AdwaitaCursors/sb_h_double_arrow.png]]   | sb_h_double_arrow   |                            | HorizontalResizeCursor    |
+| [[./AdwaitaCursors/sb_left_arrow.png]]       | sb_left_arrow       |                            |                           |
+| [[./AdwaitaCursors/sb_right_arrow.png]]      | sb_right_arrow      |                            |                           |
+| [[./AdwaitaCursors/sb_up_arrow.png]]         | sb_up_arrow         |                            |                           |
+| [[./AdwaitaCursors/sb_v_double_arrow.png]]   | sb_v_double_arrow   |                            | VerticalResizeCursor      |
+| [[./AdwaitaCursors/tcross.png]]              | tcross              |                            |                           |
+| [[./AdwaitaCursors/top_left_corner.png]]     | top_left_corner     |                            | TopLeftResizeCursor       |
+| [[./AdwaitaCursors/top_right_corner.png]]    | top_right_corner    |                            | TopRightResizeCursor      |
+| [[./AdwaitaCursors/top_side.png]]            | top_side            |                            |                           |
+| [[./AdwaitaCursors/top_tee.png]]             | top_tee             |                            |                           |
+| [[./AdwaitaCursors/ul_angle.png]]            | ul_angle            |                            |                           |
+| [[./AdwaitaCursors/ur_angle.png]]            | ur_angle            |                            |                           |
+| [[./AdwaitaCursors/vertical-text.png]]       | vertical-text       |                            |                           |
+| [[./AdwaitaCursors/watch.png]]               | watch               |                            | WaitCursor                |
+| [[./AdwaitaCursors/X_cursor.png]]            | X_cursor            |                            |                           |
+| [[./AdwaitaCursors/xterm.png]]               | xterm               | IBeamCursor:               | TextCursor                |
+| [[./AdwaitaCursors/zoom-in.png]]             | zoom-in             |                            |                           |
+| [[./AdwaitaCursors/zoom-out.png]]            | zoom-out            |                            |                           |
+
+NextSpace applications specific cursors.
+(~/Developer/nextspace/Frameworks/Tests/NXAppKit/Cursors/NextSpace/cursors)
+| Method                  | File                |
+|-------------------------+---------------------|
+| disappearingItemCursor: |                     |
+| resizeDownCursor:       | resizeDown.xmc      |
+| reesizeLeftCursor:      | resizeLeft.xmc      |
+| resizeLeftRightCursor:  | resizeLeftRight.xmc |
+| resizeRightCursor:      | resizeRight.xmc     |
+| resizeUpCursor:         | resizeUp.xmc        |
+| resizeUpDownCursor:     | resizeUpDown.xmc    |
+| dragCopyCursor:         | dragCopy.png        |
+| dragLinkCursor:         |                     |
+
+WindowMaker specific ~/Library/Preferences/.WindowMaker/WindowMaker
+| Setting name | Current value |
+|--------------+---------------|
+| ResizeCursor | sizing        |
