@@ -56,7 +56,7 @@ replaced application menu) should change cursor image on mouse enter.
 
 ** Text cursors
 ** Summary of mouse cursors
-|                                | Adwaita file        | NSCursor method            | WindowMaker setting       |
+|                                        | Adwaita file        | NSCursor method            | WindowMaker setting       |
 |----------------------------------------+---------------------+----------------------------+---------------------------|
 |                                        |                     |                            |                           |
 | [[AdwaitaCursors/all-scroll.png]]          | all-scroll          |                            |                           |
@@ -96,7 +96,6 @@ replaced application menu) should change cursor image on mouse enter.
 | [[AdwaitaCursors/right_ptr.png]]           | right_ptr           |                            |                           |
 | [[AdwaitaCursors/right_side.png]]          | right_side          |                            |                           |
 | [[AdwaitaCursors/right_tee.png]]           | right_tee           |                            |                           |
-| [[AdwaitaCursors/s-resize.png]]            | s-resize            |                            |                           |
 | [[AdwaitaCursors/sb_down_arrow.png]]       | sb_down_arrow       |                            |                           |
 | [[AdwaitaCursors/sb_h_double_arrow.png]]   | sb_h_double_arrow   |                            | HorizontalResizeCursor    |
 | [[AdwaitaCursors/sb_left_arrow.png]]       | sb_left_arrow       |                            |                           |
