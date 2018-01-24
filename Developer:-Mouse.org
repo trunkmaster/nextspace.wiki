@@ -20,37 +20,32 @@ This document was written to gather information about mouse cursor in various as
 For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
 
 ** Resize cursors
-AppKit (and GNUstep GUI) has NSCursor's methods resize*Cursor: - T-shaped cursor with arrow. These types of cursor are
-designed to use inside applications (resizing NSSplitView, resizing columns in NSTableView etc.).
+AppKit (and GNUstep GUI) has NSCursor's methods =resize*Cursor:= - T-shaped cursor with arrow. These types of cursor are designed to use inside applications (resizing NSSplitView, resizing columns in NSTableView etc.).
 
-These cursors has names prefixed with "sb_" (sb_down_arrow, sb_up_arrow, sb_right_arrow, sb_left_arrow, sb_h_double_arrow, sb_v_double_arrow) inside Xorg themes directory.
-
-Workspace use it's own resizing cursors. These cursors are plain-shaped arrows (without perpendicular lines to arrow plane).
+Workspace use plain-shaped arrows (without perpendicular lines to arrow plane).
+These cursors' names are prefixed with "sb_" (sb_down_arrow, sb_up_arrow, sb_right_arrow, sb_left_arrow, sb_h_double_arrow, sb_v_double_arrow) inside Xorg theme.
 
 ** Drag and Drop
 Move operation cursor - green arrow. Recoloured version of arrow cursor
 (arrowCursor:). This cursor is set by AppKit on move drag and drop operation.
 Adwaita theme name: "dnd-move".
 
-Copy operarion cursor - dragCopyCursor: method. Adwaita theme: "dnd-copy". 
+Copy operarion cursor - =dragCopyCursor:= method. Adwaita theme: "dnd-copy". 
 
-Link operation cursor - dragLinkCursor: method. Adwaita theme: "dnd-link".
+Link operation cursor - =dragLinkCursor:= method. Adwaita theme: "dnd-link".
 
 Workspace use the same images as AppKit does.
 
 ** Grabbing
-Some applications need to use some sort of drag and drop: grabbing. It is not
-drag and drop by nature (e.g. dragging document or image to scroll visible
-rectangle).
+Some applications need to use some sort of drag and drop: grabbing. It is not a drag and drop by nature (e.g. dragging document or image to scroll visible rectangle).
 
 Application should indicate possibility of such operation by "open hand"
-cursor (openHandCursor: NSCursor's method, no analog in Xorg) while mouse is
+cursor (=openHandCursor:= NSCursor's method, "hand1" in Adwaita) while mouse is
 over part of application window that can be grabbed. Clicking and holding mouse
-button action must change cursor image to "closed hand" (closedHandCursor:
-method, "fleur" cursor in Xorg).
+button action must change cursor image to "closed hand" (=closedHandCursor:=
+method, "grabbing" in Adwaita).
 
-Workspace use it's own grabbing cursor: four-side arrows image. Used for
-dragging windows.
+Workspace use Xorg theme cursor with name "move" (four-side arrows image). Used for dragging windows.
 
 ** Contextual menu cursor
 Used only inside applications.
