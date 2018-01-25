@@ -102,7 +102,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | left_ptr            | =arrowCursor=               |
 | [[AdwaitaCursors/left_ptr_watch.png]]      |                                   | left_ptr_watch      |                           |
 | [[AdwaitaCursors/context-menu.png]]        | [[NextSpace/context-menu.png]]        | context-menu        | =contextualMenuCursor=      |
-| [[AdwaitaCursors/right_ptr.png]]           |                                   | right_ptr           |                           |
+| [[AdwaitaCursors/right_ptr.png]]           | [[NextSpace/right_ptr.png]]           | right_ptr           |                           |
 | [[AdwaitaCursors/pointer-move.png]]        |                                   | pointer-move        |                           |
 | [[AdwaitaCursors/link.png]]                |                                   | link                |                           |
 | [[AdwaitaCursors/pencil.png]]              |                                   | pencil              |                           |
