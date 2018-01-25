@@ -17,6 +17,8 @@ aspects and define some rules for NEXTSPACE applications.
 
 For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
 
+** Cursors which returned by NSCursor class
+
 ** Workspace
 | Adw                                    | NS                                | Theme file name     | WindowMaker setting       |
 |----------------------------------------+-----------------------------------+---------------------+---------------------------|
@@ -85,9 +87,9 @@ replaced application menu) should change cursor image on mouse enter.
      action will be taken on drop". What's the difference from "drop operation
      is not allowed" (crossed-circle [[AdwaitaCursors/crossed_circle.png]])? From the
      user point of view: "I drag the object, what will happen if I release the
-     mouse? Nothing? Okay, what will happen if I see cursor change to crossed
-     circle? Nothing? So, why my system has to different mouse cursors for one
-     result?" It's confusing.
+     mouse? Nothing? Okay, what will happen if I see cursor changed to crossed
+     circle? Nothing again? So, why my system has to different mouse cursors
+     for one result?" It's confusing.
      To remove confusion it's normal to link dnd-none to crossed-circle.
    * cell
    * circle
@@ -95,7 +97,7 @@ replaced application menu) should change cursor image on mouse enter.
    * pointer-move
    * link
    
-** Summary of mouse cursors
+** Summary
 This tables are inteded to connect all points - Xcursor theme files, AppKit
 methods and Workspace (WindowMaker) settings.
 Theme file name without file extension is a Adwaita theme file name.
@@ -160,12 +162,12 @@ that corresponds to methods name.
 | [[AdwaitaCursors/cell.png]]                |                                   | cell                |                           |
 | [[AdwaitaCursors/dotbox.png]]              |                                   | dotbox              |                           |
 |                                        |                                   |                     |                           |
-|                                        |                                   |                     | =disappearingItemCursor=    |
-|                                        | [[NextSpace/resizeDown.png]]          | resizeDown.xmc      | =resizeDownCursor=          |
-|                                        | [[NextSpace/resizeLeft.png]]          | resizeLeft.xmc      | =reesizeLeftCursor=         |
-|                                        | [[NextSpace/resizeLeftRight.png]]     | resizeLeftRight.xmc | =resizeLeftRightCursor=     |
-|                                        | [[NextSpace/resizeRight.png]]         | resizeRight.xmc     | =resizeRightCursor=         |
-|                                        | [[NextSpace/resizeUp.png]]            | resizeUp.xmc        | =resizeUpCursor=            |
-|                                        | [[NextSpace/resizeUpDown.png]]        | resizeUpDown.xmc    | =resizeUpDownCursor=        |
-|                                        | [[NextSpace/dragCopy.png]]            | dragCopy.png        | =dragCopyCursor=            |
-|                                        |                                   |                     | =dragLinkCursor=            |
+| N/A                                    |                                   |                     | =disappearingItemCursor=    |
+| [[AdwaitaCursors/sb_down_arrow.png]]       | [[NextSpace/resizeDown.png]]          | resizeDown.xmc      | =resizeDownCursor=          |
+| [[AdwaitaCursors/sb_left_arrow.png]]       | [[NextSpace/resizeLeft.png]]          | resizeLeft.xmc      | =reesizeLeftCursor=         |
+| [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/resizeLeftRight.png]]     | resizeLeftRight.xmc | =resizeLeftRightCursor=     |
+| [[AdwaitaCursors/sb_right_arrow.png]]      | [[NextSpace/resizeRight.png]]         | resizeRight.xmc     | =resizeRightCursor=         |
+| [[AdwaitaCursors/sb_up_arrow.png]]         | [[NextSpace/resizeUp.png]]            | resizeUp.xmc        | =resizeUpCursor=            |
+| [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/resizeUpDown.png]]        | resizeUpDown.xmc    | =resizeUpDownCursor=        |
+| [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpace/dragCopy.png]]            | dragCopy.png        | =dragCopyCursor=            |
+| [[AdwaitaCursors/dnd-link.png]]            |                                   |                     | =dragLinkCursor=            |
