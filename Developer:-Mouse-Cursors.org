@@ -103,12 +103,14 @@ File names with 'xmc' file extension are new cursors. These cursors have names
 that corresponds to methods name.
 | Adw                                    | NS                                | Theme file name     | NSCursor method           |
 |----------------------------------------+-----------------------------------+---------------------+---------------------------|
+|- General cursors-----------------------+-----------------------------------+---------------------+---------------------------|
 | [[AdwaitaCursors/X_cursor.png]]            |                                   | X_cursor            |                           |
+| [[AdwaitaCursors/watch.png]]               |                                   | watch               |                           |
+| [[AdwaitaCursors/plus.png]]                |                                   | plus                |                           |
 | [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | xterm               | =IBeamCursor=               |
 | [[AdwaitaCursors/vertical-text.png]]       |                                   | vertical-text       |                           |
 | [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | =crosshairCursor=           |
 | [[AdwaitaCursors/tcross.png]]              |                                   | tcross              |                           |
-| [[AdwaitaCursors/plus.png]]                |                                   | plus                |                           |
 | [[AdwaitaCursors/crossed_circle.png]]      |                                   | crossed_circle      | =operationNotAllowedCursor= |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      |                           |
 | [[AdwaitaCursors/dnd-ask.png]]             |                                   | dnd-ask             |                           |
@@ -124,7 +126,6 @@ that corresponds to methods name.
 | [[AdwaitaCursors/hand2.png]]               | [[NextSpace/hand2.png]]               | hand2               | =pontingHandCursor=         |
 | [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | left_ptr            | =arrowCursor=               |
 | [[AdwaitaCursors/left_ptr_watch.png]]      |                                   | left_ptr_watch      |                           |
-| [[AdwaitaCursors/watch.png]]               |                                   | watch               |                           |
 | [[AdwaitaCursors/context-menu.png]]        | [[NextSpace/context-menu.png]]        | context-menu        | =contextualMenuCursor=      |
 | [[AdwaitaCursors/right_ptr.png]]           | [[NextSpace/right_ptr.png]]           | right_ptr           |                           |
 | [[AdwaitaCursors/pointer-move.png]]        |                                   | pointer-move        |                           |
