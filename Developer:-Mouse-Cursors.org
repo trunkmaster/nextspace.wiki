@@ -25,7 +25,7 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[AdwaitaCursors/top_left_corner.png]]     | [[NextSpace/top_left_corner.png]]     | top_left_corner     | TopLeftResizeCursor       |
 | [[AdwaitaCursors/top_right_corner.png]]    | [[NextSpace/top_right_corner.png]]    | top_right_corner    | TopRightResizeCursor      |
 | [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | SelectCursor              |
-| [[AdwaitaCursors/grabbing.png]]            | [[NextSpace/grabbing.png]]            | grabbing            | MoveCursor                |
+| [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | move                | MoveCursor                |
 | [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | left_ptr            | ArrowCursor, NormalCursor |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      | QuestionCursor            |
 | [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]   | sb_h_double_arrow   | HorizontalResizeCursor    |
