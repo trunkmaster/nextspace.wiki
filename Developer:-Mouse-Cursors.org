@@ -84,16 +84,9 @@ that corresponds to methods name.
 | Adw                                    | NS                                | Theme file name     | NSCursor method           |
 |----------------------------------------+-----------------------------------+---------------------+---------------------------|
 | [[AdwaitaCursors/all-scroll.png]]          |                                   | all-scroll          |                           |
-| [[AdwaitaCursors/bd_double_arrow.png]]     | [[NextSpace/bd_double_arrow.png]]     | bd_double_arrow     |                           |
-| [[AdwaitaCursors/fd_double_arrow.png]]     | [[NextSpace/fd_double_arrow.png]]     | fd_double_arrow     |                           |
-| [[AdwaitaCursors/bottom_left_corner.png]]  | [[NextSpace/bottom_left_corner.png]]  | bottom_left_corner  |                           |
-| [[AdwaitaCursors/bottom_right_corner.png]] | [[NextSpace/bottom_right_corner.png]] | bottom_right_corner |                           |
-| [[AdwaitaCursors/top_left_corner.png]]     | [[NextSpace/top_left_corner.png]]     | top_left_corner     |                           |
-| [[AdwaitaCursors/top_right_corner.png]]    | [[NextSpace/top_right_corner.png]]    | top_right_corner    |                           |
-| [[AdwaitaCursors/cell.png]]                |                                   | cell                |                           |
-| [[AdwaitaCursors/circle.png]]              |                                   | circle              |                           |
-| [[AdwaitaCursors/context-menu.png]]        | [[NextSpace/context-menu.png]]        | context-menu        | =contextualMenuCursor=      |
 | [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | =crosshairCursor=           |
+| [[AdwaitaCursors/tcross.png]]              |                                   | tcross              |                           |
+| [[AdwaitaCursors/plus.png]]                |                                   | plus                |                           |
 | [[AdwaitaCursors/crossed_circle.png]]      |                                   | crossed_circle      | =operationNotAllowedCursor= |
 | [[AdwaitaCursors/dnd-ask.png]]             |                                   | dnd-ask             |                           |
 | [[AdwaitaCursors/dnd-copy.png]]            |                                   | dnd-copy            |                           |
@@ -101,26 +94,30 @@ that corresponds to methods name.
 | [[AdwaitaCursors/dnd-move.png]]            |                                   | dnd-move            |                           |
 | [[AdwaitaCursors/dnd-no-drop.png]]         |                                   | dnd-no-drop         |                           |
 | [[AdwaitaCursors/dnd-none.png]]            |                                   | dnd-none            |                           |
-| [[AdwaitaCursors/dotbox.png]]              |                                   | dotbox              |                           |
+| [[AdwaitaCursors/move.png]]                |                                   | move                |                           |
 | [[AdwaitaCursors/grabbing.png]]            | [[NextSpace/grabbing.png]]            | grabbing            | =closedHandCursor=          |
 | [[AdwaitaCursors/hand1.png]]               | [[NextSpace/hand1.png]]               | hand1               | =openHandCursor=            |
 | [[AdwaitaCursors/hand2.png]]               | [[NextSpace/hand2.png]]               | hand2               | =pontingHandCursor=         |
 | [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | left_ptr            | =arrowCursor=               |
 | [[AdwaitaCursors/left_ptr_watch.png]]      |                                   | left_ptr_watch      |                           |
-| [[AdwaitaCursors/link.png]]                |                                   | link                |                           |
-| [[AdwaitaCursors/move.png]]                |                                   | move                |                           |
-| [[AdwaitaCursors/pencil.png]]              |                                   | pencil              |                           |
-| [[AdwaitaCursors/plus.png]]                |                                   | plus                |                           |
-| [[AdwaitaCursors/pointer-move.png]]        |                                   | pointer-move        |                           |
-| [[AdwaitaCursors/question_arrow.png]]      |                                   | question_arrow      |                           |
+| [[AdwaitaCursors/context-menu.png]]        | [[NextSpace/context-menu.png]]        | context-menu        | =contextualMenuCursor=      |
 | [[AdwaitaCursors/right_ptr.png]]           |                                   | right_ptr           |                           |
-| [[AdwaitaCursors/sb_down_arrow.png]]       | [[NextSpace/sb_down_arrow.png]]       | sb_down_arrow       |                           |
+| [[AdwaitaCursors/pointer-move.png]]        |                                   | pointer-move        |                           |
+| [[AdwaitaCursors/link.png]]                |                                   | link                |                           |
+| [[AdwaitaCursors/pencil.png]]              |                                   | pencil              |                           |
+| [[AdwaitaCursors/question_arrow.png]]      |                                   | question_arrow      |                           |
 | [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]   | sb_h_double_arrow   |                           |
+| [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | sb_v_double_arrow   |                           |
 | [[AdwaitaCursors/sb_left_arrow.png]]       | [[NextSpace/sb_left_arrow.png]]       | sb_left_arrow       |                           |
 | [[AdwaitaCursors/sb_right_arrow.png]]      | [[NextSpace/sb_right_arrow.png]]      | sb_right_arrow      |                           |
 | [[AdwaitaCursors/sb_up_arrow.png]]         | [[NextSpace/sb_up_arrow.png]]         | sb_up_arrow         |                           |
-| [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | sb_v_double_arrow   |                           |
-| [[AdwaitaCursors/tcross.png]]              |                                   | tcross              |                           |
+| [[AdwaitaCursors/sb_down_arrow.png]]       | [[NextSpace/sb_down_arrow.png]]       | sb_down_arrow       |                           |
+| [[AdwaitaCursors/bd_double_arrow.png]]     | [[NextSpace/bd_double_arrow.png]]     | bd_double_arrow     |                           |
+| [[AdwaitaCursors/fd_double_arrow.png]]     | [[NextSpace/fd_double_arrow.png]]     | fd_double_arrow     |                           |
+| [[AdwaitaCursors/bottom_left_corner.png]]  | [[NextSpace/bottom_left_corner.png]]  | bottom_left_corner  |                           |
+| [[AdwaitaCursors/bottom_right_corner.png]] | [[NextSpace/bottom_right_corner.png]] | bottom_right_corner |                           |
+| [[AdwaitaCursors/top_left_corner.png]]     | [[NextSpace/top_left_corner.png]]     | top_left_corner     |                           |
+| [[AdwaitaCursors/top_right_corner.png]]    | [[NextSpace/top_right_corner.png]]    | top_right_corner    |                           |
 | [[AdwaitaCursors/top_side.png]]            |                                   | top_side            |                           |
 | [[AdwaitaCursors/bottom_side.png]]         |                                   | bottom_side         |                           |
 | [[AdwaitaCursors/left_side.png]]           |                                   | left_side           |                           |
@@ -139,6 +136,9 @@ that corresponds to methods name.
 | [[AdwaitaCursors/vertical-text.png]]       |                                   | vertical-text       |                           |
 | [[AdwaitaCursors/zoom-in.png]]             |                                   | zoom-in             |                           |
 | [[AdwaitaCursors/zoom-out.png]]            |                                   | zoom-out            |                           |
+| [[AdwaitaCursors/cell.png]]                |                                   | cell                |                           |
+| [[AdwaitaCursors/circle.png]]              |                                   | circle              |                           |
+| [[AdwaitaCursors/dotbox.png]]              |                                   | dotbox              |                           |
 |                                        |                                   |                     |                           |
 |                                        |                                   |                     | =disappearingItemCursor=    |
 |                                        | [[NextSpace/resizeDown.png]]          | resizeDown.xmc      | =resizeDownCursor=          |
