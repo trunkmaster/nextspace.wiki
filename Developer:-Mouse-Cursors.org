@@ -68,7 +68,7 @@ that corresponds to methods name.
 |                                                                   | Theme file name     | NSCursor method            | WindowMaker setting       |
 |-------------------------------------------------------------------+---------------------+----------------------------+---------------------------|
 | [[AdwaitaCursors/all-scroll.png]]                                     | all-scroll          |                            |                           |
-| [[AdwaitaCursors/bd_double_arrow.png]]  [[NextSpace/bd_double_arrow.png]] | bd_double_arrow     |                            |                           |
+| [[AdwaitaCursors/bd_double_arrow.png]]  [[NextSpace/fd_double_arrow.png]] | bd_double_arrow     |                            |                           |
 | [[AdwaitaCursors/bottom_left_corner.png]]                             | bottom_left_corner  |                            | BottomLeftResizeCursor    |
 | [[AdwaitaCursors/bottom_right_corner.png]]                            | bottom_right_corner |                            | BottomRightResizeCursor   |
 | [[AdwaitaCursors/bottom_side.png]]                                    | bottom_side         |                            |                           |
