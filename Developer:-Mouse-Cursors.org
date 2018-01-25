@@ -92,7 +92,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/cell.png]]                |                               | cell                |                            |
 | [[AdwaitaCursors/circle.png]]              |                               | circle              |                            |
 | [[AdwaitaCursors/context-menu.png]]        | [[NextSpace/context-menu.png]]    | context-menu        | contextualMenuCursor:      |
-| [[AdwaitaCursors/cross.png]]               |                               | cross               | crosshairCursor:           |
+| [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]           | cross               | crosshairCursor:           |
 | [[AdwaitaCursors/crossed_circle.png]]      |                               | crossed_circle      | operationNotAllowedCursor: |
 | [[AdwaitaCursors/dnd-ask.png]]             |                               | dnd-ask             |                            |
 | [[AdwaitaCursors/dnd-copy.png]]            |                               | dnd-copy            |                            |
