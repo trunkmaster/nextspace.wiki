@@ -80,13 +80,13 @@ replaced application menu) should change cursor image on mouse enter.
 ** Notes on some mouse cursors
    There are some mouse cursors in Adwaita theme which confuse me. Here they
    are:
-   * dnd-none [[Adwaita/dnd-none]] - I guess it's used by some GNOME or KDE
+   * dnd-none [[AdwaitaCursors/dnd-none]] - I guess it's used by some GNOME or KDE
      applications. Suppose this cursor means "user drags some object but no
      action will be taken on drop". What's the difference from "drop operation
-     is not allowed" (crossed-circle [[Adwaita/crossed-circle.png]])? From the
+     is not allowed" (crossed-circle [[AdwaitaCursors/crossed-circle.png]])? From the
      user point of view: "I drag the object, what will happen if I release the
-     mouse? Nothing? Okay, whath will happen if I see cursor change to crossed
-     circle? Nothing? Why my system has to different mouse cursor for one
+     mouse? Nothing? Okay, what will happen if I see cursor change to crossed
+     circle? Nothing? So, why my system has to different mouse cursors for one
      result?" It's confusing.
      To remove confusion it's normal to link dnd-none to crossed-circle.
    * cell
@@ -103,17 +103,13 @@ File names with 'xmc' file extension are new cursors. These cursors have names
 that corresponds to methods name.
 | Adw                                    | NS                                | Theme file name     | NSCursor method           |
 |----------------------------------------+-----------------------------------+---------------------+---------------------------|
-*** General
 | [[AdwaitaCursors/X_cursor.png]]            |                                   | X_cursor            |                           |
 | [[AdwaitaCursors/watch.png]]               |                                   | watch               |                           |
 | [[AdwaitaCursors/plus.png]]                |                                   | plus                |                           |
-*** Text
 | [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | xterm               | =IBeamCursor=               |
 | [[AdwaitaCursors/vertical-text.png]]       |                                   | vertical-text       |                           |
-*** Generic selection
 | [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | =crosshairCursor=           |
 | [[AdwaitaCursors/tcross.png]]              |                                   | tcross              |                           |
-*** Drag and drop
 | [[AdwaitaCursors/crossed_circle.png]]      |                                   | crossed_circle      | =operationNotAllowedCursor= |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      |                           |
 | [[AdwaitaCursors/dnd-ask.png]]             |                                   | dnd-ask             |                           |
