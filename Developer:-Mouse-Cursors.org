@@ -81,7 +81,7 @@ methods and Workspace (WindowMaker) settings.
 Theme file name without file extension is a Adwaita theme file name.
 File names with 'xmc' file extension are new cursors. These cursors have names
 that corresponds to methods name.
-| Adwaita                                | NextSpace                     | Theme file name     | NSCursor method            |
+| Adwaita                                | NS                            | Theme file name     | NSCursor method            |
 |----------------------------------------+-------------------------------+---------------------+----------------------------|
 | [[AdwaitaCursors/all-scroll.png]]          |                               | all-scroll          |                            |
 | [[AdwaitaCursors/bd_double_arrow.png]]     |                               | bd_double_arrow     |                            |
