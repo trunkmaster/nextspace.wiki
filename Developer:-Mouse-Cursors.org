@@ -103,14 +103,17 @@ File names with 'xmc' file extension are new cursors. These cursors have names
 that corresponds to methods name.
 | Adw                                    | NS                                | Theme file name     | NSCursor method           |
 |----------------------------------------+-----------------------------------+---------------------+---------------------------|
-|- General cursors-----------------------+-----------------------------------+---------------------+---------------------------|
+*** General
 | [[AdwaitaCursors/X_cursor.png]]            |                                   | X_cursor            |                           |
 | [[AdwaitaCursors/watch.png]]               |                                   | watch               |                           |
 | [[AdwaitaCursors/plus.png]]                |                                   | plus                |                           |
+*** Text
 | [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | xterm               | =IBeamCursor=               |
 | [[AdwaitaCursors/vertical-text.png]]       |                                   | vertical-text       |                           |
+*** Generic selection
 | [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | =crosshairCursor=           |
 | [[AdwaitaCursors/tcross.png]]              |                                   | tcross              |                           |
+*** Drag and drop
 | [[AdwaitaCursors/crossed_circle.png]]      |                                   | crossed_circle      | =operationNotAllowedCursor= |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      |                           |
 | [[AdwaitaCursors/dnd-ask.png]]             |                                   | dnd-ask             |                           |
