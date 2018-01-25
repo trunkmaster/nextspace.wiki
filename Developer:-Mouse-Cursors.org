@@ -57,76 +57,76 @@ methods and Workspace (WindowMaker) settings.
 Theme file name without file extension is a Adwaita theme file name.
 File names with 'xmc' file extension are new cursors. These cursors have names that
 corresponds to methods name.
-|                                                | Theme file name     | NSCursor method            | WindowMaker setting       |
-|------------------------------------------------+---------------------+----------------------------+---------------------------|
-| [[AdwaitaCursors/all-scroll.png]]                  | all-scroll          |                            |                           |
-| [[AdwaitaCursors/bd_double_arrow.png]]             | bd_double_arrow     |                            |                           |
-| [[AdwaitaCursors/bottom_left_corner.png]]          | bottom_left_corner  |                            | BottomLeftResizeCursor    |
-| [[AdwaitaCursors/bottom_right_corner.png]]         | bottom_right_corner |                            | BottomRightResizeCursor   |
-| [[AdwaitaCursors/bottom_side.png]]                 | bottom_side         |                            |                           |
-| [[AdwaitaCursors/bottom_tee.png]]                  | bottom_tee          |                            |                           |
-| [[AdwaitaCursors/cell.png]]                        | cell                |                            |                           |
-| [[AdwaitaCursors/circle.png]]                      | circle              |                            |                           |
-| [[AdwaitaCursors/context-menu.png]]                | context-menu        | contextualMenuCursor:      |                           |
-| [[AdwaitaCursors/cross.png]]                       | cross               | crosshairCursor:           | SelectCursor              |
-| [[AdwaitaCursors/crossed_circle.png]]              | crossed_circle      | operationNotAllowedCursor: |                           |
-| [[AdwaitaCursors/dnd-ask.png]]                     | dnd-ask             |                            |                           |
-| [[AdwaitaCursors/dnd-copy.png]]                    | dnd-copy            |                            |                           |
-| [[AdwaitaCursors/dnd-link.png]]                    | dnd-link            |                            |                           |
-| [[AdwaitaCursors/dnd-move.png]]                    | dnd-move            |                            |                           |
-| [[AdwaitaCursors/dnd-no-drop.png]]                 | dnd-no-drop         |                            |                           |
-| [[AdwaitaCursors/dnd-none.png]]                    | dnd-none            |                            |                           |
-| [[AdwaitaCursors/dotbox.png]]                      | dotbox              |                            |                           |
-| [[AdwaitaCursors/fd_double_arrow.png]]             | fd_double_arrow     |                            |                           |
-| [[AdwaitaCursors/grabbing.png]]                    | grabbing            | closedHandCursor:          | MoveCursor                |
-| [[AdwaitaCursors/hand1.png]]                       | hand1               | openHandCursor:            |                           |
-| [[AdwaitaCursors/hand2.png]]                       | hand2               | pontingHandCursor:         |                           |
-| [[AdwaitaCursors/left_ptr.png]]                    | left_ptr            | arrowCursor:               | ArrowCursor, NormalCursor |
-| [[AdwaitaCursors/left_ptr_watch.png]]              | left_ptr_watch      |                            |                           |
-| [[AdwaitaCursors/left_side.png]]                   | left_side           |                            |                           |
-| [[AdwaitaCursors/left_tee.png]]                    | left_tee            |                            |                           |
-| [[AdwaitaCursors/link.png]]                        | link                |                            |                           |
-| [[AdwaitaCursors/ll_angle.png]]                    | ll_angle            |                            |                           |
-| [[AdwaitaCursors/lr_angle.png]]                    | lr_angle            |                            |                           |
-| [[AdwaitaCursors/move.png]]                        | move                |                            |                           |
-| [[AdwaitaCursors/pencil.png]]                      | pencil              |                            |                           |
-| [[AdwaitaCursors/plus.png]]                        | plus                |                            |                           |
-| [[AdwaitaCursors/pointer-move.png]]                | pointer-move        |                            |                           |
-| [[AdwaitaCursors/question_arrow.png]]              | question_arrow      |                            | QuestionCursor            |
-| [[AdwaitaCursors/right_ptr.png]]                   | right_ptr           |                            |                           |
-| [[AdwaitaCursors/right_side.png]]                  | right_side          |                            |                           |
-| [[AdwaitaCursors/right_tee.png]]                   | right_tee           |                            |                           |
-| [[AdwaitaCursors/sb_down_arrow.png]]               | sb_down_arrow       |                            |                           |
-| [[AdwaitaCursors/sb_h_double_arrow.png]]           | sb_h_double_arrow   |                            | HorizontalResizeCursor    |
-| [[AdwaitaCursors/sb_left_arrow.png]]               | sb_left_arrow       |                            |                           |
-| [[AdwaitaCursors/sb_right_arrow.png]]              | sb_right_arrow      |                            |                           |
-| [[AdwaitaCursors/sb_up_arrow.png]]                 | sb_up_arrow         |                            |                           |
-| [[AdwaitaCursors/sb_v_double_arrow.png]]           | sb_v_double_arrow   |                            | VerticalResizeCursor      |
-| [[AdwaitaCursors/tcross.png]]                      | tcross              |                            |                           |
-| [[AdwaitaCursors/top_left_corner.png]]             | top_left_corner     |                            | TopLeftResizeCursor       |
-| [[AdwaitaCursors/top_right_corner.png]]            | top_right_corner    |                            | TopRightResizeCursor      |
-| [[AdwaitaCursors/top_side.png]]                    | top_side            |                            |                           |
-| [[AdwaitaCursors/top_tee.png]]                     | top_tee             |                            |                           |
-| [[AdwaitaCursors/ul_angle.png]]                    | ul_angle            |                            |                           |
-| [[AdwaitaCursors/ur_angle.png]]                    | ur_angle            |                            |                           |
-| [[AdwaitaCursors/vertical-text.png]]               | vertical-text       |                            |                           |
-| [[AdwaitaCursors/watch.png]]                       | watch               |                            | WaitCursor                |
-| [[AdwaitaCursors/X_cursor.png]]                    | X_cursor            |                            |                           |
-| [[AdwaitaCursors/xterm.png]] - [[NextSpace/IBeam.png]] | xterm               | IBeamCursor:               | TextCursor                |
-| [[AdwaitaCursors/zoom-in.png]]                     | zoom-in             |                            |                           |
-| [[AdwaitaCursors/zoom-out.png]]                    | zoom-out            |                            |                           |
-|                                                |                     |                            |                           |
-|                                                |                     | disappearingItemCursor:    |                           |
-| [[NextSpace/resizeDown.png]]                       | resizeDown.xmc      | resizeDownCursor:          |                           |
-| [[NextSpace/resizeLeft.png]]                       | resizeLeft.xmc      | reesizeLeftCursor:         |                           |
-| [[NextSpace/resizeLeftRight.png]]                  | resizeLeftRight.xmc | resizeLeftRightCursor:     |                           |
-| [[NextSpace/resizeRight.png]]                      | resizeRight.xmc     | resizeRightCursor:         |                           |
-| [[NextSpace/resizeUp.png]]                         | resizeUp.xmc        | resizeUpCursor:            |                           |
-| [[NextSpace/resizeUpDown.png]]                     | resizeUpDown.xmc    | resizeUpDownCursor:        |                           |
-| [[NextSpace/dragCopy.png]]                         | dragCopy.png        | dragCopyCursor:            |                           |
-|                                                |                     | dragLinkCursor:            |                           |
-|                                                |                     |                            |                           |
-| [[NextSpace/IBeam.png]]                            | xterm               | IBeamCursor:               |                           |
+|                                               | Theme file name     | NSCursor method            | WindowMaker setting       |
+|-----------------------------------------------+---------------------+----------------------------+---------------------------|
+| [[AdwaitaCursors/all-scroll.png]]                 | all-scroll          |                            |                           |
+| [[AdwaitaCursors/bd_double_arrow.png]]            | bd_double_arrow     |                            |                           |
+| [[AdwaitaCursors/bottom_left_corner.png]]         | bottom_left_corner  |                            | BottomLeftResizeCursor    |
+| [[AdwaitaCursors/bottom_right_corner.png]]        | bottom_right_corner |                            | BottomRightResizeCursor   |
+| [[AdwaitaCursors/bottom_side.png]]                | bottom_side         |                            |                           |
+| [[AdwaitaCursors/bottom_tee.png]]                 | bottom_tee          |                            |                           |
+| [[AdwaitaCursors/cell.png]]                       | cell                |                            |                           |
+| [[AdwaitaCursors/circle.png]]                     | circle              |                            |                           |
+| [[AdwaitaCursors/context-menu.png]]               | context-menu        | contextualMenuCursor:      |                           |
+| [[AdwaitaCursors/cross.png]]                      | cross               | crosshairCursor:           | SelectCursor              |
+| [[AdwaitaCursors/crossed_circle.png]]             | crossed_circle      | operationNotAllowedCursor: |                           |
+| [[AdwaitaCursors/dnd-ask.png]]                    | dnd-ask             |                            |                           |
+| [[AdwaitaCursors/dnd-copy.png]]                   | dnd-copy            |                            |                           |
+| [[AdwaitaCursors/dnd-link.png]]                   | dnd-link            |                            |                           |
+| [[AdwaitaCursors/dnd-move.png]]                   | dnd-move            |                            |                           |
+| [[AdwaitaCursors/dnd-no-drop.png]]                | dnd-no-drop         |                            |                           |
+| [[AdwaitaCursors/dnd-none.png]]                   | dnd-none            |                            |                           |
+| [[AdwaitaCursors/dotbox.png]]                     | dotbox              |                            |                           |
+| [[AdwaitaCursors/fd_double_arrow.png]]            | fd_double_arrow     |                            |                           |
+| [[AdwaitaCursors/grabbing.png]]                   | grabbing            | closedHandCursor:          | MoveCursor                |
+| [[AdwaitaCursors/hand1.png]]                      | hand1               | openHandCursor:            |                           |
+| [[AdwaitaCursors/hand2.png]]                      | hand2               | pontingHandCursor:         |                           |
+| [[AdwaitaCursors/left_ptr.png]]                   | left_ptr            | arrowCursor:               | ArrowCursor, NormalCursor |
+| [[AdwaitaCursors/left_ptr_watch.png]]             | left_ptr_watch      |                            |                           |
+| [[AdwaitaCursors/left_side.png]]                  | left_side           |                            |                           |
+| [[AdwaitaCursors/left_tee.png]]                   | left_tee            |                            |                           |
+| [[AdwaitaCursors/link.png]]                       | link                |                            |                           |
+| [[AdwaitaCursors/ll_angle.png]]                   | ll_angle            |                            |                           |
+| [[AdwaitaCursors/lr_angle.png]]                   | lr_angle            |                            |                           |
+| [[AdwaitaCursors/move.png]]                       | move                |                            |                           |
+| [[AdwaitaCursors/pencil.png]]                     | pencil              |                            |                           |
+| [[AdwaitaCursors/plus.png]]                       | plus                |                            |                           |
+| [[AdwaitaCursors/pointer-move.png]]               | pointer-move        |                            |                           |
+| [[AdwaitaCursors/question_arrow.png]]             | question_arrow      |                            | QuestionCursor            |
+| [[AdwaitaCursors/right_ptr.png]]                  | right_ptr           |                            |                           |
+| [[AdwaitaCursors/right_side.png]]                 | right_side          |                            |                           |
+| [[AdwaitaCursors/right_tee.png]]                  | right_tee           |                            |                           |
+| [[AdwaitaCursors/sb_down_arrow.png]]              | sb_down_arrow       |                            |                           |
+| [[AdwaitaCursors/sb_h_double_arrow.png]]          | sb_h_double_arrow   |                            | HorizontalResizeCursor    |
+| [[AdwaitaCursors/sb_left_arrow.png]]              | sb_left_arrow       |                            |                           |
+| [[AdwaitaCursors/sb_right_arrow.png]]             | sb_right_arrow      |                            |                           |
+| [[AdwaitaCursors/sb_up_arrow.png]]                | sb_up_arrow         |                            |                           |
+| [[AdwaitaCursors/sb_v_double_arrow.png]]          | sb_v_double_arrow   |                            | VerticalResizeCursor      |
+| [[AdwaitaCursors/tcross.png]]                     | tcross              |                            |                           |
+| [[AdwaitaCursors/top_left_corner.png]]            | top_left_corner     |                            | TopLeftResizeCursor       |
+| [[AdwaitaCursors/top_right_corner.png]]           | top_right_corner    |                            | TopRightResizeCursor      |
+| [[AdwaitaCursors/top_side.png]]                   | top_side            |                            |                           |
+| [[AdwaitaCursors/top_tee.png]]                    | top_tee             |                            |                           |
+| [[AdwaitaCursors/ul_angle.png]]                   | ul_angle            |                            |                           |
+| [[AdwaitaCursors/ur_angle.png]]                   | ur_angle            |                            |                           |
+| [[AdwaitaCursors/vertical-text.png]]              | vertical-text       |                            |                           |
+| [[AdwaitaCursors/watch.png]]                      | watch               |                            | WaitCursor                |
+| [[AdwaitaCursors/X_cursor.png]]                   | X_cursor            |                            |                           |
+| [[AdwaitaCursors/xterm.png]]  [[NextSpace/IBeam.png]] | xterm               | IBeamCursor:               | TextCursor                |
+| [[AdwaitaCursors/zoom-in.png]]                    | zoom-in             |                            |                           |
+| [[AdwaitaCursors/zoom-out.png]]                   | zoom-out            |                            |                           |
+|                                               |                     |                            |                           |
+|                                               |                     | disappearingItemCursor:    |                           |
+| [[NextSpace/resizeDown.png]]                      | resizeDown.xmc      | resizeDownCursor:          |                           |
+| [[NextSpace/resizeLeft.png]]                      | resizeLeft.xmc      | reesizeLeftCursor:         |                           |
+| [[NextSpace/resizeLeftRight.png]]                 | resizeLeftRight.xmc | resizeLeftRightCursor:     |                           |
+| [[NextSpace/resizeRight.png]]                     | resizeRight.xmc     | resizeRightCursor:         |                           |
+| [[NextSpace/resizeUp.png]]                        | resizeUp.xmc        | resizeUpCursor:            |                           |
+| [[NextSpace/resizeUpDown.png]]                    | resizeUpDown.xmc    | resizeUpDownCursor:        |                           |
+| [[NextSpace/dragCopy.png]]                        | dragCopy.png        | dragCopyCursor:            |                           |
+|                                               |                     | dragLinkCursor:            |                           |
+|                                               |                     |                            |                           |
+| [[NextSpace/IBeam.png]]                           | xterm               | IBeamCursor:               |                           |
 
 NextSpace applications specific cursors.
 (~/Developer/nextspace/Frameworks/Tests/NXAppKit/Cursors/NextSpace/cursors)
