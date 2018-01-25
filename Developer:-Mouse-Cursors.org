@@ -102,10 +102,10 @@ that corresponds to methods name.
 | [[AdwaitaCursors/dnd-none.png]]            |                               | dnd-none            |                            |
 | [[AdwaitaCursors/dotbox.png]]              |                               | dotbox              |                            |
 | [[AdwaitaCursors/fd_double_arrow.png]]     | [[NextSpace/fd_double_arrow.png]] | fd_double_arrow     |                            |
-| [[AdwaitaCursors/grabbing.png]]            |                               | grabbing            | closedHandCursor:          |
-| [[AdwaitaCursors/hand1.png]]               |                               | hand1               | openHandCursor:            |
-| [[AdwaitaCursors/hand2.png]]               |                               | hand2               | pontingHandCursor:         |
-| [[AdwaitaCursors/left_ptr.png]]            |                               | left_ptr            | arrowCursor:               |
+| [[AdwaitaCursors/grabbing.png]]            | [[NextSpace/grabbing.png]]        | grabbing            | closedHandCursor:          |
+| [[AdwaitaCursors/hand1.png]]               | [[NextSpace/hand1.png]]           | hand1               | openHandCursor:            |
+| [[AdwaitaCursors/hand2.png]]               | [[NextSpace/hand2.png]]           | hand2               | pontingHandCursor:         |
+| [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]        | left_ptr            | arrowCursor:               |
 | [[AdwaitaCursors/left_ptr_watch.png]]      |                               | left_ptr_watch      |                            |
 | [[AdwaitaCursors/left_side.png]]           |                               | left_side           |                            |
 | [[AdwaitaCursors/left_tee.png]]            |                               | left_tee            |                            |
