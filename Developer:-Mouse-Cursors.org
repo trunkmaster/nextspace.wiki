@@ -32,6 +32,7 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | sb_v_double_arrow   | VerticalResizeCursor      |
 | [[AdwaitaCursors/watch.png]]               |                                   | watch               | WaitCursor                |
 | [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | xterm               | TextCursor                |
+|                                        |                                   | sizing              | ResizeCursor              |
 
 ** Resize cursors
 AppKit (and GNUstep GUI) has NSCursor's methods =resize*Cursor:= - T-shaped
@@ -105,7 +106,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/pointer-move.png]]        |                                   | pointer-move        |                           |
 | [[AdwaitaCursors/link.png]]                |                                   | link                |                           |
 | [[AdwaitaCursors/pencil.png]]              |                                   | pencil              |                           |
-| [[AdwaitaCursors/question_arrow.png]]      |                                   | question_arrow      |                           |
+| [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      |                           |
 | [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]   | sb_h_double_arrow   |                           |
 | [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | sb_v_double_arrow   |                           |
 | [[AdwaitaCursors/sb_left_arrow.png]]       | [[NextSpace/sb_left_arrow.png]]       | sb_left_arrow       |                           |
@@ -149,11 +150,3 @@ that corresponds to methods name.
 |                                        | [[NextSpace/resizeUpDown.png]]        | resizeUpDown.xmc    | =resizeUpDownCursor=        |
 |                                        | [[NextSpace/dragCopy.png]]            | dragCopy.png        | =dragCopyCursor=            |
 |                                        |                                   |                     | =dragLinkCursor=            |
-
-NextSpace applications specific cursors.
-(~/Developer/nextspace/Frameworks/Tests/NXAppKit/Cursors/NextSpace/cursors)
-
-(?) WindowMaker specific ~/Library/Preferences/.WindowMaker/WindowMaker
-| Setting name | Current value |
-|--------------+---------------|
-| ResizeCursor | sizing        |
