@@ -108,8 +108,6 @@ that corresponds to methods name.
 | [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | left_ptr            | =arrowCursor=               |
 | [[AdwaitaCursors/left_ptr_watch.png]]      |                                   | left_ptr_watch      |                           |
 | [[AdwaitaCursors/link.png]]                |                                   | link                |                           |
-| [[AdwaitaCursors/ll_angle.png]]            |                                   | ll_angle            |                           |
-| [[AdwaitaCursors/lr_angle.png]]            |                                   | lr_angle            |                           |
 | [[AdwaitaCursors/move.png]]                |                                   | move                |                           |
 | [[AdwaitaCursors/pencil.png]]              |                                   | pencil              |                           |
 | [[AdwaitaCursors/plus.png]]                |                                   | plus                |                           |
@@ -131,6 +129,8 @@ that corresponds to methods name.
 | [[AdwaitaCursors/bottom_tee.png]]          |                                   | bottom_tee          |                           |
 | [[AdwaitaCursors/right_tee.png]]           |                                   | right_tee           |                           |
 | [[AdwaitaCursors/left_tee.png]]            |                                   | left_tee            |                           |
+| [[AdwaitaCursors/ll_angle.png]]            |                                   | ll_angle            |                           |
+| [[AdwaitaCursors/lr_angle.png]]            |                                   | lr_angle            |                           |
 | [[AdwaitaCursors/ul_angle.png]]            |                                   | ul_angle            |                           |
 | [[AdwaitaCursors/ur_angle.png]]            |                                   | ur_angle            |                           |
 | [[AdwaitaCursors/watch.png]]               |                                   | watch               |                           |
