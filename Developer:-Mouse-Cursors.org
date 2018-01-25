@@ -91,7 +91,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/bottom_tee.png]]          |                               | bottom_tee          |                            |
 | [[AdwaitaCursors/cell.png]]                |                               | cell                |                            |
 | [[AdwaitaCursors/circle.png]]              |                               | circle              |                            |
-| [[AdwaitaCursors/context-menu.png]]        |                               | context-menu        | contextualMenuCursor:      |
+| [[AdwaitaCursors/context-menu.png]]        | [[NextSpace/conext-menu.png]]     | context-menu        | contextualMenuCursor:      |
 | [[AdwaitaCursors/cross.png]]               |                               | cross               | crosshairCursor:           |
 | [[AdwaitaCursors/crossed_circle.png]]      |                               | crossed_circle      | operationNotAllowedCursor: |
 | [[AdwaitaCursors/dnd-ask.png]]             |                               | dnd-ask             |                            |
