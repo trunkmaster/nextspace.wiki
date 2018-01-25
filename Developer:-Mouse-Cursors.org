@@ -123,7 +123,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/xterm.png]]  [[NextSpace/xterm.png]]                     | xterm               | IBeamCursor:               | TextCursor                |
 | [[AdwaitaCursors/zoom-in.png]]                                        | zoom-in             |                            |                           |
 | [[AdwaitaCursors/zoom-out.png]]                                       | zoom-out            |                            |                           |
-|                                                                   |                     |                            |                           |
+| ------                                                                  |                     |                            |                           |
 |                                                                   |                     | disappearingItemCursor:    |                           |
 | [[NextSpace/resizeDown.png]]                                          | resizeDown.xmc      | resizeDownCursor:          |                           |
 | [[NextSpace/resizeLeft.png]]                                          | resizeLeft.xmc      | reesizeLeftCursor:         |                           |
