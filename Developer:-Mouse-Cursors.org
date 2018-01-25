@@ -17,24 +17,47 @@ aspects and define some rules for NEXTSPACE applications.
 
 For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
 
-** Cursors which returned by NSCursor class
+** NSCursor class methods
+   Cursors returned by NSCursor are inteded to be used by AppKit applications.
+   Application's cursor should be different in look from cursors of Workspace
+   for similar actions. Such actions are: resizing (NSSplitView vs. windows),
+   drag and drop (copying files vs. file operations in Workspace).
+| Workspace                            | Applications                  | NSCursor method           |
+|--------------------------------------+-------------------------------+---------------------------|
+| [[AdwaitaCursors/xterm.png]]             | [[NextSpace/xterm.png]]           | =IBeamCursor=               |
+| [[AdwaitaCursors/cross.png]]             | [[NextSpace/cross.png]]           | =crosshairCursor=           |
+| [[AdwaitaCursors/crossed_circle.png]]    |                               | =operationNotAllowedCursor= |
+| [[AdwaitaCursors/grabbing.png]]          | [[NextSpace/grabbing.png]]        | =closedHandCursor=          |
+| [[AdwaitaCursors/hand1.png]]             | [[NextSpace/hand1.png]]           | =openHandCursor=            |
+| [[AdwaitaCursors/hand2.png]]             | [[NextSpace/hand2.png]]           | =pontingHandCursor=         |
+| [[AdwaitaCursors/left_ptr.png]]          | [[NextSpace/left_ptr.png]]        | =arrowCursor=               |
+| [[AdwaitaCursors/context-menu.png]]      | [[NextSpace/context-menu.png]]    | =contextualMenuCursor=      |
+|                                      |                               | =disappearingItemCursor=    |
+| [[AdwaitaCursors/sb_down_arrow.png]]     | [[NextSpace/resizeDown.png]]      | =resizeDownCursor=          |
+| [[AdwaitaCursors/sb_left_arrow.png]]     | [[NextSpace/resizeLeft.png]]      | =reesizeLeftCursor=         |
+| [[AdwaitaCursors/sb_h_double_arrow.png]] | [[NextSpace/resizeLeftRight.png]] | =resizeLeftRightCursor=     |
+| [[AdwaitaCursors/sb_right_arrow.png]]    | [[NextSpace/resizeRight.png]]     | =resizeRightCursor=         |
+| [[AdwaitaCursors/sb_up_arrow.png]]       | [[NextSpace/resizeUp.png]]        | =resizeUpCursor=            |
+| [[AdwaitaCursors/sb_v_double_arrow.png]] | [[NextSpace/resizeUpDown.png]]    | =resizeUpDownCursor=        |
+| [[AdwaitaCursors/dnd-copy.png]]          | [[NextSpace/dragCopy.png]]        | =dragCopyCursor=            |
+| [[AdwaitaCursors/dnd-link.png]]          |                               | =dragLinkCursor=            |
 
 ** Workspace
-| Adw                                    | NS                                | Theme file name     | WindowMaker setting       |
-|----------------------------------------+-----------------------------------+---------------------+---------------------------|
-| [[AdwaitaCursors/bottom_left_corner.png]]  | [[NextSpace/bottom_left_corner.png]]  | bottom_left_corner  | BottomLeftResizeCursor    |
-| [[AdwaitaCursors/bottom_right_corner.png]] | [[NextSpace/bottom_right_corner.png]] | bottom_right_corner | BottomRightResizeCursor   |
-| [[AdwaitaCursors/top_left_corner.png]]     | [[NextSpace/top_left_corner.png]]     | top_left_corner     | TopLeftResizeCursor       |
-| [[AdwaitaCursors/top_right_corner.png]]    | [[NextSpace/top_right_corner.png]]    | top_right_corner    | TopRightResizeCursor      |
-| [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | SelectCursor              |
-| [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | move                | MoveCursor                |
-| [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | left_ptr            | ArrowCursor, NormalCursor |
-| [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      | QuestionCursor            |
-| [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]   | sb_h_double_arrow   | HorizontalResizeCursor    |
-| [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | sb_v_double_arrow   | VerticalResizeCursor      |
-| [[AdwaitaCursors/watch.png]]               |                                   | watch               | WaitCursor                |
-| [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | xterm               | TextCursor                |
-|                                        |                                   | sizing              | ResizeCursor              |
+| Adw                                    | NS                                | WindowMaker setting       |
+|----------------------------------------+-----------------------------------+---------------------------|
+| [[AdwaitaCursors/bottom_left_corner.png]]  | [[NextSpace/bottom_left_corner.png]]  | BottomLeftResizeCursor    |
+| [[AdwaitaCursors/bottom_right_corner.png]] | [[NextSpace/bottom_right_corner.png]] | BottomRightResizeCursor   |
+| [[AdwaitaCursors/top_left_corner.png]]     | [[NextSpace/top_left_corner.png]]     | TopLeftResizeCursor       |
+| [[AdwaitaCursors/top_right_corner.png]]    | [[NextSpace/top_right_corner.png]]    | TopRightResizeCursor      |
+| [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | SelectCursor              |
+| [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | MoveCursor                |
+| [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | ArrowCursor, NormalCursor |
+| [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | QuestionCursor            |
+| [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]   | HorizontalResizeCursor    |
+| [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | VerticalResizeCursor      |
+| [[AdwaitaCursors/watch.png]]               |                                   | WaitCursor                |
+| [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | TextCursor                |
+|                                        |                                   | ResizeCursor              |
 
 ** Resize cursors
 AppKit (and GNUstep GUI) has NSCursor's methods =resize*Cursor:= - T-shaped
@@ -89,7 +112,8 @@ replaced application menu) should change cursor image on mouse enter.
      user point of view: "I drag the object, what will happen if I release the
      mouse? Nothing? Okay, what will happen if I see cursor changed to crossed
      circle? Nothing again? So, why my system has to different mouse cursors
-     for one result?" It's confusing.
+     for one result?" And forgot to mention "dnd-no-drop"
+     ([[AdwaitaCursors/dnd-no-drop.png]]). It's confusing.
      To remove confusion it's normal to link dnd-none to crossed-circle.
    * cell
    * circle
@@ -161,7 +185,6 @@ that corresponds to methods name.
 | [[AdwaitaCursors/zoom-out.png]]            |                                   | zoom-out            |                           |
 | [[AdwaitaCursors/cell.png]]                |                                   | cell                |                           |
 | [[AdwaitaCursors/dotbox.png]]              |                                   | dotbox              |                           |
-|                                        |                                   |                     |                           |
 | N/A                                    |                                   |                     | =disappearingItemCursor=    |
 | [[AdwaitaCursors/sb_down_arrow.png]]       | [[NextSpace/resizeDown.png]]          | resizeDown.xmc      | =resizeDownCursor=          |
 | [[AdwaitaCursors/sb_left_arrow.png]]       | [[NextSpace/resizeLeft.png]]          | resizeLeft.xmc      | =reesizeLeftCursor=         |
