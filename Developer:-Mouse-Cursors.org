@@ -134,7 +134,7 @@ that corresponds to methods name.
 | [[NextSpace/dragCopy.png]]                                            | dragCopy.png        | dragCopyCursor:            |                           |
 |                                                                   |                     | dragLinkCursor:            |                           |
 |                                                                   |                     |                            |                           |
-| [[NextSpace/IBeam.png]]                                               | xterm               | IBeamCursor:               |                           |
+| [[NextSpace/xterm.png]]                                               | xterm               | IBeamCursor:               |                           |
 
 NextSpace applications specific cursors.
 (~/Developer/nextspace/Frameworks/Tests/NXAppKit/Cursors/NextSpace/cursors)
