@@ -56,17 +56,18 @@ Link operation cursor - =dragLinkCursor:= method. Adwaita theme: "dnd-link".
 Workspace use the same images as AppKit does.
 
 ** Grabbing
-Some applications need to use some sort of drag and drop: grabbing. It is not a
-drag and drop by nature (e.g. dragging document or image to scroll visible
-rectangle).
+   Some applications need to use some sort of drag and drop: grabbing. It is not a
+   drag and drop by nature (e.g. dragging document or image to scroll visible
+   rectangle).
 
-Application should indicate possibility of such operation by "open hand"
-cursor (=openHandCursor:= NSCursor's method, "hand1" in Adwaita) while mouse is
-over part of application window that can be grabbed. Clicking and holding mouse
-button action must change cursor image to "closed hand" (=closedHandCursor:=
-method, "grabbing" in Adwaita).
+   Application should indicate possibility of such operation by "open hand"
+   cursor (=openHandCursor:= NSCursor's method, "hand1" in Adwaita) while mouse is
+   over part of application window that can be grabbed. Clicking and holding mouse
+   button action must change cursor image to "closed hand" (=closedHandCursor:=
+   method, "grabbing" in Adwaita).
 
-Workspace use Xorg theme cursor with name "move" (four-side arrows image). Used for dragging windows.
+   Workspace use Xorg theme cursor with name "move" (four-side arrows
+   image). Used for dragging windows.
 
 ** Contextual menu cursor
 Used only inside applications.
@@ -76,6 +77,24 @@ Every view that has special context menu (called by right-clicking on it:
 replaced application menu) should change cursor image on mouse enter.
 
 ** Text cursors
+** Notes on some mouse cursors
+   There are some mouse cursors in Adwaita theme which confuse me. Here they
+   are:
+   * dnd-none [[Adwaita/dnd-none]] - I guess it's used by some GNOME or KDE
+     applications. Suppose this cursor means "user drags some object but no
+     action will be taken on drop". What's the difference from "drop operation
+     is not allowed" (crossed-circle [[Adwaita/crossed-circle.png]])? From the
+     user point of view: "I drag the object, what will happen if I release the
+     mouse? Nothing? Okay, whath will happen if I see cursor change to crossed
+     circle? Nothing? Why my system has to different mouse cursor for one
+     result?" It's confusing.
+     To remove confusion it's normal to link dnd-none to crossed-circle.
+   * cell
+   * circle
+   * dotbox
+   * pointer-move
+   * link
+   
 ** Summary of mouse cursors
 This tables are inteded to connect all points - Xcursor theme files, AppKit
 methods and Workspace (WindowMaker) settings.
@@ -110,6 +129,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/right_ptr.png]]           | [[NextSpace/right_ptr.png]]           | right_ptr           |                           |
 | [[AdwaitaCursors/pointer-move.png]]        |                                   | pointer-move        |                           |
 | [[AdwaitaCursors/link.png]]                |                                   | link                |                           |
+| [[AdwaitaCursors/circle.png]]              |                                   | circle              |                           |
 | [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]   | sb_h_double_arrow   |                           |
 | [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | sb_v_double_arrow   |                           |
 | [[AdwaitaCursors/sb_left_arrow.png]]       | [[NextSpace/sb_left_arrow.png]]       | sb_left_arrow       |                           |
@@ -138,7 +158,6 @@ that corresponds to methods name.
 | [[AdwaitaCursors/zoom-in.png]]             |                                   | zoom-in             |                           |
 | [[AdwaitaCursors/zoom-out.png]]            |                                   | zoom-out            |                           |
 | [[AdwaitaCursors/cell.png]]                |                                   | cell                |                           |
-| [[AdwaitaCursors/circle.png]]              |                                   | circle              |                           |
 | [[AdwaitaCursors/dotbox.png]]              |                                   | dotbox              |                           |
 |                                        |                                   |                     |                           |
 |                                        |                                   |                     | =disappearingItemCursor=    |
