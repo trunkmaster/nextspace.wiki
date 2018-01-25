@@ -24,14 +24,14 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
    drag and drop (copying files vs. file operations in Workspace).
 | Workspace                       | Applications                      | NSCursor method           |
 |---------------------------------+-----------------------------------+---------------------------|
+|                                 | [[NextSpace/left_ptr.png]]            | =arrowCursor=               |
+|                                 | [[NextSpace/context-menu.png]]        | =contextualMenuCursor=      |
 | [[NextSpace/xterm.png]]             | [[NextSpace/xterm.png]]               | =IBeamCursor=               |
 | [[NextSpace/cross.png]]             | [[NextSpace/cross.png]]               | =crosshairCursor=           |
 |                                 | [[AdwaitaCursors/crossed_circle.png]] | =operationNotAllowedCursor= |
 |                                 | [[NextSpace/grabbing.png]]            | =closedHandCursor=          |
 |                                 | [[NextSpace/hand1.png]]               | =openHandCursor=            |
 |                                 | [[NextSpace/hand2.png]]               | =pontingHandCursor=         |
-|                                 | [[NextSpace/left_ptr.png]]            | =arrowCursor=               |
-|                                 | [[NextSpace/context-menu.png]]        | =contextualMenuCursor=      |
 |                                 |                                   | =disappearingItemCursor=    |
 | [[NextSpace/sb_down_arrow.png]]     | [[NextSpace/resizeDown.png]]          | =resizeDownCursor=          |
 | [[NextSpace/sb_left_arrow.png]]     | [[NextSpace/resizeLeft.png]]          | =reesizeLeftCursor=         |
@@ -43,42 +43,32 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 |                                 |                                   | =dragLinkCursor=            |
 
 ** Workspace
-| Adw                                    | NS                                | WindowMaker setting       |
-|----------------------------------------+-----------------------------------+---------------------------|
-| [[AdwaitaCursors/bottom_left_corner.png]]  | [[NextSpace/bottom_left_corner.png]]  | BottomLeftResizeCursor    |
-| [[AdwaitaCursors/bottom_right_corner.png]] | [[NextSpace/bottom_right_corner.png]] | BottomRightResizeCursor   |
-| [[AdwaitaCursors/top_left_corner.png]]     | [[NextSpace/top_left_corner.png]]     | TopLeftResizeCursor       |
-| [[AdwaitaCursors/top_right_corner.png]]    | [[NextSpace/top_right_corner.png]]    | TopRightResizeCursor      |
-| [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | SelectCursor              |
-| [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | MoveCursor                |
-| [[AdwaitaCursors/left_ptr.png]]            | [[NextSpace/left_ptr.png]]            | ArrowCursor, NormalCursor |
-| [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | QuestionCursor            |
-| [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]   | HorizontalResizeCursor    |
-| [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]   | VerticalResizeCursor      |
-| [[AdwaitaCursors/watch.png]]               |                                   | WaitCursor                |
-| [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | TextCursor                |
-|                                        |                                   | ResizeCursor              |
-
-** Resize cursors
-AppKit (and GNUstep GUI) has NSCursor's methods =resize*Cursor:= - T-shaped
-cursor with arrow. These types of cursor are designed to use inside
-applications (resizing NSSplitView, resizing columns in NSTableView etc.).
-
-Workspace use plain-shaped arrows (without perpendicular lines to arrow plane).
-These cursors' names are prefixed with "sb_" (sb_down_arrow, sb_up_arrow,
-sb_right_arrow, sb_left_arrow, sb_h_double_arrow, sb_v_double_arrow) inside
-Xorg theme. 
+| Image                             | WindowMaker setting       |
+|-----------------------------------+---------------------------|
+| [[NextSpace/bottom_left_corner.png]]  | BottomLeftResizeCursor    |
+| [[NextSpace/bottom_right_corner.png]] | BottomRightResizeCursor   |
+| [[NextSpace/top_left_corner.png]]     | TopLeftResizeCursor       |
+| [[NextSpace/top_right_corner.png]]    | TopRightResizeCursor      |
+| [[NextSpace/cross.png]]               | SelectCursor              |
+| [[NextSpace/move.png]]                | MoveCursor                |
+| [[NextSpace/left_ptr.png]]            | ArrowCursor, NormalCursor |
+| [[NextSpace/question_arrow.png]]      | QuestionCursor            |
+| [[NextSpace/sb_h_double_arrow.png]]   | HorizontalResizeCursor    |
+| [[NextSpace/sb_v_double_arrow.png]]   | VerticalResizeCursor      |
+|                                   | WaitCursor                |
+| [[NextSpace/xterm.png]]               | TextCursor                |
+|                                   | ResizeCursor              |
 
 ** Drag and Drop
-Move operation cursor - green arrow. Recoloured version of arrow cursor
-(arrowCursor:). This cursor is set by AppKit on move drag and drop operation.
-Adwaita theme name: "dnd-move".
+   Move operation cursor - green arrow. Recoloured version of arrow cursor
+   (arrowCursor:). This cursor is set by AppKit on move drag and drop operation.
+   Adwaita theme name: "dnd-move".
 
-Copy operarion cursor - =dragCopyCursor:= method. Adwaita theme: "dnd-copy". 
+   Copy operarion cursor - =dragCopyCursor:= method. Adwaita theme: "dnd-copy". 
 
-Link operation cursor - =dragLinkCursor:= method. Adwaita theme: "dnd-link".
+   Link operation cursor - =dragLinkCursor:= method. Adwaita theme: "dnd-link".
 
-Workspace use the same images as AppKit does.
+   Workspace use the same images as AppKit does.
 
 ** Grabbing
    Some applications need to use some sort of drag and drop: grabbing. It is not a
@@ -94,14 +84,6 @@ Workspace use the same images as AppKit does.
    Workspace use Xorg theme cursor with name "move" (four-side arrows
    image). Used for dragging windows.
 
-** Contextual menu cursor
-Used only inside applications.
-AppKit: contextualMenuCursor:.
-Adwaita: context-menu.
-Every view that has special context menu (called by right-clicking on it:
-replaced application menu) should change cursor image on mouse enter.
-
-** Text cursors
 ** Notes on some mouse cursors
    There are some mouse cursors in Adwaita theme which confuse me. Here they
    are:
@@ -115,14 +97,14 @@ replaced application menu) should change cursor image on mouse enter.
      for one result?" And forgot to mention "dnd-no-drop"
      ([[AdwaitaCursors/dnd-no-drop.png]]). It's confusing.
      To remove confusion it's normal to link dnd-none to crossed-circle.
-   * cell
-   * circle
-   * dotbox
-   * pointer-move
-   * link
+   * cell - what does it mean?
+   * circle - what does it mean?
+   * dotbox - what does it mean?
+   * pointer-move - moving mouse pointer with keyboard?
+   * link - why we need another link cursor?
    
 ** Summary
-This tables are inteded to connect all points - Xcursor theme files, AppKit
+This tables are inteded to connect all points - Xcursor theme files, NSCursor
 methods and Workspace (WindowMaker) settings.
 Theme file name without file extension is a Adwaita theme file name.
 File names with 'xmc' file extension are new cursors. These cursors have names
@@ -192,5 +174,5 @@ that corresponds to methods name.
 | [[AdwaitaCursors/sb_right_arrow.png]]      | [[NextSpace/resizeRight.png]]         | resizeRight.xmc     | =resizeRightCursor=         |
 | [[AdwaitaCursors/sb_up_arrow.png]]         | [[NextSpace/resizeUp.png]]            | resizeUp.xmc        | =resizeUpCursor=            |
 | [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/resizeUpDown.png]]        | resizeUpDown.xmc    | =resizeUpDownCursor=        |
-| [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpace/dragCopy.png]]            | dragCopy.png        | =dragCopyCursor=            |
-| [[AdwaitaCursors/dnd-link.png]]            |                                   |                     | =dragLinkCursor=            |
+| [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpace/dragCopy.png]]            | dragCopy.xmc        | =dragCopyCursor=            |
+| [[AdwaitaCursors/dnd-link.png]]            |                                   | dragLink.xmc        | =dragLinkCursor=            |
