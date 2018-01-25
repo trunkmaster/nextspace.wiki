@@ -120,14 +120,14 @@ that corresponds to methods name.
 | [[AdwaitaCursors/right_ptr.png]]           |                               | right_ptr           |                            |
 | [[AdwaitaCursors/right_side.png]]          |                               | right_side          |                            |
 | [[AdwaitaCursors/right_tee.png]]           |                               | right_tee           |                            |
-| [[AdwaitaCursors/sb_down_arrow.png]]       |                               | sb_down_arrow       |                            |
-| [[AdwaitaCursors/sb_h_double_arrow.png]]   |                               | sb_h_double_arrow   |                            |
-| [[AdwaitaCursors/sb_left_arrow.png]]       |                               | sb_left_arrow       |                            |
-| [[AdwaitaCursors/sb_right_arrow.png]]      |                               | sb_right_arrow      |                            |
-| [[AdwaitaCursors/sb_up_arrow.png]]         |                               | sb_up_arrow         |                            |
-| [[AdwaitaCursors/sb_v_double_arrow.png]]   |                               | sb_v_double_arrow   |                            |
-| [[AdwaitaCursors/tcross.png]]              |                               | tcross              |                            |
-| [[AdwaitaCursors/top_left_corner.png]]     |                               | top_left_corner     |                            |
+| [[AdwaitaCursors/sb_down_arrow.png]]       | [[NextSpace/sb_down_arrow.png]]      | sb_down_arrow       | |
+| [[AdwaitaCursors/sb_h_double_arrow.png]]   | [[NextSpace/sb_h_double_arrow.png]]  | sb_h_double_arrow   | |
+| [[AdwaitaCursors/sb_left_arrow.png]]       | [[NextSpace/sb_left_arrow.png]]      | sb_left_arrow       | |
+| [[AdwaitaCursors/sb_right_arrow.png]]      | [[NextSpace/sb_right_arrow.png]]     | sb_right_arrow      | |
+| [[AdwaitaCursors/sb_up_arrow.png]]         | [[NextSpace/sb_up_arrow.png]]        | sb_up_arrow         | |
+| [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/sb_v_double_arrow.png]]  | sb_v_double_arrow   | |
+| [[AdwaitaCursors/tcross.png]]              |                               | tcross              | |
+| [[AdwaitaCursors/top_left_corner.png]]     |                               | top_left_corner     | |
 | [[AdwaitaCursors/top_right_corner.png]]    |                               | top_right_corner    |                            |
 | [[AdwaitaCursors/top_side.png]]            |                               | top_side            |                            |
 | [[AdwaitaCursors/top_tee.png]]             |                               | top_tee             |                            |
