@@ -95,7 +95,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/dnd-move.png]]            |                                   | dnd-move            |                           |
 | [[AdwaitaCursors/dnd-no-drop.png]]         |                                   | dnd-no-drop         |                           |
 | [[AdwaitaCursors/dnd-none.png]]            |                                   | dnd-none            |                           |
-| [[AdwaitaCursors/move.png]]                |                                   | move                |                           |
+| [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | move                |                           |
 | [[AdwaitaCursors/grabbing.png]]            | [[NextSpace/grabbing.png]]            | grabbing            | =closedHandCursor=          |
 | [[AdwaitaCursors/hand1.png]]               | [[NextSpace/hand1.png]]               | hand1               | =openHandCursor=            |
 | [[AdwaitaCursors/hand2.png]]               | [[NextSpace/hand2.png]]               | hand2               | =pontingHandCursor=         |
