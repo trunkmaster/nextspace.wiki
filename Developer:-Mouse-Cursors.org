@@ -80,10 +80,10 @@ replaced application menu) should change cursor image on mouse enter.
 ** Notes on some mouse cursors
    There are some mouse cursors in Adwaita theme which confuse me. Here they
    are:
-   * dnd-none [[AdwaitaCursors/dnd-none]] - I guess it's used by some GNOME or KDE
+   * dnd-none [[AdwaitaCursors/dnd-none.png]] - I guess it's used by some GNOME or KDE
      applications. Suppose this cursor means "user drags some object but no
      action will be taken on drop". What's the difference from "drop operation
-     is not allowed" (crossed-circle [[AdwaitaCursors/crossed-circle.png]])? From the
+     is not allowed" (crossed-circle [[AdwaitaCursors/crossed_circle.png]])? From the
      user point of view: "I drag the object, what will happen if I release the
      mouse? Nothing? Okay, what will happen if I see cursor change to crossed
      circle? Nothing? So, why my system has to different mouse cursors for one
