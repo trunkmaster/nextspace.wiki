@@ -18,7 +18,7 @@ aspects and define some rules for NEXTSPACE applications.
 For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
 
 ** Workspace
-| Adwaita                                | NextSpace           | Theme file name     | WindowMaker setting       |
+| Adw                                    | NS                  | Theme file name     | WindowMaker setting       |
 |----------------------------------------+---------------------+---------------------+---------------------------|
 | [[AdwaitaCursors/bottom_left_corner.png]]  |                     | bottom_left_corner  | BottomLeftResizeCursor    |
 | [[AdwaitaCursors/bottom_right_corner.png]] |                     | bottom_right_corner | BottomRightResizeCursor   |
@@ -81,7 +81,7 @@ methods and Workspace (WindowMaker) settings.
 Theme file name without file extension is a Adwaita theme file name.
 File names with 'xmc' file extension are new cursors. These cursors have names
 that corresponds to methods name.
-| Adwaita                                | NS                            | Theme file name     | NSCursor method            |
+| Adw                                    | NS                            | Theme file name     | NSCursor method            |
 |----------------------------------------+-------------------------------+---------------------+----------------------------|
 | [[AdwaitaCursors/all-scroll.png]]          |                               | all-scroll          |                            |
 | [[AdwaitaCursors/bd_double_arrow.png]]     |                               | bd_double_arrow     |                            |
