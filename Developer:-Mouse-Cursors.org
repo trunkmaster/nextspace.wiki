@@ -150,10 +150,10 @@ that corresponds to methods name.
 | [[AdwaitaCursors/bottom_right_corner.png]] | [[NextSpace/bottom_right_corner.png]] | bottom_right_corner |                           |
 | [[AdwaitaCursors/top_left_corner.png]]     | [[NextSpace/top_left_corner.png]]     | top_left_corner     |                           |
 | [[AdwaitaCursors/top_right_corner.png]]    | [[NextSpace/top_right_corner.png]]    | top_right_corner    |                           |
-| [[AdwaitaCursors/top_side.png]]            |                                   | top_side            |                           |
-| [[AdwaitaCursors/bottom_side.png]]         |                                   | bottom_side         |                           |
-| [[AdwaitaCursors/left_side.png]]           |                                   | left_side           |                           |
-| [[AdwaitaCursors/right_side.png]]          |                                   | right_side          |                           |
+| [[AdwaitaCursors/top_side.png]]            | [[NextSpace/top_side.png]]            | top_side            |                           |
+| [[AdwaitaCursors/bottom_side.png]]         | [[NextSpace/bottom_side.png]]         | bottom_side         |                           |
+| [[AdwaitaCursors/left_side.png]]           | [[NextSpace/left_side.png]]           | left_side           |                           |
+| [[AdwaitaCursors/right_side.png]]          | [[NextSpace/right_side.png]]          | right_side          |                           |
 | [[AdwaitaCursors/top_tee.png]]             |                                   | top_tee             |                           |
 | [[AdwaitaCursors/bottom_tee.png]]          |                                   | bottom_tee          |                           |
 | [[AdwaitaCursors/right_tee.png]]           |                                   | right_tee           |                           |
