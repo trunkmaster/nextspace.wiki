@@ -117,7 +117,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/xterm.png]]               | [[NextSpace/xterm.png]]               | xterm               | =IBeamCursor=               |
 | [[AdwaitaCursors/vertical-text.png]]       |                                   | vertical-text       |                           |
 | [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | =crosshairCursor=           |
-| [[AdwaitaCursors/tcross.png]]              |                                   | tcross              |                           |
+| [[AdwaitaCursors/tcross.png]]              | [[NextSpace/tcross.png]]              | tcross              |                           |
 | [[AdwaitaCursors/crossed_circle.png]]      |                                   | crossed_circle      | =operationNotAllowedCursor= |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      |                           |
 | [[AdwaitaCursors/dnd-ask.png]]             |                                   | dnd-ask             |                           |
