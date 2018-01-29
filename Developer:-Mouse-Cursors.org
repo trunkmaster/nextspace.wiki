@@ -158,10 +158,10 @@ that corresponds to methods name.
 | [[AdwaitaCursors/bottom_tee.png]]          |                                   | bottom_tee          |                           |
 | [[AdwaitaCursors/right_tee.png]]           |                                   | right_tee           |                           |
 | [[AdwaitaCursors/left_tee.png]]            |                                   | left_tee            |                           |
-| [[AdwaitaCursors/ll_angle.png]]            |                                   | ll_angle            |                           |
-| [[AdwaitaCursors/lr_angle.png]]            |                                   | lr_angle            |                           |
-| [[AdwaitaCursors/ul_angle.png]]            |                                   | ul_angle            |                           |
-| [[AdwaitaCursors/ur_angle.png]]            |                                   | ur_angle            |                           |
+| [[AdwaitaCursors/ll_angle.png]]            | [[NextSpace/ll_angle.png]]            | ll_angle            |                           |
+| [[AdwaitaCursors/lr_angle.png]]            | [[NextSpace/lr_angle.png]]            | lr_angle            |                           |
+| [[AdwaitaCursors/ul_angle.png]]            | [[NextSpace/ul_angle.png]]            | ul_angle            |                           |
+| [[AdwaitaCursors/ur_angle.png]]            | [[NextSpace/ur_angle.png]]            | ur_angle            |                           |
 | [[AdwaitaCursors/pencil.png]]              |                                   | pencil              |                           |
 | [[AdwaitaCursors/zoom-in.png]]             |                                   | zoom-in             |                           |
 | [[AdwaitaCursors/zoom-out.png]]            |                                   | zoom-out            |                           |
