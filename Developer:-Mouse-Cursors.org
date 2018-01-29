@@ -22,25 +22,25 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
    Application's cursor should be different in look from cursors of Workspace
    for similar actions. Such actions are: resizing (NSSplitView vs. windows),
    drag and drop (copying files vs. file operations in Workspace).
-| Workspace                       | Applications                      | NSCursor method           |
-|---------------------------------+-----------------------------------+---------------------------|
-|                                 | [[NextSpace/left_ptr.png]]            | =arrowCursor=               |
-|                                 | [[NextSpace/context-menu.png]]        | =contextualMenuCursor=      |
-| [[NextSpace/xterm.png]]             | [[NextSpace/xterm.png]]               | =IBeamCursor=               |
-| [[NextSpace/cross.png]]             | [[NextSpace/cross.png]]               | =crosshairCursor=           |
-|                                 | [[AdwaitaCursors/crossed_circle.png]] | =operationNotAllowedCursor= |
-|                                 | [[NextSpace/grabbing.png]]            | =closedHandCursor=          |
-|                                 | [[NextSpace/hand1.png]]               | =openHandCursor=            |
-|                                 | [[NextSpace/hand2.png]]               | =pontingHandCursor=         |
-|                                 |                                   | =disappearingItemCursor=    |
-| [[NextSpace/sb_down_arrow.png]]     | [[NextSpace/resizeDown.png]]          | =resizeDownCursor=          |
-| [[NextSpace/sb_left_arrow.png]]     | [[NextSpace/resizeLeft.png]]          | =reesizeLeftCursor=         |
-| [[NextSpace/sb_h_double_arrow.png]] | [[NextSpace/resizeLeftRight.png]]     | =resizeLeftRightCursor=     |
-| [[NextSpace/sb_right_arrow.png]]    | [[NextSpace/resizeRight.png]]         | =resizeRightCursor=         |
-| [[NextSpace/sb_up_arrow.png]]       | [[NextSpace/resizeUp.png]]            | =resizeUpCursor=            |
-| [[NextSpace/sb_v_double_arrow.png]] | [[NextSpace/resizeUpDown.png]]        | =resizeUpDownCursor=        |
-|                                 | [[NextSpace/dragCopy.png]]            | =dragCopyCursor=            |
-|                                 | [[NextSpace/dragLink.png]]            | =dragLinkCursor=            |
+| Applications                      | NSCursor method           |
+|-----------------------------------+---------------------------|
+| [[NextSpace/left_ptr.png]]            | =arrowCursor=               |
+| [[NextSpace/context-menu.png]]        | =contextualMenuCursor=      |
+| [[NextSpace/xterm.png]]               | =IBeamCursor=               |
+| [[NextSpace/cross.png]]               | =crosshairCursor=           |
+| [[AdwaitaCursors/crossed_circle.png]] | =operationNotAllowedCursor= |
+| [[NextSpace/grabbing.png]]            | =closedHandCursor=          |
+| [[NextSpace/hand1.png]]               | =openHandCursor=            |
+| [[NextSpace/hand2.png]]               | =pontingHandCursor=         |
+|                                   | =disappearingItemCursor=    |
+| [[NextSpace/resizeDown.png]]          | =resizeDownCursor=          |
+| [[NextSpace/resizeLeft.png]]          | =reesizeLeftCursor=         |
+| [[NextSpace/resizeLeftRight.png]]     | =resizeLeftRightCursor=     |
+| [[NextSpace/resizeRight.png]]         | =resizeRightCursor=         |
+| [[NextSpace/resizeUp.png]]            | =resizeUpCursor=            |
+| [[NextSpace/resizeUpDown.png]]        | =resizeUpDownCursor=        |
+| [[NextSpace/dragCopy.png]]            | =dragCopyCursor=            |
+| [[NextSpace/dragLink.png]]            | =dragLinkCursor=            |
 
 ** Workspace
 | Image                             | WindowMaker setting       |
