@@ -22,7 +22,7 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
    Application's cursor should be different in look from cursors of Workspace
    for similar actions. Such actions are: resizing (NSSplitView vs. windows),
    drag and drop (copying files vs. file operations in Workspace).
-| Applications                      | NSCursor method           |
+| Image                             | NSCursor method           |
 |-----------------------------------+---------------------------|
 | [[NextSpace/left_ptr.png]]            | =arrowCursor=               |
 | [[NextSpace/context-menu.png]]        | =contextualMenuCursor=      |
