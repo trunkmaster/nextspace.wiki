@@ -154,10 +154,10 @@ that corresponds to methods name.
 | [[AdwaitaCursors/bottom_side.png]]         | [[NextSpace/bottom_side.png]]         | bottom_side         |                           |
 | [[AdwaitaCursors/left_side.png]]           | [[NextSpace/left_side.png]]           | left_side           |                           |
 | [[AdwaitaCursors/right_side.png]]          | [[NextSpace/right_side.png]]          | right_side          |                           |
-| [[AdwaitaCursors/top_tee.png]]             |                                   | top_tee             |                           |
-| [[AdwaitaCursors/bottom_tee.png]]          |                                   | bottom_tee          |                           |
-| [[AdwaitaCursors/right_tee.png]]           |                                   | right_tee           |                           |
-| [[AdwaitaCursors/left_tee.png]]            |                                   | left_tee            |                           |
+| [[AdwaitaCursors/top_tee.png]]             | [[NextSpace/top_tee.png]]             | top_tee             |                           |
+| [[AdwaitaCursors/bottom_tee.png]]          | [[NextSpace/bottom_tee.png]]          | bottom_tee          |                           |
+| [[AdwaitaCursors/right_tee.png]]           | [[NextSpace/right_tee.png]]           | right_tee           |                           |
+| [[AdwaitaCursors/left_tee.png]]            | [[NextSpace/left_tee.png]]            | left_tee            |                           |
 | [[AdwaitaCursors/ll_angle.png]]            | [[NextSpace/ll_angle.png]]            | ll_angle            |                           |
 | [[AdwaitaCursors/lr_angle.png]]            | [[NextSpace/lr_angle.png]]            | lr_angle            |                           |
 | [[AdwaitaCursors/ul_angle.png]]            | [[NextSpace/ul_angle.png]]            | ul_angle            |                           |
