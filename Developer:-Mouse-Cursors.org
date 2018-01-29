@@ -40,7 +40,7 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[NextSpace/sb_up_arrow.png]]       | [[NextSpace/resizeUp.png]]            | =resizeUpCursor=            |
 | [[NextSpace/sb_v_double_arrow.png]] | [[NextSpace/resizeUpDown.png]]        | =resizeUpDownCursor=        |
 |                                 | [[NextSpace/dragCopy.png]]            | =dragCopyCursor=            |
-|                                 |                                   | =dragLinkCursor=            |
+|                                 | [[NextSpace/dragLink.png]]            | =dragLinkCursor=            |
 
 ** Workspace
 | Image                             | WindowMaker setting       |
@@ -175,4 +175,4 @@ that corresponds to methods name.
 | [[AdwaitaCursors/sb_up_arrow.png]]         | [[NextSpace/resizeUp.png]]            | resizeUp.xmc        | =resizeUpCursor=            |
 | [[AdwaitaCursors/sb_v_double_arrow.png]]   | [[NextSpace/resizeUpDown.png]]        | resizeUpDown.xmc    | =resizeUpDownCursor=        |
 | [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpace/dragCopy.png]]            | dragCopy.xmc        | =dragCopyCursor=            |
-| [[AdwaitaCursors/dnd-link.png]]            |                                   | dragLink.xmc        | =dragLinkCursor=            |
+| [[AdwaitaCursors/dnd-link.png]]            | [[NextSpace/dragLink.png]]            | dragLink.xmc        | =dragLinkCursor=            |
