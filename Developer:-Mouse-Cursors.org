@@ -121,9 +121,9 @@ that corresponds to methods name.
 | [[AdwaitaCursors/crossed_circle.png]]      |                                   | crossed_circle      | =operationNotAllowedCursor= |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      |                           |
 | [[AdwaitaCursors/dnd-ask.png]]             |                                   | dnd-ask             |                           |
-| [[AdwaitaCursors/dnd-copy.png]]            |                                   | dnd-copy            |                           |
-| [[AdwaitaCursors/dnd-link.png]]            |                                   | dnd-link            |                           |
-| [[AdwaitaCursors/dnd-move.png]]            |                                   | dnd-move            |                           |
+| [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpace/dnd-copy.png]]            | dnd-copy            |                           |
+| [[AdwaitaCursors/dnd-link.png]]            | [[NextSpace/dnd-link.png]]            | dnd-link            |                           |
+| [[AdwaitaCursors/dnd-move.png]]            | [[NextSpace/dnd-move.png]]            | dnd-move            |                           |
 | [[AdwaitaCursors/dnd-no-drop.png]]         |                                   | dnd-no-drop         |                           |
 | [[AdwaitaCursors/dnd-none.png]]            |                                   | dnd-none            |                           |
 | [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | move                |                           |
