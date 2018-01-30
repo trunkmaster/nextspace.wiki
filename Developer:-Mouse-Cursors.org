@@ -22,25 +22,25 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
    Application's cursor should be different in look from cursors of Workspace
    for similar actions. Such actions are: resizing (NSSplitView vs. windows),
    drag and drop (copying files vs. file operations in Workspace).
-| Image                             | NSCursor method           |
-|-----------------------------------+---------------------------|
-| [[NextSpace/left_ptr.png]]            | =arrowCursor=               |
-| [[NextSpace/context-menu.png]]        | =contextualMenuCursor=      |
-| [[NextSpace/xterm.png]]               | =IBeamCursor=               |
-| [[NextSpace/cross.png]]               | =crosshairCursor=           |
-| [[AdwaitaCursors/crossed_circle.png]] | =operationNotAllowedCursor= |
-| [[NextSpace/grabbing.png]]            | =closedHandCursor=          |
-| [[NextSpace/hand1.png]]               | =openHandCursor=            |
-| [[NextSpace/hand2.png]]               | =pontingHandCursor=         |
-|                                   | =disappearingItemCursor=    |
-| [[NextSpace/resizeDown.png]]          | =resizeDownCursor=          |
-| [[NextSpace/resizeLeft.png]]          | =reesizeLeftCursor=         |
-| [[NextSpace/resizeLeftRight.png]]     | =resizeLeftRightCursor=     |
-| [[NextSpace/resizeRight.png]]         | =resizeRightCursor=         |
-| [[NextSpace/resizeUp.png]]            | =resizeUpCursor=            |
-| [[NextSpace/resizeUpDown.png]]        | =resizeUpDownCursor=        |
-| [[NextSpace/dragCopy.png]]            | =dragCopyCursor=            |
-| [[NextSpace/dragLink.png]]            | =dragLinkCursor=            |
+| Image                         | NSCursor method           |
+|-------------------------------+---------------------------|
+| [[NextSpace/left_ptr.png]]        | =arrowCursor=               |
+| [[NextSpace/context-menu.png]]    | =contextualMenuCursor=      |
+| [[NextSpace/xterm.png]]           | =IBeamCursor=               |
+| [[NextSpace/cross.png]]           | =crosshairCursor=           |
+| [[NextSpace/crossed_circle.png]]  | =operationNotAllowedCursor= |
+| [[NextSpace/grabbing.png]]        | =closedHandCursor=          |
+| [[NextSpace/hand1.png]]           | =openHandCursor=            |
+| [[NextSpace/hand2.png]]           | =pontingHandCursor=         |
+|                               | =disappearingItemCursor=    |
+| [[NextSpace/resizeDown.png]]      | =resizeDownCursor=          |
+| [[NextSpace/resizeLeft.png]]      | =reesizeLeftCursor=         |
+| [[NextSpace/resizeLeftRight.png]] | =resizeLeftRightCursor=     |
+| [[NextSpace/resizeRight.png]]     | =resizeRightCursor=         |
+| [[NextSpace/resizeUp.png]]        | =resizeUpCursor=            |
+| [[NextSpace/resizeUpDown.png]]    | =resizeUpDownCursor=        |
+| [[NextSpace/dragCopy.png]]        | =dragCopyCursor=            |
+| [[NextSpace/dragLink.png]]        | =dragLinkCursor=            |
 
 ** Workspace
 | Image                             | WindowMaker setting       |
@@ -118,14 +118,14 @@ that corresponds to methods name.
 | [[AdwaitaCursors/vertical-text.png]]       |                                   | vertical-text       |                           |
 | [[AdwaitaCursors/cross.png]]               | [[NextSpace/cross.png]]               | cross               | =crosshairCursor=           |
 | [[AdwaitaCursors/tcross.png]]              | [[NextSpace/tcross.png]]              | tcross              |                           |
-| [[AdwaitaCursors/crossed_circle.png]]      |                                   | crossed_circle      | =operationNotAllowedCursor= |
+| [[AdwaitaCursors/crossed_circle.png]]      | [[NextSpace/crossed_circle.png]]      | crossed_circle      | =operationNotAllowedCursor= |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpace/question_arrow.png]]      | question_arrow      |                           |
 | [[AdwaitaCursors/dnd-ask.png]]             |                                   | dnd-ask             |                           |
 | [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpace/dnd-copy.png]]            | dnd-copy            |                           |
 | [[AdwaitaCursors/dnd-link.png]]            | [[NextSpace/dnd-link.png]]            | dnd-link            |                           |
 | [[AdwaitaCursors/dnd-move.png]]            | [[NextSpace/dnd-move.png]]            | dnd-move            |                           |
-| [[AdwaitaCursors/dnd-no-drop.png]]         |                                   | dnd-no-drop         |                           |
-| [[AdwaitaCursors/dnd-none.png]]            |                                   | dnd-none            |                           |
+| [[AdwaitaCursors/dnd-no-drop.png]]         | [[NextSpace/crossed_circle.png]]      | dnd-no-drop         |                           |
+| [[AdwaitaCursors/dnd-none.png]]            | [[NextSpace/crossed_circle.png]]      | dnd-none            |                           |
 | [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | move                |                           |
 | [[AdwaitaCursors/all-scroll.png]]          |                                   | all-scroll          |                           |
 | [[AdwaitaCursors/grabbing.png]]            | [[NextSpace/grabbing.png]]            | grabbing            | =closedHandCursor=          |
