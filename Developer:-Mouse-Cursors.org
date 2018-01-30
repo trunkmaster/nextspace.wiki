@@ -125,7 +125,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/dnd-link.png]]            | [[NextSpace/dnd-link.png]]            | dnd-link            |                           |
 | [[AdwaitaCursors/dnd-move.png]]            | [[NextSpace/dnd-move.png]]            | dnd-move            |                           |
 | [[AdwaitaCursors/dnd-no-drop.png]]         | [[NextSpace/dnd-no-drop.png]]         | dnd-no-drop         |                           |
-| [[AdwaitaCursors/dnd-none.png]]            | [[NextSpace/none.png]]                | dnd-none            |                           |
+| [[AdwaitaCursors/dnd-none.png]]            | [[NextSpace/dnd-none.png]]            | dnd-none            |                           |
 | [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | move                |                           |
 | [[AdwaitaCursors/all-scroll.png]]          |                                   | all-scroll          |                           |
 | [[AdwaitaCursors/grabbing.png]]            | [[NextSpace/grabbing.png]]            | grabbing            | =closedHandCursor=          |
