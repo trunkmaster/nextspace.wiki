@@ -124,7 +124,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpace/dnd-copy.png]]            | dnd-copy            |                           |
 | [[AdwaitaCursors/dnd-link.png]]            | [[NextSpace/dnd-link.png]]            | dnd-link            |                           |
 | [[AdwaitaCursors/dnd-move.png]]            | [[NextSpace/dnd-move.png]]            | dnd-move            |                           |
-| [[AdwaitaCursors/dnd-no-drop.png]]         | [[NextSpace/crossed_circle.png]]      | dnd-no-drop         |                           |
+| [[AdwaitaCursors/dnd-no-drop.png]]         | [[NextSpace/dnd-no-drop.png]]         | dnd-no-drop         |                           |
 | [[AdwaitaCursors/dnd-none.png]]            | [[NextSpace/crossed_circle.png]]      | dnd-none            |                           |
 | [[AdwaitaCursors/move.png]]                | [[NextSpace/move.png]]                | move                |                           |
 | [[AdwaitaCursors/all-scroll.png]]          |                                   | all-scroll          |                           |
