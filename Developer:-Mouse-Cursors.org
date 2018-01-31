@@ -22,25 +22,25 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
    Application's cursor should be different in look from cursors of Workspace
    for similar actions. Such actions are: resizing (NSSplitView vs. windows),
    drag and drop (copying files vs. file operations in Workspace).
-| NSCursor method           | Image                         | GNUstep Backend action                             | GNUstep Backend upstream action              | Resulting image                 |
-|---------------------------+-------------------------------+----------------------------------------------------+----------------------------------------------+---------------------------------|
-| =arrowCursor=               | [[NextSpace/left_ptr.png]]        | =XCreateFontCursor(dpy, XC_left_ptr)=                | =XCreateFontCursor(dpy, XC_left_ptr)=          | [[NextSpace/left_ptr.png]]          |
-| =contextualMenuCursor=      | [[NextSpace/context-menu.png]]    | =XcursorLibraryLoadCursor(dpy, "context-menu")=      | ?                                            |                                 |
-| =IBeamCursor=               | [[NextSpace/xterm.png]]           | =XCreateFontCursor(dpy, XC_xterm)=                   | =XCreateFontCursor(dpy, XC_xterm)=             | [[NextSpace/xterm.png]]             |
-| =crosshairCursor=           | [[NextSpace/cross.png]]           | =XCreateFontCursor(dpy, XC_crosshair)=               | =XCreateFontCursor(dpy, XC_crosshair)=         | [[NextSpace/cross.png]]             |
-| =operationNotAllowedCursor= | [[NextSpace/crossed_circle.png]]  | =XcursorLibraryLoadCursor(dpy, "crossed_circle")=    | ?                                            |                                 |
-| =closedHandCursor=          | [[NextSpace/grabbing.png]]        | =XcursorLibraryLoadCursor(dpy, "grabbing")=          | ?                                            |                                 |
-| =openHandCursor=            | [[NextSpace/hand1.png]]           | =XCreateFontCursor(dpy, XC_hand1)=                   | ?                                            |                                 |
-| =pontingHandCursor=         | [[NextSpace/hand2.png]]           | =XCreateFontCursor(dpy, XC_hand2)=                   | =XCreateFontCursor(dpy, XC_hand1)=             |                                 |
-| =disappearingItemCursor=    |                               | =XcursorImageLoadCursor(dpy, disappearingItemImage)= | =XCreateFontCursor(dpy, XC_shuttle)=           |                                 |
-| =resizeDownCursor=          | [[NextSpace/resizeDown.png]]      | =XcursorImageLoadCursor(dpy, resizeDownImage)=       | =XCreateFontCursor(dpy, XC_bottom_side)=       | [[NextSpace/bottom_side.png]]       |
-| =reesizeLeftCursor=         | [[NextSpace/resizeLeft.png]]      | =XcursorImageLoadCursor(dpy, resizeLeftImage)=       | =XCreateFontCursor(dpy, XC_left_side)=         | [[NextSpace/left_side.png]]         |
-| =resizeLeftRightCursor=     | [[NextSpace/resizeLeftRight.png]] | =XcursorImageLoadCursor(dpy, resizeLeftRightImage)=  | =XCreateFontCursor(dpy, XC_sb_h_double_arrow)= | [[NextSpace/sb_h_double_arrow.png]] |
-| =resizeRightCursor=         | [[NextSpace/resizeRight.png]]     | =XcursorImageLoadCursor(dpy, resizeRightImage)=      | =XCreateFontCursor(dpy, XC_right_side)=        | [[NextSpace/right_side.png]]        |
-| =resizeUpCursor=            | [[NextSpace/resizeUp.png]]        | =XcursorImageLoadCursor(dpy, resizeUpImage)=         | =XCreateFontCursor(dpy, XC_top_side)=          | [[NextSpace/top_side.png]]          |
-| =resizeUpDownCursor=        | [[NextSpace/resizeUpDown.png]]    | =XcursorImageLoadCursor(dpy, resizeUpDownImage)=     | =XCreateFontCursor(dpy, XC_sb_v_double_arrow)= | [[NextSpace/sb_v_double_arrow.png]] |
-| =dragCopyCursor=            | [[NextSpace/dragCopy.png]]        | =XcursorImageLoadCursor(dpy, dragCopyImage)=         | =XcursorImageLoadCursor(dpy, dragCopyImage)=   |                                 |
-| =dragLinkCursor=            | [[NextSpace/dragLink.png]]        | =XcursorImageLoadCursor(dpy, dragLinkImage)=         | =XcursorImageLoadCursor(dpy, dragLinkImage)=   |                                 |
+| NSCursor method           | Image                         | GNUstep Backend action                             |
+|---------------------------+-------------------------------+----------------------------------------------------|
+| =arrowCursor=               | [[NextSpace/left_ptr.png]]        | =XCreateFontCursor(dpy, XC_left_ptr)=                |
+| =contextualMenuCursor=      | [[NextSpace/context-menu.png]]    | =XcursorLibraryLoadCursor(dpy, "context-menu")=      |
+| =IBeamCursor=               | [[NextSpace/xterm.png]]           | =XCreateFontCursor(dpy, XC_xterm)=                   |
+| =crosshairCursor=           | [[NextSpace/cross.png]]           | =XCreateFontCursor(dpy, XC_crosshair)=               |
+| =operationNotAllowedCursor= | [[NextSpace/crossed_circle.png]]  | =XcursorLibraryLoadCursor(dpy, "crossed_circle")=    |
+| =closedHandCursor=          | [[NextSpace/grabbing.png]]        | =XcursorLibraryLoadCursor(dpy, "grabbing")=          |
+| =openHandCursor=            | [[NextSpace/hand1.png]]           | =XCreateFontCursor(dpy, XC_hand1)=                   |
+| =pontingHandCursor=         | [[NextSpace/hand2.png]]           | =XCreateFontCursor(dpy, XC_hand2)=                   |
+| =disappearingItemCursor=    |                               | =XcursorImageLoadCursor(dpy, disappearingItemImage)= |
+| =resizeDownCursor=          | [[NextSpace/resizeDown.png]]      | =XcursorImageLoadCursor(dpy, resizeDownImage)=       |
+| =reesizeLeftCursor=         | [[NextSpace/resizeLeft.png]]      | =XcursorImageLoadCursor(dpy, resizeLeftImage)=       |
+| =resizeLeftRightCursor=     | [[NextSpace/resizeLeftRight.png]] | =XcursorImageLoadCursor(dpy, resizeLeftRightImage)=  |
+| =resizeRightCursor=         | [[NextSpace/resizeRight.png]]     | =XcursorImageLoadCursor(dpy, resizeRightImage)=      |
+| =resizeUpCursor=            | [[NextSpace/resizeUp.png]]        | =XcursorImageLoadCursor(dpy, resizeUpImage)=         |
+| =resizeUpDownCursor=        | [[NextSpace/resizeUpDown.png]]    | =XcursorImageLoadCursor(dpy, resizeUpDownImage)=     |
+| =dragCopyCursor=            | [[NextSpace/dragCopy.png]]        | =XcursorImageLoadCursor(dpy, dragCopyImage)=         |
+| =dragLinkCursor=            | [[NextSpace/dragLink.png]]        | =XcursorImageLoadCursor(dpy, dragLinkImage)=         |
 
 ** Workspace
 | Image                             | WindowMaker setting       |
