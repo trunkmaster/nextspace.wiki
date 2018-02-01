@@ -108,7 +108,7 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 |----------------------------------------+------------------------------------------+---------------------+------------------------|
 | [[AdwaitaCursors/X_cursor.png]]            | [[NextSpaceCursors/X_cursor.png]]            | X_cursor            | XC_X_cursor            |
 | [[AdwaitaCursors/watch.png]]               | [[NextSpaceCursors/watch.png]]               | watch               | XC_watch               |
-| [[AdwaitaCursors/plus.png]]                |                                          | plus                | XC_plus                |
+| [[AdwaitaCursors/plus.png]]                | [[NextSpaceCursors/plus.png]]                | plus                | XC_plus                |
 | [[AdwaitaCursors/xterm.png]]               | [[NextSpaceCursors/xterm.png]]               | xterm               | XC_xterm               |
 | [[AdwaitaCursors/vertical-text.png]]       | [[NextSpaceCursors/vertical-text.png]]       | vertical-text       | -                      |
 | [[AdwaitaCursors/cross.png]]               | [[NextSpaceCursors/cross.png]]               | cross               | XC_crosshair           |
