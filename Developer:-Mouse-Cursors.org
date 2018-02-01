@@ -111,8 +111,8 @@ File names with 'xmc' file extension are new cursors. These cursors have names
 that corresponds to methods name.
 | Adw                                    | NS                                       | Theme file name     | NSCursor method           |
 |----------------------------------------+------------------------------------------+---------------------+---------------------------|
-| [[AdwaitaCursors/X_cursor.png]]            |                                          | X_cursor            |                           |
-| [[AdwaitaCursors/watch.png]]               |                                          | watch               |                           |
+| [[AdwaitaCursors/X_cursor.png]]            | [[NextSpaceCursors/X_cursor.png]]            | X_cursor            |                           |
+| [[AdwaitaCursors/watch.png]]               | [[NextSpaceCursors/watch.png]]               | watch               |                           |
 | [[AdwaitaCursors/plus.png]]                |                                          | plus                |                           |
 | [[AdwaitaCursors/xterm.png]]               | [[NextSpaceCursors/xterm.png]]               | xterm               | =IBeamCursor=               |
 | [[AdwaitaCursors/vertical-text.png]]       |                                          | vertical-text       |                           |
@@ -162,7 +162,7 @@ that corresponds to methods name.
 | [[AdwaitaCursors/lr_angle.png]]            | [[NextSpaceCursors/lr_angle.png]]            | lr_angle            |                           |
 | [[AdwaitaCursors/ul_angle.png]]            | [[NextSpaceCursors/ul_angle.png]]            | ul_angle            |                           |
 | [[AdwaitaCursors/ur_angle.png]]            | [[NextSpaceCursors/ur_angle.png]]            | ur_angle            |                           |
-| [[AdwaitaCursors/pencil.png]]              |                                          | pencil              |                           |
+| [[AdwaitaCursors/pencil.png]]              | [[NextSpaceCursors/pencil.png]]              | pencil              |                           |
 | [[AdwaitaCursors/zoom-in.png]]             | [[NextSpaceCursors/zoom-in.png]]             | zoom-in             |                           |
 | [[AdwaitaCursors/zoom-out.png]]            | [[NextSpaceCursors/zoom-out.png]]            | zoom-out            |                           |
 | [[AdwaitaCursors/cell.png]]                |                                          | cell                |                           |
