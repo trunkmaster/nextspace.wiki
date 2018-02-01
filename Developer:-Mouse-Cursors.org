@@ -121,9 +121,9 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[AdwaitaCursors/dnd-move.png]]            | [[NextSpaceCursors/dnd-move.png]]            | dnd-move            | -                      |
 | [[AdwaitaCursors/dnd-no-drop.png]]         | [[NextSpaceCursors/dnd-no-drop.png]]         | dnd-no-drop         | -                      |
 | [[AdwaitaCursors/dnd-none.png]]            | [[NextSpaceCursors/dnd-none.png]]            | dnd-none            | -                      |
-| [[AdwaitaCursors/move.png]]                | [[NextSpaceCursors/move.png]]                | move                | -                      |
+| [[AdwaitaCursors/move.png]]                | [[NextSpaceCursors/move.png]]                | move                | XC_fleur               |
 | [[AdwaitaCursors/all-scroll.png]]          |                                          | all-scroll          | -                      |
-| [[AdwaitaCursors/grabbing.png]]            | [[NextSpaceCursors/grabbing.png]]            | grabbing            | XC_fleur               |
+| [[AdwaitaCursors/grabbing.png]]            | [[NextSpaceCursors/grabbing.png]]            | grabbing            | -                      |
 | [[AdwaitaCursors/hand1.png]]               | [[NextSpaceCursors/hand1.png]]               | hand1               | XC_hand1               |
 | [[AdwaitaCursors/hand2.png]]               | [[NextSpaceCursors/hand2.png]]               | hand2               | XC_hand2               |
 | [[AdwaitaCursors/left_ptr.png]]            | [[NextSpaceCursors/left_ptr.png]]            | left_ptr            | XC_left_ptr            |
