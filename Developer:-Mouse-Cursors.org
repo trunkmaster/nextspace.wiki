@@ -26,8 +26,8 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 |---------------------------+-------------------------------+---------------------------------------------|
 | =arrowCursor=               | [[NextSpace/left_ptr.png]]        | =LibraryLoadCursor(dpy, "left_ptr")=          |
 | =contextualMenuCursor=      | [[NextSpace/context-menu.png]]    | =LibraryLoadCursor(dpy, "context-menu")=      |
-| =IBeamCursor=               | [[NextSpace/xterm.png]]           | =LibraryLoadCursor=(dpy, "xterm")=            |
-| =crosshairCursor=           | [[NextSpace/cross.png]]           | =LibraryLoadCursor=(dpy, "crosshair")=        |
+| =IBeamCursor=               | [[NextSpace/xterm.png]]           | =LibraryLoadCursor(dpy, "xterm")=             |
+| =crosshairCursor=           | [[NextSpace/cross.png]]           | =LibraryLoadCursor(dpy, "crosshair")=         |
 | =operationNotAllowedCursor= | [[NextSpace/crossed_circle.png]]  | =LibraryLoadCursor(dpy, "crossed_circle")=    |
 | =closedHandCursor=          | [[NextSpace/grabbing.png]]        | =LibraryLoadCursor(dpy, "grabbing")=          |
 | =openHandCursor=            | [[NextSpace/hand1.png]]           | =LibraryLoadCursor(dpy, "hand1")=             |
@@ -163,8 +163,8 @@ that corresponds to methods name.
 | [[AdwaitaCursors/ul_angle.png]]            | [[NextSpace/ul_angle.png]]            | ul_angle            |                           |
 | [[AdwaitaCursors/ur_angle.png]]            | [[NextSpace/ur_angle.png]]            | ur_angle            |                           |
 | [[AdwaitaCursors/pencil.png]]              |                                   | pencil              |                           |
-| [[AdwaitaCursors/zoom-in.png]]             |                                   | zoom-in             |                           |
-| [[AdwaitaCursors/zoom-out.png]]            |                                   | zoom-out            |                           |
+| [[AdwaitaCursors/zoom-in.png]]             | [[NextSpace/zoom-in.png]]             | zoom-in             |                           |
+| [[AdwaitaCursors/zoom-out.png]]            | [[NextSpace/zoom-out.png]]            | zoom-out            |                           |
 | [[AdwaitaCursors/cell.png]]                |                                   | cell                |                           |
 | [[AdwaitaCursors/dotbox.png]]              |                                   | dotbox              |                           |
 | N/A                                    |                                   |                     | =disappearingItemCursor=    |
