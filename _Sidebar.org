@@ -1,4 +1,4 @@
-* Developer Documenation
-** Keyboard [https://github.com/trunkmaster/nextspace/wiki/Developer:-Keyboard]
-** Mouse Cursors
-* User Documentation
++ Developer Documentation
+- [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Keyboard][Keyboard]]
+- Mouse Cursors
++ User Documentation
