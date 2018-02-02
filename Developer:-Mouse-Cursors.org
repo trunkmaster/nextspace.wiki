@@ -11,6 +11,9 @@ There are several ways to set mouse cursor:
    cursors for specific actions. 
 
 Xcursor extension protocol has no rules for naming and using mouse cursors.
+Freedesktop's [cursor conventions
+specification](https://freedesktop.org/wiki/Specifications/cursor-spec) quite
+scarce and doesn't cover all names used in modern desktop environments.
 This document was written to gather information about mouse cursor in various
 aspects and define some rules for NEXTSPACE applications.
 
@@ -115,14 +118,14 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[AdwaitaCursors/tcross.png]]              | [[NextSpaceCursors/tcross.png]]              | tcross              | XC_tcross              |
 | [[AdwaitaCursors/crossed_circle.png]]      | [[NextSpaceCursors/crossed_circle.png]]      | crossed_circle      | -                      |
 | [[AdwaitaCursors/question_arrow.png]]      | [[NextSpaceCursors/question_arrow.png]]      | question_arrow      | XC_question_arrow      |
-| [[AdwaitaCursors/dnd-ask.png]]             |                                          | dnd-ask             | -                      |
+| [[AdwaitaCursors/dnd-ask.png]]             | [[NextSpaceCursors/dnd-ask.png]]             | dnd-ask             | -                      |
 | [[AdwaitaCursors/dnd-copy.png]]            | [[NextSpaceCursors/dnd-copy.png]]            | dnd-copy            | -                      |
 | [[AdwaitaCursors/dnd-link.png]]            | [[NextSpaceCursors/dnd-link.png]]            | dnd-link            | -                      |
 | [[AdwaitaCursors/dnd-move.png]]            | [[NextSpaceCursors/dnd-move.png]]            | dnd-move            | -                      |
 | [[AdwaitaCursors/dnd-no-drop.png]]         | [[NextSpaceCursors/dnd-no-drop.png]]         | dnd-no-drop         | -                      |
 | [[AdwaitaCursors/dnd-none.png]]            | [[NextSpaceCursors/dnd-none.png]]            | dnd-none            | -                      |
 | [[AdwaitaCursors/move.png]]                | [[NextSpaceCursors/move.png]]                | move                | XC_fleur               |
-| [[AdwaitaCursors/all-scroll.png]]          |                                          | all-scroll          | -                      |
+| [[AdwaitaCursors/all-scroll.png]]          | [[NextSpaceCursors/all-scroll.png]]          | all-scroll          | -                      |
 | [[AdwaitaCursors/grabbing.png]]            | [[NextSpaceCursors/grabbing.png]]            | grabbing            | -                      |
 | [[AdwaitaCursors/hand1.png]]               | [[NextSpaceCursors/hand1.png]]               | hand1               | XC_hand1               |
 | [[AdwaitaCursors/hand2.png]]               | [[NextSpaceCursors/hand2.png]]               | hand2               | XC_hand2               |
