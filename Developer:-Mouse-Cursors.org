@@ -130,9 +130,9 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[AdwaitaCursors/hand1.png]]               | [[NextSpaceCursors/hand1.png]]               | hand1               | XC_hand1               |
 | [[AdwaitaCursors/hand2.png]]               | [[NextSpaceCursors/hand2.png]]               | hand2               | XC_hand2               |
 | [[AdwaitaCursors/left_ptr.png]]            | [[NextSpaceCursors/left_ptr.png]]            | left_ptr            | XC_left_ptr            |
-| [[AdwaitaCursors/left_ptr_watch.png]]      |                                          | left_ptr_watch      | -                      |
 | [[AdwaitaCursors/context-menu.png]]        | [[NextSpaceCursors/context-menu.png]]        | context-menu        | -                      |
 | [[AdwaitaCursors/right_ptr.png]]           | [[NextSpaceCursors/right_ptr.png]]           | right_ptr           | XC_right_ptr           |
+| [[AdwaitaCursors/left_ptr_watch.png]]      |                                          | left_ptr_watch      | -                      |
 | [[AdwaitaCursors/pointer-move.png]]        |                                          | pointer-move        | -                      |
 | [[AdwaitaCursors/link.png]]                |                                          | link                | -                      |
 | [[AdwaitaCursors/circle.png]]              |                                          | circle              | XC_circle              |
