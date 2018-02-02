@@ -35,7 +35,7 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | =closedHandCursor=          | [[NextSpaceCursors/grabbing.png]]        | =LibraryLoadCursor(dpy, "grabbing")=          |
 | =openHandCursor=            | [[NextSpaceCursors/hand1.png]]           | =LibraryLoadCursor(dpy, "hand1")=             |
 | =pontingHandCursor=         | [[NextSpaceCursors/hand2.png]]           | =LibraryLoadCursor(dpy, "hand2")=             |
-| =disappearingItemCursor=    |                                      | =ImageLoadCursor(dpy, disappearingItemImage)= |
+| =disappearingItemCursor=    | [[NextSpaceCursors/pirate.png]]          | =ImageLoadCursor(dpy, disappearingItemImage)= |
 | =resizeDownCursor=          | [[NextSpaceCursors/resizeDown.png]]      | =ImageLoadCursor(dpy, resizeDownImage)=       |
 | =reesizeLeftCursor=         | [[NextSpaceCursors/resizeLeft.png]]      | =ImageLoadCursor(dpy, resizeLeftImage)=       |
 | =resizeLeftRightCursor=     | [[NextSpaceCursors/resizeLeftRight.png]] | =ImageLoadCursor(dpy, resizeLeftRightImage)=  |
@@ -46,8 +46,8 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | =dragLinkCursor=            | [[NextSpaceCursors/dragLink.png]]        | =ImageLoadCursor(dpy, dragLinkImage)=         |
 
 ** Workspace
-| Image                             | WindowMaker setting       |
-|-----------------------------------+---------------------------|
+| Image                                    | WindowMaker setting       |
+|------------------------------------------+---------------------------|
 | [[NextSpaceCursors/bottom_left_corner.png]]  | BottomLeftResizeCursor    |
 | [[NextSpaceCursors/bottom_right_corner.png]] | BottomRightResizeCursor   |
 | [[NextSpaceCursors/top_left_corner.png]]     | TopLeftResizeCursor       |
@@ -58,9 +58,9 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[NextSpaceCursors/question_arrow.png]]      | QuestionCursor            |
 | [[NextSpaceCursors/sb_h_double_arrow.png]]   | HorizontalResizeCursor    |
 | [[NextSpaceCursors/sb_v_double_arrow.png]]   | VerticalResizeCursor      |
-|                                   | WaitCursor                |
+| [[NextSpaceCursors/watch.png]]               | WaitCursor                |
 | [[NextSpaceCursors/xterm.png]]               | TextCursor                |
-|                                   | ResizeCursor              |
+| [[NextSpaceCursors/all-scroll.png]]          | ResizeCursor              |
 
 ** Drag and Drop
    Move operation cursor - green arrow. Recoloured version of arrow cursor
