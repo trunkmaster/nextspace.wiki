@@ -1,3 +1,4 @@
-Developer
-Keyboard
-Mouse Cursors
+* Developer Documenation
+** Keyboard
+** Mouse Cursors
+* User Documentation
