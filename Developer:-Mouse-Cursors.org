@@ -25,10 +25,17 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
    Application's cursor should be different in look from cursors of Workspace
    for similar actions. Such actions are: resizing (NSSplitView vs. windows),
    drag and drop (copying files vs. file operations in Workspace).
+
    Basically, all sb_* X11 cursors are used by applications. So we can use
    them for NXCursor methods.
    Other arrow cursors used by Workspace's window manager must be a custom
    cursor images packaged with Workspace.
+
+   "context-menu", "crossed_circle", "dnd-copy", "dnd-link" have no id inside
+   cursorfont.h. That's why we can't use XCreateFontCursor function to load
+   cursors in GNUstep X11 Backend's method -standardcursor::
+   (XGServerWindow.m). We need to load  them as images and create cursor via
+   -imagecursor::: method (XGserverWindow.m).
 | NSCursor method           | Image                                | Action                                    |
 |---------------------------+--------------------------------------+-------------------------------------------|
 | =arrowCursor=               | [[NextSpaceCursors/left_ptr.png]]        | =XCreateFontCursor(dpy, XC_left_ptr)=       |
