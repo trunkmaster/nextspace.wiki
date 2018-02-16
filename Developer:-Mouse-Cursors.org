@@ -47,25 +47,25 @@
    cursors in GNUstep X11 Backend's method -standardcursor::
    (XGServerWindow.m). We need to load them as images and create cursor via
    -imagecursor::: method (XGserverWindow.m).
-| NSCursor method             | Image                                | Action                                      |
-|-----------------------------+--------------------------------------+---------------------------------------------|
-| =arrowCursor=               | [[NextSpaceCursors/left_ptr.png]]        | =XCreateFontCursor(dpy, XC_left_ptr)=       |
-| =IBeamCursor=               | [[NextSpaceCursors/xterm.png]]           | =XCreateFontCursor(dpy, XC_xterm)=          |
-| =crosshairCursor=           | [[NextSpaceCursors/cross.png]]           | =XCreateFontCursor(dpy, XC_crosshair)=      |
-| =closedHandCursor=          | [[NextSpaceCursors/grabbing.png]]        | =XCreateFontCursor(dpy, XC_fleur)=          |
-| =openHandCursor=            | [[NextSpaceCursors/hand1.png]]           | =XCreateFontCursor(dpy, XC_hand1)=          |
-| =pontingHandCursor=         | [[NextSpaceCursors/hand2.png]]           | =XCreateFontCursor(dpy, XC_hand2)=          |
-| =disappearingItemCursor=    | [[NextSpaceCursors/pirate.png]]          | =XCreateFontCursor(dpy, XC_pirate)=         |
-| =resizeDownCursor=          | [[NextSpaceCursors/resizeDown.png]]      | =XCreateFontCursor(dpy, XC_sb_down_arrow)=  |
-| =reesizeLeftCursor=         | [[NextSpaceCursors/resizeLeft.png]]      | =XCreateFontCursor(dpy, XC_sb_left_arrow)=  |
-| =resizeLeftRightCursor=     | [[NextSpaceCursors/resizeLeftRight.png]] | =XCreateFontCursor(dpy, sb_h_double_arrow)= |
-| =resizeRightCursor=         | [[NextSpaceCursors/resizeRight.png]]     | =XCreateFontCursor(dpy, sb_right_arrow)=    |
-| =resizeUpCursor=            | [[NextSpaceCursors/resizeUp.png]]        | =XCreateFontCursor(dpy, sb_up_arrow)=       |
-| =resizeUpDownCursor=        | [[NextSpaceCursors/resizeUpDown.png]]    | =XCreateFontCursor(dpy, sb_v_double_arrow)= |
-| =contextualMenuCursor=      | [[NextSpaceCursors/context-menu.png]]    | GUI: contextualMenuCursor.tiff              |
-| =operationNotAllowedCursor= | [[NextSpaceCursors/crossed_circle.png]]  | GUI: operationNotAllowedCursor.tiff         |
-| =dragCopyCursor=            | [[NextSpaceCursors/dragCopy.png]]        | GUI: dragCopyCursor.tiff                    |
-| =dragLinkCursor=            | [[NextSpaceCursors/dragLink.png]]        | GUI: dragLinkCursor.tiff                    |
+| NSCursor method              | Image                                | Action                                      |
+|------------------------------+--------------------------------------+---------------------------------------------|
+| =+arrowCursor=               | [[NextSpaceCursors/left_ptr.png]]        | =XCreateFontCursor(dpy, XC_left_ptr)=       |
+| =+IBeamCursor=               | [[NextSpaceCursors/xterm.png]]           | =XCreateFontCursor(dpy, XC_xterm)=          |
+| =+crosshairCursor=           | [[NextSpaceCursors/cross.png]]           | =XCreateFontCursor(dpy, XC_crosshair)=      |
+| =+closedHandCursor=          | [[NextSpaceCursors/grabbing.png]]        | =XCreateFontCursor(dpy, XC_fleur)=          |
+| =+openHandCursor=            | [[NextSpaceCursors/hand1.png]]           | =XCreateFontCursor(dpy, XC_hand1)=          |
+| =+pontingHandCursor=         | [[NextSpaceCursors/hand2.png]]           | =XCreateFontCursor(dpy, XC_hand2)=          |
+| =+disappearingItemCursor=    | [[NextSpaceCursors/pirate.png]]          | =XCreateFontCursor(dpy, XC_pirate)=         |
+| =+resizeDownCursor=          | [[NextSpaceCursors/resizeDown.png]]      | =XCreateFontCursor(dpy, XC_sb_down_arrow)=  |
+| =+reesizeLeftCursor=         | [[NextSpaceCursors/resizeLeft.png]]      | =XCreateFontCursor(dpy, XC_sb_left_arrow)=  |
+| =+resizeLeftRightCursor=     | [[NextSpaceCursors/resizeLeftRight.png]] | =XCreateFontCursor(dpy, sb_h_double_arrow)= |
+| =+resizeRightCursor=         | [[NextSpaceCursors/resizeRight.png]]     | =XCreateFontCursor(dpy, sb_right_arrow)=    |
+| =+resizeUpCursor=            | [[NextSpaceCursors/resizeUp.png]]        | =XCreateFontCursor(dpy, sb_up_arrow)=       |
+| =+resizeUpDownCursor=        | [[NextSpaceCursors/resizeUpDown.png]]    | =XCreateFontCursor(dpy, sb_v_double_arrow)= |
+| =+contextualMenuCursor=      | [[NextSpaceCursors/context-menu.png]]    | GUI: contextualMenuCursor.tiff              |
+| =+operationNotAllowedCursor= | [[NextSpaceCursors/crossed_circle.png]]  | GUI: operationNotAllowedCursor.tiff         |
+| =+dragCopyCursor=            | [[NextSpaceCursors/dragCopy.png]]        | GUI: dragCopyCursor.tiff                    |
+| =+dragLinkCursor=            | [[NextSpaceCursors/dragLink.png]]        | GUI: dragLinkCursor.tiff                    |
 
 ** Workspace
 Key-Value pairs specified in a table below are defaults settings of
