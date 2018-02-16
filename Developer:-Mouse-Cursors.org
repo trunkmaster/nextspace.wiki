@@ -57,21 +57,25 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | =dragLinkCursor=            | [[NextSpaceCursors/dragLink.png]]        | GUI: dragLinkCursor.tiff                  |
 
 ** Workspace
-| Image                                    | WindowMaker setting       |
-|------------------------------------------+---------------------------|
-| [[NextSpaceCursors/bottom_left_corner.png]]  | BottomLeftResizeCursor    |
-| [[NextSpaceCursors/bottom_right_corner.png]] | BottomRightResizeCursor   |
-| [[NextSpaceCursors/top_left_corner.png]]     | TopLeftResizeCursor       |
-| [[NextSpaceCursors/top_right_corner.png]]    | TopRightResizeCursor      |
-| [[NextSpaceCursors/cross.png]]               | SelectCursor              |
-| [[NextSpaceCursors/move.png]]                | MoveCursor                |
-| [[NextSpaceCursors/left_ptr.png]]            | ArrowCursor, NormalCursor |
-| [[NextSpaceCursors/question_arrow.png]]      | QuestionCursor            |
-| [[NextSpaceCursors/sb_h_double_arrow.png]]   | HorizontalResizeCursor    |
-| [[NextSpaceCursors/sb_v_double_arrow.png]]   | VerticalResizeCursor      |
-| [[NextSpaceCursors/watch.png]]               | WaitCursor                |
-| [[NextSpaceCursors/xterm.png]]               | TextCursor                |
-| [[NextSpaceCursors/all-scroll.png]]          | ResizeCursor              |
+| Image                                  | WindowMaker setting       | WindowMaker value              |
+|----------------------------------------+---------------------------+--------------------------------|
+| [[NextSpaceCursors/fd_double_arrow.png]]   | BottomLeftResizeCursor    | (library, "fd_double_arrow")   |
+| [[NextSpaceCursors/bd_double_arrow.png]]   | BottomRightResizeCursor   | (library, "bd_double_arrow")   |
+| [[NextSpaceCursors/bd_double_arrow.png]]   | TopLeftResizeCursor       | (library, "bd_double_arrow")   |
+| [[NextSpaceCursors/fd_double_arrow.png]]   | TopRightResizeCursor      | (library, "fd_double_arrow")   |
+| [[NextSpaceCursors/sb_h_double_arrow.png]] | HorizontalResizeCursor    | (library, "wm_h_double_arrow") |
+| [[NextSpaceCursors/sb_v_double_arrow.png]] | VerticalResizeCursor      | (library, "wm_v_double_arrow") |
+| [[NextSpaceCursors/wm_up_arrow.png]]       | UpResizeCursor            | (library, "wm_up_arrow")       |
+| [[NextSpaceCursors/wm_down_arrow.png]]     | DownResizeCursor          | (library, "wm_down_arrow")     |
+| [[NextSpaceCursors/wm_left_arrow.png]]     | LeftResizeCursor          | (library, "wm_left_arrow")     |
+| [[NextSpaceCursors/wm_right_arrow.png]]    | RightResizeCursor         | (library, "wm_right_arrow")    |
+| [[NextSpaceCursors/cross.png]]             | SelectCursor              | (builtin, cross)               |
+| [[NextSpaceCursors/move.png]]              | MoveCursor                | (builtin, fleur)               |
+| [[NextSpaceCursors/left_ptr.png]]          | ArrowCursor, NormalCursor | (builtin, "left_ptr")          |
+| [[NextSpaceCursors/question_arrow.png]]    | QuestionCursor            | (builtin, "question_arrow")    |
+| [[NextSpaceCursors/watch.png]]             | WaitCursor                | (builtin, watch)               |
+| [[NextSpaceCursors/xterm.png]]             | TextCursor                | (builtin, xterm)               |
+| [[NextSpaceCursors/all-scroll.png]]        | ResizeCursor              | (builtin, sizing)              |
 
 ** Drag and Drop
    Move operation cursor - green arrow. Recoloured version of arrow cursor
