@@ -110,16 +110,19 @@ not intersect with cursors of applications (sb_*).
 
 ** Drag and Drop
    *Move operation*
+
    Cursor - green arrow - recoloured version of arrow cursor (arrowCursor:). 
    This cursor is set by AppKit on move drag and drop operation.
    _NSCursor method:_ no cursor method defined in AppKit (both GNUstep and Cocoa).
    _Theme file name:_ "dnd-move"
 
    *Copy operation*
+
    _NSCursor method:_ - =dragCopyCursor:=
    _Theme file name:_ "dnd-copy"
 
    *Link operation*
+
    _NSCursor method:_ =dragLinkCursor:=
    _Theme file name:_ "dnd-link"
 
