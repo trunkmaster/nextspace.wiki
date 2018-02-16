@@ -1,0 +1,1 @@
+Copyright (c) Sergii Stoian
