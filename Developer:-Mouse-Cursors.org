@@ -1,24 +1,33 @@
 * Mouse cursors
-There are several ways to set mouse cursor:
-1. Directly call to Xcursor's Xorg extension functions. Cursor names defined in
+  There are several ways to set mouse cursor:
+1. Using builtin cursor names - call XCreateFontCursor() with predefined name (id)
+   of cursor as second parameter. Cursor names defined in
    /usr/include/X11/cursorfont.h and start with "XC_" prefix.
    Used by X11 applications to set cursor image for specific operation.
-2. Using NSCursor class methods that returns standard cursors.
+2. Using Xorg extension Xcursor. Xcursor provides number of functions to get
+   cusors from cursor theme set. For example: XcursorLibraryLoadCursor()
+   function provides ability to load and return cursor by its file name in
+   current cursor theme. So as addition to method #1 that handles limited
+   number of cursor names, Xcursor let handle arbitrary cursor names.
+3. Using NSCursor class methods that returns standard cursors.
    Used by AppKit applications that doesn't have its own cursors and want to
    use standard ones.
-3. Using NSCursor and providing image to it.
-   Used by AppKit applications that have its own cursors and want to set
-   cursors for specific actions. 
+4. Using NSCursor method -initWithImage:hotSpot:.
+   Should be ssed by AppKit applications that have its own cursors and want to
+   set cursors for specific actions. 
 
-Xcursor extension protocol has no rules for naming and using mouse cursors.
-Freedesktop's [cursor conventions
-specification](https://freedesktop.org/wiki/Specifications/cursor-spec) quite
-scarce and doesn't cover all names used in modern desktop environments.
-This document was written to gather information about mouse cursor in various
-aspects and define some rules for NEXTSPACE applications.
+  Xcursor extension protocol has no rules for naming and using mouse cursors.
+  Freedesktop's [[https://freedesktop.org/wiki/Specifications/cursor-spec][cursor conventions specification]] quite scarce and doesn't
+  cover all names used in modern desktop environments.
 
+  This document aimed to gather information about mouse cursor in various
+  aspects and define some rules for NEXTSPACE applications. While defining
+  rules several important mouse cursor usage contexts were taken into account:
+  - X11 applications (Xorg, GTK+, Qt, etc.)
+  - Window manager
+  - AppKit (GNUstep) applications
 
-For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard.
+  For X11 cursor names I use Adwaita cursor theme as a "de facto" standard.
 
 ** NSCursor class methods
    Cursors returned by NSCursor are inteded to be used by AppKit applications.
@@ -26,18 +35,20 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
    for similar actions. Such actions are: resizing (NSSplitView vs. windows),
    drag and drop (copying files vs. file operations in Workspace).
 
-   Basically, all sb_* X11 cursors are used by applications. So we can use
-   them for NXCursor methods.
-   Other arrow cursors used by Workspace's window manager must be a custom
-   cursor images packaged with Workspace.
+   Basically, all sb_* X11 cursors are used by applications (actually it
+   differs from application to application but it's application scope of
+   responsibility). So we can use them for NXCursor methods. Other resising
+   cursors used by Workspace's window manager must be a custom cursor images
+   packaged with Workspace or included in Xorg xursor theme (see "Workspace"
+   section below).
 
    "context-menu", "crossed_circle", "dnd-copy", "dnd-link" have no id inside
    cursorfont.h. That's why we can't use XCreateFontCursor function to load
    cursors in GNUstep X11 Backend's method -standardcursor::
-   (XGServerWindow.m). We need to load  them as images and create cursor via
+   (XGServerWindow.m). We need to load them as images and create cursor via
    -imagecursor::: method (XGserverWindow.m).
-| NSCursor method           | Image                                | Action                                    |
-|---------------------------+--------------------------------------+-------------------------------------------|
+| NSCursor method             | Image                                | Action                                      |
+|-----------------------------+--------------------------------------+---------------------------------------------|
 | =arrowCursor=               | [[NextSpaceCursors/left_ptr.png]]        | =XCreateFontCursor(dpy, XC_left_ptr)=       |
 | =IBeamCursor=               | [[NextSpaceCursors/xterm.png]]           | =XCreateFontCursor(dpy, XC_xterm)=          |
 | =crosshairCursor=           | [[NextSpaceCursors/cross.png]]           | =XCreateFontCursor(dpy, XC_crosshair)=      |
@@ -51,13 +62,32 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | =resizeRightCursor=         | [[NextSpaceCursors/resizeRight.png]]     | =XCreateFontCursor(dpy, sb_right_arrow)=    |
 | =resizeUpCursor=            | [[NextSpaceCursors/resizeUp.png]]        | =XCreateFontCursor(dpy, sb_up_arrow)=       |
 | =resizeUpDownCursor=        | [[NextSpaceCursors/resizeUpDown.png]]    | =XCreateFontCursor(dpy, sb_v_double_arrow)= |
-| =contextualMenuCursor=      | [[NextSpaceCursors/context-menu.png]]    | GUI: contextualMenuCursor.tiff            |
-| =operationNotAllowedCursor= | [[NextSpaceCursors/crossed_circle.png]]  | GUI: operationNotAllowedCursor.tiff       |
-| =dragCopyCursor=            | [[NextSpaceCursors/dragCopy.png]]        | GUI: dragCopyCursor.tiff                  |
-| =dragLinkCursor=            | [[NextSpaceCursors/dragLink.png]]        | GUI: dragLinkCursor.tiff                  |
+| =contextualMenuCursor=      | [[NextSpaceCursors/context-menu.png]]    | GUI: contextualMenuCursor.tiff              |
+| =operationNotAllowedCursor= | [[NextSpaceCursors/crossed_circle.png]]  | GUI: operationNotAllowedCursor.tiff         |
+| =dragCopyCursor=            | [[NextSpaceCursors/dragCopy.png]]        | GUI: dragCopyCursor.tiff                    |
+| =dragLinkCursor=            | [[NextSpaceCursors/dragLink.png]]        | GUI: dragLinkCursor.tiff                    |
 
 ** Workspace
-Key-Value pairs specified in a table below are defaults settings of WindowMaker (defaults file: ~/Library/Preferences/.WindowMaker/WindowMaker).
+Key-Value pairs specified in a table below are defaults settings of
+WindowMaker (defaults file: ~/Library/Preferences/.WindowMaker/WindowMaker).
+
+
+Note: several new settings were added against upstream version of WindowMaker:
+UpResizeCursor, DownResizeCursor, LeftResizeCursor. RightResizeCursor. Another
+addition to WindowMaker is new type of cursor - "library". It uses method #2
+described in the beggining of this document (XcursorLibraryLoadCursor
+function).
+
+
+Cursor theme packaged with NXAppKit (Resources/Cusors) has special cursor
+files for window manager usage covering all new defaults added. These files
+have wm_ prefix in its file names instead of sb_ prefix. All of these
+non-standard cursor file names are cofigured to use "library" type in window
+manager's defaults file.
+
+
+As a result Workspace uses resizing cursors (fd_*, bd_* and wm_*) which are
+not intersect with cursors of applications (sb_*).
 | Image                                  | Key                       | Value                          |
 |----------------------------------------+---------------------------+--------------------------------|
 | [[NextSpaceCursors/fd_double_arrow.png]]   | BottomLeftResizeCursor    | (library, "fd_double_arrow")   |
@@ -79,13 +109,19 @@ Key-Value pairs specified in a table below are defaults settings of WindowMaker 
 | [[NextSpaceCursors/all-scroll.png]]        | ResizeCursor              | (builtin, sizing)              |
 
 ** Drag and Drop
-   Move operation cursor - green arrow. Recoloured version of arrow cursor
-   (arrowCursor:). This cursor is set by AppKit on move drag and drop operation.
-   Adwaita theme name: "dnd-move".
+   *Move operation*
+   Cursor - green arrow - recoloured version of arrow cursor (arrowCursor:). 
+   This cursor is set by AppKit on move drag and drop operation.
+   _NSCursor method:_ no cursor method defined in AppKit (both GNUstep and Cocoa).
+   _Theme file name:_ "dnd-move"
 
-   Copy operarion cursor - =dragCopyCursor:= method. Adwaita theme: "dnd-copy". 
+   *Copy operation*
+   _NSCursor method:_ - =dragCopyCursor:=
+   _Theme file name:_ "dnd-copy"
 
-   Link operation cursor - =dragLinkCursor:= method. Adwaita theme: "dnd-link".
+   *Link operation*
+   _NSCursor method:_ =dragLinkCursor:=
+   _Theme file name:_ "dnd-link"
 
    Workspace use the same images as AppKit does.
 
@@ -100,12 +136,12 @@ Key-Value pairs specified in a table below are defaults settings of WindowMaker 
    button action must change cursor image to "closed hand" (=closedHandCursor:=
    method, "grabbing" in Adwaita).
 
-   Workspace use Xorg theme cursor with name "move" (four-side arrows
+   Workspace uses Xorg theme cursor with name "move" (four-side arrows
    image). Used for dragging windows.
 
 ** Notes on some mouse cursors
-   There are some mouse cursors in Adwaita theme which confuse me. Here they
-   are:
+   There are some mouse cursors in Adwaita theme which confuse me. 
+   Here they are:
    * dnd-none [[AdwaitaCursors/dnd-none.png]] - I guess it's used by some GNOME or KDE
      applications. Suppose this cursor means "user drags some object but no
      action will be taken on drop". What's the difference from "drop operation
