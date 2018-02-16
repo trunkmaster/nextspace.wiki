@@ -57,7 +57,8 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | =dragLinkCursor=            | [[NextSpaceCursors/dragLink.png]]        | GUI: dragLinkCursor.tiff                  |
 
 ** Workspace
-| Image                                  | WindowMaker setting       | WindowMaker value              |
+Key-Value pairs specified in a table below are defaults settings of WindowMaker (defaults file: ~/Library/Preferences/.WindowMaker/WindowMaker).
+| Image                                  | Key                       | Value                          |
 |----------------------------------------+---------------------------+--------------------------------|
 | [[NextSpaceCursors/fd_double_arrow.png]]   | BottomLeftResizeCursor    | (library, "fd_double_arrow")   |
 | [[NextSpaceCursors/bd_double_arrow.png]]   | BottomRightResizeCursor   | (library, "bd_double_arrow")   |
