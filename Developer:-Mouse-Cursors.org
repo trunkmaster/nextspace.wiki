@@ -63,8 +63,8 @@ For X11 cursor names I use Adwaita cursor theme which is the "de facto" standard
 | [[NextSpaceCursors/bd_double_arrow.png]]   | BottomRightResizeCursor   | (library, "bd_double_arrow")   |
 | [[NextSpaceCursors/bd_double_arrow.png]]   | TopLeftResizeCursor       | (library, "bd_double_arrow")   |
 | [[NextSpaceCursors/fd_double_arrow.png]]   | TopRightResizeCursor      | (library, "fd_double_arrow")   |
-| [[NextSpaceCursors/sb_h_double_arrow.png]] | HorizontalResizeCursor    | (library, "wm_h_double_arrow") |
-| [[NextSpaceCursors/sb_v_double_arrow.png]] | VerticalResizeCursor      | (library, "wm_v_double_arrow") |
+| [[NextSpaceCursors/wm_h_double_arrow.png]] | HorizontalResizeCursor    | (library, "wm_h_double_arrow") |
+| [[NextSpaceCursors/wm_v_double_arrow.png]] | VerticalResizeCursor      | (library, "wm_v_double_arrow") |
 | [[NextSpaceCursors/wm_up_arrow.png]]       | UpResizeCursor            | (library, "wm_up_arrow")       |
 | [[NextSpaceCursors/wm_down_arrow.png]]     | DownResizeCursor          | (library, "wm_down_arrow")     |
 | [[NextSpaceCursors/wm_left_arrow.png]]     | LeftResizeCursor          | (library, "wm_left_arrow")     |
