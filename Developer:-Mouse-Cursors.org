@@ -1,18 +1,18 @@
 * Mouse cursors
   There are several ways to set mouse cursor:
-1. Using builtin cursor names - call XCreateFontCursor() with predefined name (id)
+1. Using builtin cursor names - call =XCreateFontCursor()= with predefined name (id)
    of cursor as second parameter. Cursor names defined in
    /usr/include/X11/cursorfont.h and start with "XC_" prefix.
    Used by X11 applications to set cursor image for specific operation.
 2. Using Xorg extension Xcursor. Xcursor provides number of functions to get
-   cusors from cursor theme set. For example: XcursorLibraryLoadCursor()
+   cusors from cursor theme set. For example: =XcursorLibraryLoadCursor()=
    function provides ability to load and return cursor by its file name in
    current cursor theme. So as addition to method #1 that handles limited
    number of cursor names, Xcursor let handle arbitrary cursor names.
 3. Using NSCursor class methods that returns standard cursors.
    Used by AppKit applications that doesn't have its own cursors and want to
    use standard ones.
-4. Using NSCursor method -initWithImage:hotSpot:.
+4. Using NSCursor method =-initWithImage:hotSpot:=.
    Should be ssed by AppKit applications that have its own cursors and want to
    set cursors for specific actions. 
 
@@ -44,9 +44,9 @@
 
    "context-menu", "crossed_circle", "dnd-copy", "dnd-link" have no id inside
    cursorfont.h. That's why we can't use XCreateFontCursor function to load
-   cursors in GNUstep X11 Backend's method -standardcursor::
+   cursors in GNUstep X11 Backend's method =-standardcursor::=
    (XGServerWindow.m). We need to load them as images and create cursor via
-   -imagecursor::: method (XGserverWindow.m).
+   =-imagecursor:::= method (XGserverWindow.m).
 | NSCursor method              | Image                                | Action                                      |
 |------------------------------+--------------------------------------+---------------------------------------------|
 | =+arrowCursor=               | [[NextSpaceCursors/left_ptr.png]]        | =XCreateFontCursor(dpy, XC_left_ptr)=       |
@@ -113,17 +113,21 @@ not intersect with cursors of applications (sb_*).
 
    Cursor - green arrow - recoloured version of arrow cursor (arrowCursor:). 
    This cursor is set by AppKit on move drag and drop operation.
+
    _NSCursor method:_ no cursor method defined in AppKit (both GNUstep and Cocoa).
+
    _Theme file name:_ "dnd-move"
 
    *Copy operation*
 
-   _NSCursor method:_ - =dragCopyCursor:=
+   _NSCursor method:_ - =+dragCopyCursor:=
+
    _Theme file name:_ "dnd-copy"
 
    *Link operation*
 
-   _NSCursor method:_ =dragLinkCursor:=
+   _NSCursor method:_ =+dragLinkCursor:=
+
    _Theme file name:_ "dnd-link"
 
    Workspace use the same images as AppKit does.
