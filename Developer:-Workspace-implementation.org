@@ -29,11 +29,37 @@
   possible (this unlocks the possibility to send code to upstream project)
   and establish communication with GNUstep-based Workspace applications.
 
-  There was number of tries to reach that goal with different results. My
+  There were a number of tries to reach that goal with different results. My
   personal experiments showed the best working method - use libdispatch
-  library to create 2 separate threads: one for WindowMaker and it's event loop
-  and second for Workspace application. Communication between this two
-  applications constru
+  library to create 2 separate threads: one for WindowMaker and it's event
+  loop  and second for Workspace application. With libdispatch it's quite
+  simple and looks quite elegant.
+  The next task is to establish communication between these two threads. It
+  is necessary in the number of cases as adding information about started X11
+  application to "Procesess" panel and removing it on application quit. This
+  is done by implementing C functions inside Workspace+WindowMaker.m which
+  are called inside Workspace thread (queue in terms of libdispatch) to avoid
+  crashes of Workspace due to lack of thread safety in GNUstep AppKit library
+  (gnustep-gui). Such approach allow to gain some positive effects:
+  - WindowMaker remains pure C application, no need to convert it to Obj-C;
+  - WindowMaker can be modified with minimum changes to call some code inside
+    Workspace; 
+  - Workspace has acces to internal WindowMaker structures if executed inside
+    WindowMaker libdispatch queue;
+  - Workspace has execution priority over WindowMaker thread; Workspace thread
+    created with  =dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0)=
+    so WindowMaker can't block Workspace's run loop.
+
+    As an example, here is the code executed inside WindowMaker
+    (application.c) on X11 application start:
+    =dispatch_sync(workspace_q, ^{XWApplicationDidAddWindow(wapp, wwin);});=
+    Here, 
+    =workspace_q= is libdispatch global queue
+    =XWApplicationDidAddWindow= is a function implemented at Workspace side
+
+  Of course, there might be some other more ellegant methods. But this method
+  is just works. Feel free to create issue/pull request if you have better
+  approach.
 
 ** Workspace startup sequence
 
