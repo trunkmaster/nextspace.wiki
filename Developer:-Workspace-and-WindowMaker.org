@@ -1,2 +1,46 @@
-Workspace and WindowMaker integration implementation details.
-Description of patches to WindowMaker.
+* Workspace and WindowMaker integration
+  This is the most challenging and important part of the whole project.
+
+  Some background information: WindowMaker is X11 window manager, written in C
+  that has:
+  - NeXTSTEP-like look and mostly a feel;
+  - it's own memory management implementation;
+  - it's own implementation of reading/writing defaults in OpenStep defaults format;
+  - WINGs - library resebmles some OpenStep controls for dialogs, panels;
+  - WPrefs.app - application WINGs-based application for manipulating user defaults;
+  - Dock - NeXTSTEP-like dock - number of windows representing application icons;
+  - icons and app icons placed at bottom of the screen - Icon Yard;
+  - virtual workspaces support - Workspaces;
+  - number of third-party Dock applications written with X11 libraries (fast
+    and lightweight).
+  It is lightweight and fast.
+
+  It looks like superior window manager for NEXTSPACE project. WindowMaker
+  (and every X11 window manager) main task is to listen to X11 events in it's
+  own loop and react to them (pass events to applications windows, place
+  windows on screen, draw icons and app icons, move windows with mouse and so
+  on). Loop implementatin (event.c, EventLoop()) blocks execution of
+  WindowMaker until some X11 events occured. This is fine for window manager
+  but this is not good for Objective-C application implemented with GNUstep 
+  libraries like Workspace. GNUstep applications have it's own run loop and
+  any method or function which block run loop freezes the whole application.
+
+  So the challenge was to use WindowMaker with modifications as little as
+  possible (this unlocks the possibility to send code to upstream project)
+  and establish communication with GNUstep-based Workspace applications.
+
+  There was number of tries to reach that goal with different results. My
+  personal experiments showed the best working method - use libdispatch
+  library to create 2 separate threads: one for WindowMaker and it's event loop
+  and second for Workspace application. Communication between this two
+  applications constru
+
+** Workspace startup sequence
+
+** Events and communication Workspace and WindowMaker
+
+** Logout and Power Off
+
+
+* Patches to WindowMaker
+
