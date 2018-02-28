@@ -4,7 +4,7 @@
   - Architecture and design
   - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Keyboard][Keyboard]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Mouse-Cursors][Mouse Cursors]]
-  - WindowMaker patches
+  - Workspace and WindowMaker
   - Enhancements to GNUstep libraries
 + User
   - Introduction
