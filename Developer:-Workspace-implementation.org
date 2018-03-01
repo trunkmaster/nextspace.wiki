@@ -1,3 +1,5 @@
+Warning: this document is in "work in progress" state and will be changed as
+implementation of Workspace evolves.
 * Workspace and WindowMaker integration
   This is the most challenging and important part of the whole project.
 
@@ -32,7 +34,7 @@
   There were a number of tries to reach that goal with different results. My
   personal experiments showed the best working method - use libdispatch
   library to create 2 separate threads: one for WindowMaker and it's event
-  loop  and second for Workspace application. With libdispatch it's quite
+  loop and second for Workspace application. With libdispatch it's quite
   simple and looks quite elegant.
   The next task is to establish communication between these two threads. It
   is necessary in the number of cases as adding information about started X11
@@ -58,12 +60,12 @@
     =XWApplicationDidAddWindow= is a function implemented at Workspace side
 
   Of course, there might be some other more ellegant methods. But this method
-  is just works. Feel free to create issue/pull request if you have better
-  approach.
+  is just works without any side effects like blocking run loops. Feel free to
+  create issue/pull request if you have better approach.
 
-** Workspace startup sequence
+** Startup sequence
 
-** Events and communication Workspace and WindowMaker
+** Events
 
 ** Logout and Power Off
 
