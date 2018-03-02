@@ -71,6 +71,50 @@ implementation of Workspace evolves.
   create issue/pull request if you have better approach.
 
 ** Startup sequence
+   I describe briefly what happens when Workspace starts touching the points
+   where Workspace and WindowMaker intersects.
+   
+   But first, I describe some noteworthy changes I've made to the WindowMaker
+   sources. Other changes to WindowMaker are described in "Patches to
+   WindowMaker" section.
+
+   Vanilla WindowMaker starts creating 2 processes: first is a process that
+   monitors real WindowMaker process. Both of them implemented in
+   WindowMaker's main.c file. Branching is started in =main()= into
+   =MonitorLoop()= and =real_main()=. =real_main()= ends with call to
+   =EventLoop()= - that is, main WindowMaker's run loop.
+
+   That said, to allow compilation of WindowMaker into Workspace sources and
+   further communication between them, I've made some modifications:
+   - =main()= was completely disabled at compile time with =#ifndef NEXTSPACE=;
+   - essential code from =main()= was copied into =WWMInitializeWindowMaker()=;
+   - =real_main()= was modified to disable redundant code (it's not quite
+     neccessary, but simplifies some things a lot) plus commented out call to
+     =EventLoop()=.
+
+   So rough description of Workspace startup sequence is the following:
+   1. Initialize WindowMaker in =wmaker_q= queue synchronously
+      (call =WWMInitializeWindowMaker()= in Workspace_main.m). More things
+      are done at this step like: applying displays layout, signal handling
+      overrides, some hacks.
+   2. Call WindowMaker's =EventLoop()= in =wmaker_q= asynchronously. At this
+      point WindowMaker is running, no Dock visible yet.
+   3. Start GNUstep part of Workspace on =workspace_q= queue -
+      =NSApplicationMain()=.
+   4. Prepare Workspace to run in =-applicationDidFinishLaunching:=
+      (Controller.m).
+   5. Show Dock: =WWMDockShowIcons()= (location as at step 4).
+   6. Autolaunch docked applications =wDockDoAutoLaunch()= (location as at step
+      4).
+
+   You may notice some weird logic: some WindowMaker's functions (showing dock
+   and autolaunching docked applications) are run inside =workspace_q=
+   instead of =wmaker_q=. Actually this is intentional: after step #2
+   WindowMaker runs its code only as reaction to the X11 events. In other
+   words, =wmaker_q= queue is blocked until some X11 events received. So the only
+   active thread (queue) to run these functions in is Workspace queue -
+   =workspace_q=. It works. The opposite is bad, runing Workspace's code
+   inside =wmaker_q=, most probably, will lead to crash.
 
 ** Events
 
