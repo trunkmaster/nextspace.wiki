@@ -1,6 +1,9 @@
 Warning: this document is in "work in progress" state and will be changed as
 implementation of Workspace evolves.
-* Workspace and WindowMaker integration
+
+* Workspace and WindowMaker
+
+** Integration
 
   This is the most challenging and important part of the whole project.
 
@@ -160,7 +163,8 @@ implementation of Workspace evolves.
 
 *** Keyboard
 
-** Logout and Power Off
+
+* Logout and Power Off
 
 
 * Patches to WindowMaker
