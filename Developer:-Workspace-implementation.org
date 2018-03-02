@@ -53,21 +53,22 @@ implementation of Workspace evolves.
     unpredictably. Probably it's due to overlapping of X11 and AppKit events
     inside AppKit run loop.
 
-  Finally, I come to conclusion: the best window management application is
-  X11 window manager written in conformance to ICCC - WindowMaker. All other
-  parts is a resposiblity of GNUstep-based Obj-C application - Workspace. All
-  I need is to come up with the idea how to estblish communication between
-  two different types of applications.
+  Finally, I came to a conclusion: the best approach is to keep two worlds
+  inside sandboxes with ability to touch each other in pointwise manner. This
+  is where multithreading might be usefull. All I need is to come up with the
+  idea how to estblish communication between two different types of
+  applications.
 
-  So I've been searching for solution that gives me ability to create one
-  application that has two separate parts (threads) which can call each other
-  side without negative side effects.
+  So for some time I've been searching for solution that gives me ability to
+  create one application that has two separate parts (threads) which can call
+  other side's code without negative side effects.
 
   Further experiments lead me to the best working method - use libdispatch
   library to create 2 separate threads: one for WindowMaker and it's event
-  loop and second for Workspace application. With libdispatch it's quite
-  simple and looks quite elegant. Moreover, I can call code from one thread
-  in context (data structures) of other one. Great.
+  loop and second for Workspace application. I've already tried to use
+  NSThreads for it with unreliable success. With libdispatch it was quite
+  simple, reliable and looks elegant. Moreover, I can call code from one
+  thread in context (data structures) of other one. Great.
 
   The next task is to establish communication between these two threads. It
   is necessary in the number of cases as adding information about started X11
@@ -165,7 +166,6 @@ implementation of Workspace evolves.
 
 
 * Logout and Power Off
-
 
 * Patches to WindowMaker
 
