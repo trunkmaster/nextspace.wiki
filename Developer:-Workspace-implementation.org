@@ -61,7 +61,9 @@ implementation of Workspace evolves.
     =dispatch_sync(workspace_q, ^{XWApplicationDidAddWindow(wapp, wwin);});=
     
     Here, 
+
     =workspace_q= is libdispatch global queue
+
     =XWApplicationDidAddWindow= is a function implemented at Workspace side
 
   Of course, there might be some other more ellegant methods. But this method
