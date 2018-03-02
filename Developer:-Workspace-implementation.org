@@ -49,12 +49,17 @@ implementation of Workspace evolves.
   - Workspace has acces to internal WindowMaker structures if executed inside
     WindowMaker libdispatch queue;
   - Workspace has execution priority over WindowMaker thread; Workspace thread
-    created with  =dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0)=
+    created with
+
+    =dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0);=
+    
     so WindowMaker can't block Workspace's run loop.
 
     As an example, here is the code executed inside WindowMaker
     (application.c) on X11 application start:
+    
     =dispatch_sync(workspace_q, ^{XWApplicationDidAddWindow(wapp, wwin);});=
+    
     Here, 
     =workspace_q= is libdispatch global queue
     =XWApplicationDidAddWindow= is a function implemented at Workspace side
