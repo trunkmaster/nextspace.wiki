@@ -1,10 +1,10 @@
 Warning: this document is in "work in progress" state and will be changed as
 implementation of Workspace evolves.
 * Workspace and WindowMaker integration
+
   This is the most challenging and important part of the whole project.
 
-  Some background information: WindowMaker is X11 window manager, written in C
-  that has:
+  WindowMaker is X11 window manager, written in C that has:
   - NeXTSTEP-like look and mostly a feel;
   - it's own memory management implementation;
   - it's own implementation of reading/writing defaults in OpenStep defaults format;
@@ -17,6 +17,8 @@ implementation of Workspace evolves.
     and lightweight).
   It is lightweight and fast.
 
+*** The Problem
+
   It looks like superior window manager for NEXTSPACE project. WindowMaker
   (and every X11 window manager) main task is to listen to X11 events in it's
   own loop and react to them (pass events to applications windows, place
@@ -25,24 +27,54 @@ implementation of Workspace evolves.
   WindowMaker until some X11 events occured. This is fine for window manager
   but this is not good for Objective-C application implemented with GNUstep 
   libraries like Workspace. GNUstep applications have it's own run loop and
-  any method or function which block run loop freezes the whole application.
+  any method or function which blocks run loop freezes the whole application.
 
   So the challenge was to use WindowMaker with modifications as little as
   possible (this unlocks the possibility to send code to upstream project)
-  and establish communication with GNUstep-based Workspace applications.
+  and establish communication with GNUstep-based Workspace application.
 
-  There were a number of tries to reach that goal with different results. My
-  personal experiments showed the best working method - use libdispatch
+
+*** The Solution
+
+  There were a number of tries to reach that goal with different results.
+  I don't remember all of them, but I can list a couple types of it:
+  * Workspace and WindowMaker are two seperate applications which communicate
+    through NSNotifications (NSNotificationCenter or
+    NSDistributedNotificationCenter). WindowMaker must be converted to true
+    Obj-C application and still needs to solve problem with 2 different type
+    of run loops because sending NSNotification inside WindowMaker blocks
+    reacting to X11 events.
+  * Workspace and WindowMaker is one application with X11 event processing
+    inside main NSApp run loop. X11 events can be received with help of
+    NSFileHandle. The result of this experiment behaves
+    unpredictably. Probably it's due to overlapping of X11 and AppKit events
+    inside AppKit run loop.
+
+  Finally, I come to conclusion: the best window management application is
+  X11 window manager written in conformance to ICCC - WindowMaker. All other
+  parts is a resposiblity of GNUstep-based Obj-C application - Workspace. All
+  I need is to come up with the idea how to estblish communication between
+  two different types of applications.
+
+  So I've been searching for solution that gives me ability to create one
+  application that has two separate parts (threads) which can call each other
+  side without negative side effects.
+
+  Further experiments lead me to the best working method - use libdispatch
   library to create 2 separate threads: one for WindowMaker and it's event
   loop and second for Workspace application. With libdispatch it's quite
-  simple and looks quite elegant.
+  simple and looks quite elegant. Moreover, I can call code from one thread
+  in context (data structures) of other one. Great.
+
   The next task is to establish communication between these two threads. It
   is necessary in the number of cases as adding information about started X11
   application to "Procesess" panel and removing it on application quit. This
   is done by implementing C functions inside Workspace+WindowMaker.m which
   are called inside Workspace thread (queue in terms of libdispatch) to avoid
   crashes of Workspace due to lack of thread safety in GNUstep AppKit library
-  (gnustep-gui). Such approach allow to gain some positive effects:
+  (gnustep-gui). 
+
+  Such approach allow to gain some positive effects:
   - WindowMaker remains pure C application, no need to convert it to Obj-C;
   - WindowMaker can be modified with minimum changes to call some code inside
     Workspace; 
@@ -69,6 +101,7 @@ implementation of Workspace evolves.
   Of course, there might be some other more ellegant methods. But this method
   is just works without any side effects like blocking run loops. Feel free to
   create issue/pull request if you have better approach.
+
 
 ** Startup sequence
    I describe briefly what happens when Workspace starts touching the points
@@ -116,7 +149,16 @@ implementation of Workspace evolves.
    =workspace_q=. It works. The opposite is bad, runing Workspace's code
    inside =wmaker_q=, most probably, will lead to crash.
 
+
 ** Events
+
+*** Applications
+
+*** XRandR
+
+*** Mouse
+
+*** Keyboard
 
 ** Logout and Power Off
 
