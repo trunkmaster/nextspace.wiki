@@ -20,20 +20,24 @@
             always part of Screen but can be invisible on some Display.
 
             Xrandr's name - CRTC.
+
 * Concepts
   While implementing display management classes (NXScreen, NXDisplay) I kept
   in mind some basic concepts/tasks:
   1. Avoid multiple flickering of Displays while changing resolution,
-     activating or deactivating.
-  2. Manage gamma/brightness of Display.
-  3. Manage backlight of laptop internal Display.
-  4. Have layout description that can be saved and restored.
+     state of some Display.
+  2. Have layout description that can be saved and restored.
+  3. Manage gamma/brightness of Display.
+  4. Manage backlight of laptop internal Display.
 
   In general it's quite easey task because unlike 'xrandr' tool user can
   change one attribute of one Display at a time. So basic steps are:
-  * change attribute of Display (resolution, state, position)
-  * relayout Displays: if other than position attribute changed
-  Attributes like gamma/brightness doesn't require to relayout Displays.
+  * change attribute of Display (resolution, state, position);
+  * relayout Displays: if resolution or state were changed.
+
+  No relayout are beeing made for attribute changes like gamma/brightness or
+  position.
+
 * Set resolution
   _Basically_
   * isActive state left untouched
@@ -57,19 +61,43 @@
     * Check difference between [oldLayout objectForKey:NXDisplayFrameKey] and
       [NXDisplay frame]
     * If 
+
+
 * Activate display
   *activateDisplay:*
+   * frame = hiddenFrame
+   * hiddenFrame = {0,0,0,0}
+
   *proposedDisplayLayout*
-  Conditions:
-   * isActive == NO
-   * frame.size != {0,0}
+  Conditions for Activate:
+   * isActive == NO &&
+   * frame.size != {0,0} &&
    * hiddenFrame.size == {0,0}
   Actions:
    * isActive = YES
-   * Relayout displays (separate method?) based on 'frame' contents
+   * place activated Display at position restored from 'hiddenFrame' to
+     'frame'
+   * move other Displays in right-top direction of activated Display if any
 
   *applyDisplayLayout:*
    * if isActive == YES - setResolution:position:
    * if isActive == NO - setResolution:{0,0} position:{0,0}
 * Deactivate display
+  *activateDisplay:*
+   * hiddenFrame = frame 
+   * frame = {0,0,0,0}
+
+  *proposedDisplayLayout*
+  Conditions for Deactivate:
+   * isActive == YES &&
+   * hiddenFrame.size != {0,0} &&
+   * frame.size == {0,0}
+  Actions:
+   * isActive = NO
+   * move other Displays in left-bottom direction of activated Display if any
+
+  *applyDisplayLayout:*
+   * if isActive == YES - setResolution:position:
+   * if isActive == NO - setResolution:{0,0} position:{0,0}
+
 * Changing displays layout
