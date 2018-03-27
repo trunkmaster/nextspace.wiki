@@ -1,0 +1,75 @@
+* Definitions
+  Screen  - A set of displays (monitors) for a single user with one keyboard
+            and mouse. In other words, screen is a set of hardware resources:
+            one or more monitors, one keyboard and one mouse.
+            Logical screen size may be bigger then sum of NXDisplays
+            resolutions.
+
+            Xrandr's name - Screen.
+
+  Display - Physical monitor and hardware that can be color, grayscale, or
+            monochrome. Characterized by, resolution, refresh rate, gamma
+            correction, brightness, contrast.
+            Also has specific properties like: vendor and model name, serial
+            number etc.
+
+            Xrandr's name - Output.
+
+  View    - Image visible for user on Display. It's part of Screen and can be
+            visible on multiple Displays (in case of clonning). View is
+            always part of Screen but can be invisible on some Display.
+
+            Xrandr's name - CRTC.
+* Concepts
+  While implementing display management classes (NXScreen, NXDisplay) I kept
+  in mind some basic concepts/tasks:
+  1. Avoid multiple flickering of Displays while changing resolution,
+     activating or deactivating.
+  2. Manage gamma/brightness of Display.
+  3. Manage backlight of laptop internal Display.
+  4. Have layout description that can be saved and restored.
+
+  In general it's quite easey task because unlike 'xrandr' tool user can
+  change one attribute of one Display at a time. So basic steps are:
+  * change attribute of Display (resolution, state, position)
+  * relayout Displays: if other than position attribute changed
+  Attributes like gamma/brightness doesn't require to relayout Displays.
+* Set resolution
+  _Basically_
+  * isActive state left untouched
+  * 'frame' is assigned a value of new resolution
+  * 
+
+  _Current implementation_
+  * NXDisplay must be in active state - [NXDisplay isActive] == YES
+  * Set NXDisplay's 'frame' property .width and .height to desired resolution
+    dimensions.
+  At this point display is active, 'frame' and Rsolution{Size} differs.
+  * Call [NXScreen proposedDisplayLayout] to produce layout description with
+    "frame.size" and "Resolution{Size}" synchronized.
+  * Apply generated at previous step layout with -applyDisplayLayout:.
+
+  _Alternate implementation_
+  * Get current layout description with [NXScreen currentLayout] to 'oldLayout'.
+  * Set NXDisplay's 'frame' and synchronize with "Resolution{Size}".
+  * Call [NXScreen layoutWithOldLayout:oldLayout].
+    * Check if NXDisplay is active - [NXDisplay isActive];
+    * Check difference between [oldLayout objectForKey:NXDisplayFrameKey] and
+      [NXDisplay frame]
+    * If 
+* Activate display
+  *activateDisplay:*
+  *proposedDisplayLayout*
+  Conditions:
+   * isActive == NO
+   * frame.size != {0,0}
+   * hiddenFrame.size == {0,0}
+  Actions:
+   * isActive = YES
+   * Relayout displays (separate method?) based on 'frame' contents
+
+  *applyDisplayLayout:*
+   * if isActive == YES - setResolution:position:
+   * if isActive == NO - setResolution:{0,0} position:{0,0}
+* Deactivate display
+* Changing displays layout
