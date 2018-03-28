@@ -21,6 +21,7 @@
 
             Xrandr's name - CRTC.
 
+
 * Concepts
   While implementing display management classes (NXScreen, NXDisplay) I kept
   in mind some basic concepts/tasks:
@@ -38,11 +39,13 @@
   No relayout are beeing made for attribute changes like gamma/brightness or
   position.
 
+
 * Set resolution
   _Basically_
   * isActive state left untouched
-  * 'frame' is assigned a value of new resolution
-  * 
+  * 'frame.size' is assigned a value of new resolution
+  * proposedDisplayLayout shifts other Displays' 'frame.origin'
+  * applyDisplayLayout: set resolution to Display
 
   _Current implementation_
   * NXDisplay must be in active state - [NXDisplay isActive] == YES
@@ -82,6 +85,7 @@
   *applyDisplayLayout:*
    * if isActive == YES - setResolution:position:
    * if isActive == NO - setResolution:{0,0} position:{0,0}
+
 * Deactivate display
   *activateDisplay:*
    * hiddenFrame = frame 
@@ -99,5 +103,6 @@
   *applyDisplayLayout:*
    * if isActive == YES - setResolution:position:
    * if isActive == NO - setResolution:{0,0} position:{0,0}
+
 
 * Changing displays layout
