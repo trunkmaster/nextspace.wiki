@@ -86,6 +86,7 @@
    * if isActive == YES - setResolution:position:
    * if isActive == NO - setResolution:{0,0} position:{0,0}
 
+
 * Deactivate display
   *activateDisplay:*
    * hiddenFrame = frame 
