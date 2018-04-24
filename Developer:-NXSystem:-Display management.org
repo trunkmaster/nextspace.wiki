@@ -107,3 +107,13 @@
 
 
 * Changing displays layout
+
+* Power management
+  Opening/closing laptop lid.
+  Display Blank timeout.
+  Display switch off timeout.
+  Display dimming timeout.
+
+* Related components
+  NXAlert
+  NXMouse
