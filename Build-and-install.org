@@ -61,40 +61,36 @@ Start with minimal install. All required packages will be installed later as dep
     =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm=
 
 ** 3. Build NEXTSPACE
-In general to prepare working NEXTSPACE you need:
-
-1. Install CentOS 7 (virtual machine is OK)
-2. Create user you plan to use NEXTSPACE with.
+1. Create user you plan to use NEXTSPACE with.
 
     =# adduser <username>=
 
     =# passwd <username>=
-3. Install packages listed in pervious section "Install packages".
-4. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
-5. Fetch sources from github:
+2. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
+3. Fetch sources from github:
 
     =$ git clone https://github.com/trunkmaster/nextspace.git=
     
     =$ cd nextspace=
-6. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
+4. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
    
    =# cd Frameworks=
    
    =# yum install \`grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'\`=
-7. Build frameworks
+5. Build frameworks
 
     =$ make && make install=
-8. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
+6. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
    
    =# cd Applications=
    
    =# yum install \`grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'\`=
-9. Build applications:
+7. Build applications:
 
     =$ make && make install=
-10. Add login panel service to systemd and start it 
+8. Add login panel service to systemd and start it 
 
     =# systemctl enable /usr/NextSpace/Apps/Login.app/Resources/loginwindow.service=
 
     =# systemctl start loginwindow=
-11. Done!
+9. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
