@@ -28,35 +28,35 @@ Installation order of prepared packages:
 
     `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/llvm-libs-3.8.1-1.el7.centos.x86_64.rpm`
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/llvm-3.8.1-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/llvm-3.8.1-1.el7.centos.x86_64.rpm`
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/clang-libs-3.8.1-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/clang-libs-3.8.1-1.el7.centos.x86_64.rpm`
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/clang-3.8.1-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/clang-3.8.1-1.el7.centos.x86_64.rpm`
 
 2. libdispatch
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-1.3-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-1.3-1.el7.centos.x86_64.rpm`
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-devel-1.3-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-devel-1.3-1.el7.centos.x86_64.rpm`
 
 3. libobjc2
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-1.8.2-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-1.8.2-1.el7.centos.x86_64.rpm`
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-devel-1.8.2-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-devel-1.8.2-1.el7.centos.x86_64.rpm`
 
 4. nextspace-core
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-0.9-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-0.9-1.el7.centos.x86_64.rpm`
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-devel-0.9-1.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-devel-0.9-1.el7.centos.x86_64.rpm`
 
 5. nextspace-gnustep
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm`
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm`
 
-`# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm#
+    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm#
 
 ## Build instructions
 
@@ -64,23 +64,35 @@ In general to prepare working NEXTSPACE you need:
 
 1. Install CentOS 7 (virtual machine is OK)
 2. Create user you plan to use NEXTSPACE with.
-`# adduser <username>`
-`# passwd <username>`
+   
+   `# adduser <username>`
+   
+   `# passwd <username>`
 3. Install packages listed in pervious section "Available packages"
 4. Fetch sources from github:
-`$ git clone https://github.com/trunkmaster/nextspace.git`
-`$ cd nextspace`
+
+    `$ git clone https://github.com/trunkmaster/nextspace.git`
+    
+    `$ cd nextspace`
 5. Install devel packages (Build-Requires) listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
-`# cd Frameworks`
-`# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print $2}'``
+   
+   `# cd Frameworks`
+   
+   `# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print $2}'``
 6. Build frameworks (cd Frameworks; make; make install)
-`$ make && make install`
+
+    `$ make && make install`
 7. Install devel packages (Build-Requires) listed in 'nextspace-desktop.spec' inside Applications subdir:
-`# cd Applications`
-`# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'``
+   
+   `# cd Applications`
+   
+   `# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'``
 8. Build applications:
-`$ make && make install`
+
+    `$ make && make install`
 9. Add login panel service to systemd and start it 
-`# systemctl enable /usr/NextSpace/Apps/Login.app/Resources/loginwindow.service`
-`# systemctl start loginwindow`
+
+    `# systemctl enable /usr/NextSpace/Apps/Login.app/Resources/loginwindow.service`
+
+    `# systemctl start loginwindow`
 10. Done!
