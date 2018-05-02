@@ -78,7 +78,7 @@ In general to prepare working NEXTSPACE you need:
    
    `# cd Frameworks`
    
-   `# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print $2}'``
+   `# yum install \`grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print $2}'\``
 6. Build frameworks (cd Frameworks; make; make install)
 
     `$ make && make install`
@@ -86,7 +86,7 @@ In general to prepare working NEXTSPACE you need:
    
    `# cd Applications`
    
-   `# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'``
+   `# yum install \`grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'\``
 8. Build applications:
 
     `$ make && make install`
