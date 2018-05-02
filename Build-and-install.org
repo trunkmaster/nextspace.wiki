@@ -25,7 +25,9 @@ They are mandatory to compile NEXTSPACE sources. Here is a brief description of 
 - nextspace-gnustep (-devel) - contains patched GNUstep libraries. Version of GNUstep components listed in package name. For example, package nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm contains GNUstep Base 1.24.8, GNUstep GUI and Back 0.24.1.
 
 * Install and build
-** Install packages:
+** 1. Install CentOS 7
+Start with minimal install. All required packages will be installed later as dependecies.
+** 2. Install packages
 
 1. LLVM and Clang
     
@@ -58,7 +60,7 @@ They are mandatory to compile NEXTSPACE sources. Here is a brief description of 
 
     =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm=
 
-** Build NEXTSPACE
+** 3. Build NEXTSPACE
 In general to prepare working NEXTSPACE you need:
 
 1. Install CentOS 7 (virtual machine is OK)
@@ -68,7 +70,7 @@ In general to prepare working NEXTSPACE you need:
 
     =# passwd <username>=
 3. Install packages listed in pervious section "Install packages".
-4. Log in as newly created user.
+4. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
 5. Fetch sources from github:
 
     =$ git clone https://github.com/trunkmaster/nextspace.git=
@@ -79,7 +81,7 @@ In general to prepare working NEXTSPACE you need:
    =# cd Frameworks=
    
    =# yum install \`grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'\`=
-7. Build frameworks (cd Frameworks; make; make install)
+7. Build frameworks
 
     =$ make && make install=
 8. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
