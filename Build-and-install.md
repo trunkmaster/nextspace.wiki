@@ -74,7 +74,7 @@ In general to prepare working NEXTSPACE you need:
     `$ git clone https://github.com/trunkmaster/nextspace.git`
     
     `$ cd nextspace`
-5. Install devel packages (Build-Requires) listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
+5. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
    
    `# cd Frameworks`
    
@@ -82,7 +82,7 @@ In general to prepare working NEXTSPACE you need:
 6. Build frameworks (cd Frameworks; make; make install)
 
     `$ make && make install`
-7. Install devel packages (Build-Requires) listed in 'nextspace-desktop.spec' inside Applications subdir:
+7. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
    
    `# cd Applications`
    
