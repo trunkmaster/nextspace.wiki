@@ -25,47 +25,43 @@ They are mandatory to compile NEXTSPACE sources. Here is a brief description of 
 Installation order of prepared packages:
 
 1. llvm-libs, llvm, clang-libs, clang
-#+BEGIN_EXAMPLE
+#+BEGIN_QUOTE
 # yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/llvm-libs-3.8.1-1.el7.centos.x86_64.rpm
 # yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/llvm-3.8.1-1.el7.centos.x86_64.rpm
 # yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/clang-libs-3.8.1-1.el7.centos.x86_64.rpm
 # yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/clang-3.8.1-1.el7.centos.x86_64.rpm
-#+END_EXAMPLE
+#+END_QUOTE
 
 2. libdispatch
-
-    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-1.3-1.el7.centos.x86_64.rpm`
-
-    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-devel-1.3-1.el7.centos.x86_64.rpm`
-
+#+BEGIN_QUOTE
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-1.3-1.el7.centos.x86_64.rpm
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libdispatch-devel-1.3-1.el7.centos.x86_64.rpm
+#+END_QUOTE
 3. libobjc2
-
-    # yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-1.8.2-1.el7.centos.x86_64.rpm
-
-    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-devel-1.8.2-1.el7.centos.x86_64.rpm`
-
+#+BEGIN_QUOTE
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-1.8.2-1.el7.centos.x86_64.rpm
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/libobjc2-devel-1.8.2-1.el7.centos.x86_64.rpm
+#+END_QUOTE
 4. nextspace-core
-
-    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-0.9-1.el7.centos.x86_64.rpm`
-
-    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-devel-0.9-1.el7.centos.x86_64.rpm`
-
+#+BEGIN_QUOTE
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-0.9-1.el7.centos.x86_64.rpm
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-devel-0.9-1.el7.centos.x86_64.rpm
+#+END_QUOTE
 5. nextspace-gnustep
+#+BEGIN_QUOTE
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm
+# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm
+#+END_QUOTE
 
-    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm`
-
-    `# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm#
-
-## Build instructions
-
+* Build instructions
 In general to prepare working NEXTSPACE you need:
 
 1. Install CentOS 7 (virtual machine is OK)
 2. Create user you plan to use NEXTSPACE with.
-   
-   `# adduser <username>`
-   
-   `# passwd <username>`
+#+BEGIN_QUOTE
+# adduser <username>
+# passwd <username>
+#+END_QUOTE
 3. Install packages listed in pervious section "Available packages"
 4. Fetch sources from github:
 
