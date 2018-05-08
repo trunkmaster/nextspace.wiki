@@ -153,13 +153,13 @@ Interface Guidelines" document.
 |---------------------------------------------+----------------------+---------------------|
 | Order front "Run" panel                     | RunKey               | Mod4 + R            |
 | Start new instance of application           | WindowRelaunchKey    | Mod4 + Shift + R    |
-| Hide windows of inactive applications       | HideOthersKey        | Mod1 + Shift + H    |
-| Miniaturize all windows of this application | MiniaturizeAllKey    | Mod1 + Shift + M    |
 |                                             |                      |                     |
 | Change ordering level of Dock               | DockRaiseLowerKey    | Mod4 + Shift + D    |
 |                                             |                      |                     |
 | Shade window                                | ShadeKey             | Mod4 + KP_Substract |
 | Maximize window at all edges                | MaximizeKey          | Mod4 + KP_Add       |
 |                                             |                      |                     |
+| Hide windows of inactive applications       | HideOthersKey        | Mod1 + Shift + H    |
+| Miniaturize all windows of this application | MiniaturizeAllKey    | Mod1 + Shift + M    |
 | Switch focus to the next window             | FocusNextKey         | Mod1 + Tab          |
 | Switch focus to the prevoious window        | FocusPrevKey         | Mod1 + Shift + Tab  |
