@@ -163,3 +163,6 @@ Interface Guidelines" document.
 | Miniaturize all windows of this application | MiniaturizeAllKey    | Mod1 + Shift + M    |
 | Switch focus to the next window             | FocusNextKey         | Mod1 + Tab          |
 | Switch focus to the prevoious window        | FocusPrevKey         | Mod1 + Shift + Tab  |
+
+The Command-m (Mod1+m) and Command-h (Mod1+h) shortcuts should work for both: GNUstep and X11 applications.
+To make it work Workspace (WindowMaker) use this shortcuts but treat them special for GNUstep applications - do not hide or miniaturize windows and bypass shortcut to GNUstep application.
