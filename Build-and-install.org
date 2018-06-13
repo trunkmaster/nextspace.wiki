@@ -81,7 +81,7 @@ All required packages will be installed as dependencies later.
    
    =# cd Frameworks=
    
-   =# yum install \`grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'\`=
+   =# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'`=
 5. Build frameworks
 
     =$ make && make install=
@@ -89,7 +89,7 @@ All required packages will be installed as dependencies later.
    
    =# cd Applications=
    
-   =# yum install \`grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'\`=
+   =# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'`=
 7. Build applications:
 
     =$ make && make install=
