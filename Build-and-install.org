@@ -30,7 +30,7 @@ Start with minimal install. Add [[https://fedoraproject.org/wiki/EPEL][EPEL]] pa
 
 =# yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm=
 
-All required packages will be installed later as dependencies.
+All required packages will be installed as dependencies later.
 ** 2. Install packages
 
 1. LLVM and Clang
