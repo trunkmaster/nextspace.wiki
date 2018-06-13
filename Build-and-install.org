@@ -71,21 +71,21 @@ All required packages will be installed as dependencies later.
     =# adduser <username>=
 
     =# passwd <username>=
-2. Install 'git' tool with command:
+2. Install 'git' tool:
 
-    =# yum installl git=
+    =# yum install git=
 3. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
 4. Fetch sources from github:
 
     =$ git clone https://github.com/trunkmaster/nextspace.git=
     
     =$ cd nextspace=
-5. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
+5. As =root= install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
    
    =# cd Frameworks=
    
    =# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'`=
-6. Build frameworks
+6. As user build frameworks
 
     =$ make && make install=
 7. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
