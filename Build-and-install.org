@@ -23,7 +23,7 @@ They are mandatory to compile NEXTSPACE sources. Here is a brief description of 
  * /usr/NextSpace - initial NEXTSPACE directory hierarchy with some configuration files.
 
 - nextspace-core-devel - contains prepared GNUstep Make.
-- nextspace-gnustep (-devel) - contains patched GNUstep libraries. Version of GNUstep components listed in package name. For example, package nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm contains GNUstep Base 1.24.8, GNUstep GUI and Back 0.24.1.
+- nextspace-gnustep (-devel) - contains patched GNUstep libraries. Version of GNUstep components listed in package name. For example, package nextspace-gnustep- *1.24.8* _ *0.24.1* -10.el7.centos.x86_64.rpm contains GNUstep Base *1.24.8*, GNUstep GUI and Back *0.24.1*.
 
 * Install and build
 ** 1. Install CentOS 7
