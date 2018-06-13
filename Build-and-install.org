@@ -71,31 +71,34 @@ All required packages will be installed as dependencies later.
     =# adduser <username>=
 
     =# passwd <username>=
-2. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
-3. Fetch sources from github:
+2. Install 'git' tool with command:
+
+    =# yum installl git=
+3. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
+4. Fetch sources from github:
 
     =$ git clone https://github.com/trunkmaster/nextspace.git=
     
     =$ cd nextspace=
-4. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
+5. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
    
    =# cd Frameworks=
    
    =# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'`=
-5. Build frameworks
+6. Build frameworks
 
     =$ make && make install=
-6. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
+7. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
    
    =# cd Applications=
    
    =# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'`=
-7. Build applications:
+8. Build applications:
 
     =$ make && make install=
-8. Add login panel service to systemd and start it 
+9. Add login panel service to systemd and start it 
 
     =# systemctl enable /usr/NextSpace/Apps/Login.app/Resources/loginwindow.service=
 
     =# systemctl start loginwindow=
-9. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
+10. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
