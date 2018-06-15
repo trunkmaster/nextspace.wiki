@@ -104,7 +104,7 @@ Other required packages will be installed as dependencies later.
 
  =$ make=
 
- =$ su-=
+ =$ su -=
 
  =# make install=
 
@@ -122,7 +122,7 @@ Other required packages will be installed as dependencies later.
 
  =$ make=
 
- =$ su-=
+ =$ su -=
 
  =# make install=
 9. Add login panel service to systemd and start it
