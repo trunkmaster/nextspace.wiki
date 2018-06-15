@@ -87,23 +87,47 @@ Other required packages will be installed as dependencies later.
 4. Fetch sources from github:
 
  =$ git clone https://github.com/trunkmaster/nextspace.git=
+
  =$ cd nextspace=
-5. As =root= install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
+5. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
 
- =# cd Frameworks=
+ =# su -=
+
+ =# cd <directory with nextspace sources/>Frameworks=
+
  =# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'`=
-6. As user build frameworks
 
- =$ make && make install=
+ =# exit=
+6. Build and install frameworks
+
+ =$ cd Frameworks=
+
+ =$ make=
+
+ =$ su-=
+
+ =# make install=
+
+ =# ldconfig=
 7. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
 
- =# cd Applications=
- =# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'`=
-8. Build applications:
+ =# cd ../Applications=
 
- =$ make && make install=
-9. Add login panel service to systemd and start it 
+ =# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'`=
+
+ =# exit=
+8. Build and install applications:
+
+ =$ cd ../Applications=
+
+ =$ make=
+
+ =$ su-=
+
+ =# make install=
+9. Add login panel service to systemd and start it
 
  =# systemctl enable /usr/NextSpace/Apps/Login.app/Resources/loginwindow.service=
+
  =# systemctl start loginwindow=
 10. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
