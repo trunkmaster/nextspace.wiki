@@ -78,6 +78,7 @@ Other required packages will be installed as dependencies later.
 1. Create user you plan to use NEXTSPACE with.
 
  =# adduser <username>=
+
  =# passwd <username>=
 2. Install 'git' tool:
 
