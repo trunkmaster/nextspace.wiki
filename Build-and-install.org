@@ -42,6 +42,11 @@ They are mandatory to compile NEXTSPACE sources. Here is a brief description of 
 #+END_EXAMPLE
 - Disable SELinux. Edit file =/etc/sysconfig/selinux= and replace line =SELINUX=enforcing= with =SELINUX=disabled=.
 Other required packages will be installed as dependencies later.
+- If during install of CentOS you've set hostname to something that differs from =localhost.localdomain=, add your hostname into =/etc/hosts= file. For example, my hostname is =nextspace.localdomain=. My =/etc/hosts= file looks like this:
+#+BEGIN_EXAMPLE
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 nextspace nextspace.localdomain
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 nextspace nextspace.localdomain
+#+END_EXAMPLE
 ** 2. Install packages
 
 1. LLVM and Clang
