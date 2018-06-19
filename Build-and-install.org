@@ -1,3 +1,9 @@
+#+BEGIN_QUOTE
+Disclaimer: NEXTSPACE is still in active development. Some steps in this guide may end with error on your setup. You have 2 choices: 
+1. Help me to make project better by opening issue.
+2. Wait for release and install everything from tested packages.
+Stay tuned, patient and hungry. :)
+#+END_QUOTE
 * Core technologies the project is based on
 - [[https://www.centos.org][CentOS Linux 7]] and its technologies (systemd, UDisks2, Xorg, etc.) - stable, enterprise level OS with long term support.
 - [[http://www.llvm.org/][Clang]] 3.8.1 - Compiler from LLVM project.
