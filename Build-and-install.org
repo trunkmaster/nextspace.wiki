@@ -106,7 +106,7 @@ Other required packages will be installed as dependencies later.
 
  =# cd <directory with nextspace sources/>Frameworks=
 
- =# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print }'`=
+ =# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print $2}'`=
 
  =# exit=
 6. Build and install frameworks
