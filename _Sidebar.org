@@ -1,7 +1,7 @@
 + Developer
-  - Project tasks and goals
+  - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Project-tasks-and-goals][Project tasks and goals]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Build-and-install][Build and install]]
-  - Architecture and design
+  - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Architecture-and-design][Architecture and design]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Keyboard][Keyboard]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Mouse-Cursors][Mouse Cursors]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Workspace-implementation][Workspace implementation]]
