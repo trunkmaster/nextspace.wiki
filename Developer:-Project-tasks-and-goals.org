@@ -17,8 +17,8 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 |[[Images/SwitchOn.png]]|show Login panel when user session was finished||
 |[[Images/SwitchOn.png]]|poweroff and restart computer||
 |[[Images/SwitchOn.png]]|save display layout upon exit/poweroff/restart||
-|[[Images/SwitchOff.png]]|process display connect/disconnect and external resolution changes||
-|[[Images/SwitchOff.png]]|implement Preferneces panel||
+||process display connect/disconnect and external resolution changes||
+||implement Preferneces panel||
 *** v2.0
 |Done|Functionality|Project task|
 |-----+-------------+------------|
