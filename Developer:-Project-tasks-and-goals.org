@@ -1,4 +1,5 @@
 * Goal
+The main goal of NEXTSPACE project is to create usable desktop for everyday usage with look and feel of NeXT's OPENSTEP desktop enviroment.
 
 * Applications
 
