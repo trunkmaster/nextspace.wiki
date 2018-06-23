@@ -20,12 +20,12 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 |[[Images/SwitchOff.png]]|process display connect/disconnect and external resolution changes||
 |[[Images/SwitchOff.png]]|implement Preferneces panel||
 *** v2.0
-|Staus|Functionality|Project task|
+|Done|Functionality|Project task|
 |-----+-------------+------------|
-|[[Images/SwitchOff.png]]|dim display after configurable timeout||
-|[[Images/SwitchOff.png]]|implement simple screensaver||
-|[[Images/SwitchOff.png]]|display effects on login/logout (fadin/fadeout)||
-|[[Images/SwitchOff.png]]|user session switch||
+||dim display after configurable timeout||
+||implement simple screensaver||
+||display effects on login/logout (fadin/fadeout)||
+||user session switch||
 ** Workspace
 *** v1.0
 *** v2.0
@@ -34,7 +34,7 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 
 ** Terminal
 *** v1.0
-|Staus|Functionality|Project task|
+|Done|Functionality|Project task|
 |-----+-------------+------------|
 |[[Images/SwitchOn.png]]|rewrite preferences||
 |[[Images/SwitchOn.png]]|Shell||
