@@ -4,12 +4,14 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 * Applications
 
 ** Login
+   - [DONE] start as systemd service
    - [DONE] initialize and start Xorg on application start
    - [DONE] setup mouse cursor and desktop background
    - [DONE] authorize user
    - [DONE] set user environment before starting session
    - [DONE] wait for user session to finish
    - [DONE] show Login panel when user session was finished
+   - [DONE] poweroff and restart computer
 ** Workspace
 
 ** Preferences
