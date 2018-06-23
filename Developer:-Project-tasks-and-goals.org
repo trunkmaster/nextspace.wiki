@@ -1,6 +1,11 @@
 * Goal
 The main goal of NEXTSPACE project is to create usable desktop for everyday usage with look and feel of NeXT's OPENSTEP desktop enviroment.
 
+Goal achievement is composed of several blocks of tasks:
+1. Application which are interacted by user.
+2. GNUstep framework ehnacement at some points to create application experience of distinct type.
+3. CentOS integration: keyboard, mouse, sound, networking, display, media, power management functions of desktop reactions and user-side configurations.
+
 * Applications
 
 ** Login
