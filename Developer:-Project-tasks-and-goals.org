@@ -8,24 +8,24 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 |Staus|Functionality|Project task|
 |-----+-------------+------------|
 |[[Images/SwitchOn.png]]|start as systemd service||
-|[DONE]|initialize and start Xorg on application start||
-|[DONE]|setup display layout and place itself on display with mouse cursor||
-|[DONE]|setup mouse cursor and desktop background||
-|[DONE]|authenticate user||
-|[DONE]|set environment for authenticated user||
-|[DONE]|wait for user session to finish||
-|[DONE]|show Login panel when user session was finished||
-|[DONE]|poweroff and restart computer||
-|[DONE]|save display layout upon exit/poweroff/restart||
-|[TODO]|process display connect/disconnect and external resolution changes||
-|[TODO]|implement Preferneces panel||
+|[[Images/SwitchOn.png]]|initialize and start Xorg on application start||
+|[[Images/SwitchOn.png]]|setup display layout and place itself on display with mouse cursor||
+|[[Images/SwitchOn.png]]|setup mouse cursor and desktop background||
+|[[Images/SwitchOn.png]]|authenticate user||
+|[[Images/SwitchOn.png]]|set environment for authenticated user||
+|[[Images/SwitchOn.png]]|wait for user session to finish||
+|[[Images/SwitchOn.png]]|show Login panel when user session was finished||
+|[[Images/SwitchOn.png]]|poweroff and restart computer||
+|[[Images/SwitchOn.png]]|save display layout upon exit/poweroff/restart||
+|[[Images/SwitchOff.png]]|process display connect/disconnect and external resolution changes||
+|[[Images/SwitchOff.png]]|implement Preferneces panel||
 *** v2.0
 |Staus|Functionality|Project task|
 |-----+-------------+------------|
-||dim display after configurable timeout||
-||implement simple screensaver||
-||display effects on login/logout (fadin/fadeout)||
-||user session switch||
+|[[Images/SwitchOff.png]]|dim display after configurable timeout||
+|[[Images/SwitchOff.png]]|implement simple screensaver||
+|[[Images/SwitchOff.png]]|display effects on login/logout (fadin/fadeout)||
+|[[Images/SwitchOff.png]]|user session switch||
 ** Workspace
 *** v1.0
 *** v2.0
@@ -36,10 +36,10 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 *** v1.0
 |Staus|Functionality|Project task|
 |-----+-------------+------------|
-|[DONE]|rewrite preferences||
-|[DONE]|Shell||
-|[DONE]|Startup file||
-|[DONE]|Sessions (save to file, load via File>Open...)||
+|[[Images/SwitchOn.png]]|rewrite preferences||
+|[[Images/SwitchOn.png]]|Shell||
+|[[Images/SwitchOn.png]]|Startup file||
+|[[Images/SwitchOn.png]]|Sessions (save to file, load via File>Open...)||
 
 * CentOS
 
