@@ -7,7 +7,7 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 *** v1.0
 |Staus|Functionality|Project task|
 |-----+-------------+------------|
-|[DONE]|start as systemd service||
+|[[Images/SwitchOn.png]]|start as systemd service||
 |[DONE]|initialize and start Xorg on application start||
 |[DONE]|setup display layout and place itself on display with mouse cursor||
 |[DONE]|setup mouse cursor and desktop background||
