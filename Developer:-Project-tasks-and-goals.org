@@ -41,6 +41,6 @@ The main goal of NEXTSPACE project is to create usable desktop for everyday usag
 |[[Images/SwitchOn.png]]|Startup file||
 |[[Images/SwitchOn.png]]|Sessions (save to file, load via File>Open...)||
 
-* CentOS
+* CentOS integration
 
-* GNUstep
+* GNUstep enhancements
