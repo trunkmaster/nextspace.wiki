@@ -15,4 +15,4 @@
   - TextEdit
   - Review
 + Release Notes
-  - [[[https://github.com/trunkmaster/nextspace/wiki/Release-1.0][Release 1.0]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Release-1.0][Release 1.0]]
