@@ -4,7 +4,7 @@ WARNING: This is preliminary version of document. New feature descriptions and n
 
 NEXTSPACE is a Desktop Enviroment (DE) closely integrated with underlying Operating System (OS) - CentOS Linux, leverages the power of OpenStep implementation - GNUstep and revives OPENSTEP user experience.
 
-NEXTSPACE is a set of applications designed with care and accuracy to bring the look and feel of mature DE for everyday usage. Below is a description of most valuable functionality every NEXTSPACE application from a user point of view.
+NEXTSPACE is a set of applications designed with care and accuracy to bring the look and feel of mature DE for everyday usage. Below is a description of most valuable functionality of major NEXTSPACE applications from a user point of view.
 
 * Workspace
 This is a core application of the entire desktop. It provides ability to manage files (copy, move, link, delete, recycle), applications (start, stop, kill), windows (move, resize, minimize, hide), removable media (automount, eject). You can view output messages of running applications.
