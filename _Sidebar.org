@@ -1,10 +1,10 @@
 + Developer
-  - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Project-tasks-and-goals][Project tasks and goals]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Project-tasks-and-goals][Project tasks and goals]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Build-and-install][Build and install]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Architecture-and-design][Architecture and design]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Keyboard][Keyboard]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Mouse-Cursors][Mouse Cursors]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Developer:-Workspace-implementation][Workspace implementation]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Architecture-and-design][Architecture and design]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard][Keyboard]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-Cursors][Mouse Cursors]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Workspace-implementation][Workspace implementation]]
   - Enhancements to GNUstep libraries
 + User
   - Introduction
