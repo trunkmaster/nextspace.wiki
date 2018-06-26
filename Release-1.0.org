@@ -1,0 +1,39 @@
+#+BEGIN_QUOTE
+WARNING: This is preliminary version of document. New feature descriptions and notes will be added as developmtent eveolves.
+#+END_QUOTE
+
+NEXTSPACE is a Desktop Enviroment (DE) closely integrated with underlying Operating System (OS) - CentOS Linux, leverages the power of OpenStep implementation - GNUstep and revives OPENSTEP OS user experience.
+
+NEXTSPACE is a set of applications designed with care and accuracy to bring the look and feel of mature DE for everyday usage. Below is a description of most valuable functionality every NEXTSPACE application from a user point of view.
+
+* Workspace
+This is a core application of the entire desktop. It provides ability to manage files (copy, move, link, delete, recycle), applications (start, stop, kill), windows (move, resize, minimize, hide), removable media (automount, eject). You can view output messages of application you start during session.
+*** File Viewer
+  - navigation through the file system in a column-style viewer;
+  - Shelf - place for storing links to favourite applications and folder;
+  - every File Viewer window keeps it's own Shelf contents;
+  - drag and drop to Dock, other File Viewer window, Recycler
+*** Inspector
+  - view of files and directories attributes (type, size, date, permissions);
+  - view overall size of directory (with contents);
+  - set permissions on files and directories;
+  - preview some type of files (text, RTF, image);
+  - set application associations to file types.
+  - extendable through third-party modules (bundles) for "Contents Inspector" section;
+*** Dock
+  - place to holds application icons (appicons); 
+  - there are 2 non-removable icons: first (with logo of OS) and last (Recycler);
+  - can be hidden (Tools->Dock->Hide) or collapsed (Tools->Dock->Collapse).
+*** Console
+View output of running applications. Functionaly is sime but can be usefull.
+*** Processes
+  - view running applications on DE;
+  - kill application at process level;
+  - view and manage Workspace's background operations (copy, move, delete, link, mount/eject media, sizing directory contents);
+*** Recycler
+  - place where you can move unneeded files and directories;
+  - unlike "File->Destroy" gives ability to place files before destroy. It's called Trash on some desktop environments.
+
+* Preferences
+
+* Terminal
