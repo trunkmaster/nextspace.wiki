@@ -7,12 +7,26 @@ NEXTSPACE is a Desktop Enviroment (DE) closely integrated with underlying Operat
 NEXTSPACE is a set of applications designed with care and accuracy to bring the look and feel of mature DE for everyday usage. Below is a description of most valuable functionality every NEXTSPACE application from a user point of view.
 
 * Workspace
-This is a core application of the entire desktop. It provides ability to manage files (copy, move, link, delete, recycle), applications (start, stop, kill), windows (move, resize, minimize, hide), removable media (automount, eject). You can view output messages of application you start during session.
-*** File Viewer
-  - navigation through the file system in a column-style viewer;
-  - Shelf - place for storing links to favourite applications and folder;
-  - every File Viewer window keeps it's own Shelf contents;
-  - drag and drop to Dock, other File Viewer window, Recycler
+This is a core application of the entire desktop. It provides ability to manage files (copy, move, link, delete, recycle), applications (start, stop, kill), windows (move, resize, minimize, hide), removable media (automount, eject). You can view output messages of running applications.
+*** File Viewer - file and window manager
+  - Fully compatible with GNUstep environment.
+  - Provides navigation through the file system in a column-style viewer.
+  - Contains Shelf - place for storing links to favourite applications and folder.
+  - Every File Viewer window keeps it's own Shelf contents.
+  - Drag and drop to Dock, other File Viewer window, Recycler.
+*** Window Manager
+  - Window operations: move, hide, minimize, close, shade (rolling window to titlebar).
+  - Virtual workspaces. Current workspace number can be displayed on Workspace appicon (configurable through preferences).
+  - Support of multiple displays: Dock moves to main display if changes occurs.
+  - Adopts to display resolution changes with need to restart.
+  - Remembers last good resolution and display layout.
+**** Dock
+  - place to holds application icons (appicons); 
+  - there are 2 non-removable icons: first (with logo of OS) and last (Recycler);
+  - can be hidden (Tools->Dock->Hide) or collapsed (Tools->Dock->Collapse).
+**** Icon Yard
+  - It is a place for non-docked application icons and miniwindows.
+  - Can hidden with menu (Tools->Icon Yard->Hide) or keyboard shortcut.
 *** Inspector
   - view of files and directories attributes (type, size, date, permissions);
   - view overall size of directory (with contents);
@@ -20,10 +34,6 @@ This is a core application of the entire desktop. It provides ability to manage 
   - preview some type of files (text, RTF, image);
   - set application associations to file types.
   - extendable through third-party modules (bundles) for "Contents Inspector" section;
-*** Dock
-  - place to holds application icons (appicons); 
-  - there are 2 non-removable icons: first (with logo of OS) and last (Recycler);
-  - can be hidden (Tools->Dock->Hide) or collapsed (Tools->Dock->Collapse).
 *** Console
 View output of running applications. Functionaly is sime but can be usefull.
 *** Processes
