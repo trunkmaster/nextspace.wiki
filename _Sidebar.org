@@ -5,7 +5,8 @@
   - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard][Keyboard]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-Cursors][Mouse Cursors]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Workspace-implementation][Workspace implementation]]
-  - Enhancements to GNUstep libraries
+  - WindowMaker patches
+  - GNUstep patches
 + User
   - Introduction
   - Login
