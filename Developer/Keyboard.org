@@ -154,7 +154,7 @@ Interface Guidelines" document.
 | Order front "Run" panel                     | RunKey               | Mod4 + R            |
 | Start new instance of application           | WindowRelaunchKey    | Mod4 + Shift + R    |
 |                                             |                      |                     |
-| Change ordering level of Dock               | DockRaiseLowerKey    | Mod4 + Shift + D    |
+| Change ordering level of Dock               | DockRaiseLowerKey    | Mod4 + Shift + L    |
 |                                             |                      |                     |
 | Shade window                                | ShadeKey             | Mod4 + KP_Substract |
 | Maximize window at all edges                | MaximizeKey          | Mod4 + KP_Add       |
@@ -166,3 +166,10 @@ Interface Guidelines" document.
 
 The Command-m (Mod1+m) and Command-h (Mod1+h) shortcuts should work for both GNUstep and X11 applications.
 To make it work Workspace (WindowMaker) use this shortcuts but treat them special for GNUstep applications - does not hide or miniaturize windows and bypass shortcut to GNUstep application.
+
+Some window manager shortcuts will overlap with Workspace shortcuts here they are:
+|---------------------------------------------+----------------------+---------------------|
+| Workspace menu item                        | Configuration Option | Shortcut            |
+|---------------------------------------------+----------------------+---------------------|
+| Miniaturize Window                     | RunKey               | Mod4 + R            |
+| Hide                     | WindowRelaunchKey    | Mod4 + Shift + R    |
