@@ -180,5 +180,6 @@ To make these shortcuts work for GNUstep and X11 applications Workspace treat th
 special for GNUstep applications - does not hide or miniaturize windows and bypass 
 shortcut to GNUstep application.
 
-It is essential to keep these shortcuts intact between Workspace and WindowMaker.
+It is important to keep these shortcuts intact between Workspace and WindowMaker
+if you want applications to work correctly.
 
