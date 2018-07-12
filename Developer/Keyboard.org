@@ -101,7 +101,7 @@ not have an Open command and must not use Command-o as a keyboard shortcuts.
 | Command-v            | Paste              | Edit     |             |
 | Command-x            | Cut                | Edit     |             |
 | Command-z            | Undo               | Edit     |             |
-| Command-m            | Miniaturize Window | Windows  |             |
+| Command-m            | Miniaturize Window | Windows  | Mod1 + m    |
 | Command-w            | Close Window       | Windows  | Mod1 + w    |
 | Command-h            | Hide               | Main     | Mod1 + h    |
 | Command-p            | Print              | Main     |             |
@@ -170,6 +170,7 @@ Here they are (`WS` is for Workspace and `WM` is for WindowMaker):
 |--------------------+-------------+-------------------------+------------------|
 | WS menu item title | WS shortcut | WM configuration option | WM shortcut      |
 |--------------------+-------------+-------------------------+------------------|
+| Close Window       | Command + w | CloseKey                | Mod1 + w         |
 | Miniaturize Window | Command + m | MiniaturizeKey          | Mod1 + m         |
 | Hide               | Command + h | HideKey                 | Mod1 + h         |
 | Minimize All       | Command + M | MinimizeAllKey          | Mod1 + Shift + m |
