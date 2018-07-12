@@ -162,8 +162,8 @@ called by any of those two parts. In the table below you find window manager par
 | Shade window                         | ShadeKey             | Mod4 + KP_Substract |
 | Maximize window at all edges         | MaximizeKey          | Mod4 + KP_Add       |
 |                                      |                      |                     |
-| Switch focus to the next window      | FocusNextKey         | Mod1 + Tab          |
-| Switch focus to the prevoious window | FocusPrevKey         | Mod1 + Shift + Tab  |
+| Switch focus to the next window      | FocusNextKey         | Mod4 + Tab          |
+| Switch focus to the prevoious window | FocusPrevKey         | Mod4 + Shift + Tab  |
 
 Some window manager shortcuts will overlap with Workspace shortcuts (as GNUstep application).
 Here they are (`WS` is for Workspace and `WM` is for WindowMaker):
