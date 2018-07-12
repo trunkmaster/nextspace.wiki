@@ -70,13 +70,13 @@ symbol. For instance typing Compose followed by ~ and then n will insert ñ."
 * Design Rules
 
 - if you want to use some shortcuts in your application that overlapped
-with shortcuts bound to menu items — your shortcuts will ignored and actions
+with shortcuts bound to menu items — your shortcuts will be ignored and actions
 connected to menu items will be called. Application level (AppKit, menu items,
 popup buttons etc.) shortcuts have higher priority.
   
 - Actions in application uses Command modifier for keyboard alternatives.
 
-- Actions that involve desktop manipulation called with Alternate modifier.
+- Window management actions called with Alternate modifier (except some shortcuts described in [[https://github.com/trunkmaster/nextspace/wiki/Keyboard#reserved-shortcuts-for-window-manager-actions][Reserved shortcuts for window manager actions]]).
 
 - X Window applications usually uses CUA standard (Control or Ctrl modifier).
 
@@ -102,16 +102,17 @@ not have an Open command and must not use Command-o as a keyboard shortcuts.
 | Command-x            | Cut                | Edit     |             |
 | Command-z            | Undo               | Edit     |             |
 | Command-m            | Miniaturize Window | Windows  |             |
-| Command-w            | Close Window       | Windows  | Mod1-w      |
-| Command-h            | Hide               | Main     | Mod1-h      |
+| Command-w            | Close Window       | Windows  | Mod1 + w    |
+| Command-h            | Hide               | Main     | Mod1 + h    |
 | Command-p            | Print              | Main     |             |
-| Command-q            | Quit               | Main     | Mod1-q      |
+| Command-q            | Quit               | Main     | Mod1 + q    |
 
-Shortcuts specified in "WindowMaker" column overlap menu item keybard
+Shortcuts specified in "WindowMaker" column overlap menu item keyboard
 alternatives. If such shortcut pressed over the GNUstep application
-WindowMaker do nothing with windows and send shortcut to AppKit. If such
+WindowMaker do nothing with windows and sends shortcut to AppKit. If such
 shortcut pressed over the X11 application WindowMaker process the action to
-application's window similar to AppKit one.
+application's window similar to AppKit one (shortucts will not be send to
+X11 application).
 
 This section is based on "Reserved Keyboard Alternatives" of "OpenStep User
 Interface Guidelines" document.
@@ -146,30 +147,37 @@ This section is based on "Required Keyboard Alternatives" of "OpenStep User
 Interface Guidelines" document.
 
 
-* Reserved shortcuts for window manager actions
+* Reserved shortcuts for Workspace
 
-|---------------------------------------------+----------------------+---------------------|
-| Action                                      | Configuration Option | Shortcut            |
-|---------------------------------------------+----------------------+---------------------|
-| Order front "Run" panel                     | RunKey               | Mod4 + R            |
-| Start new instance of application           | WindowRelaunchKey    | Mod4 + Shift + R    |
-|                                             |                      |                     |
-| Change ordering level of Dock               | DockRaiseLowerKey    | Mod4 + Shift + L    |
-|                                             |                      |                     |
-| Shade window                                | ShadeKey             | Mod4 + KP_Substract |
-| Maximize window at all edges                | MaximizeKey          | Mod4 + KP_Add       |
-|                                             |                      |                     |
-| Hide windows of inactive applications       | HideOthersKey        | Mod1 + Shift + H    |
-| Miniaturize all windows of this application | MiniaturizeAllKey    | Mod1 + Shift + M    |
-| Switch focus to the next window             | FocusNextKey         | Mod1 + Tab          |
-| Switch focus to the prevoious window        | FocusPrevKey         | Mod1 + Shift + Tab  |
+Since Workspace is a GNUstep application and window manager, it handles actions 
+called by any of those two parts. In the table below you find window manager part of shortcuts:
+|--------------------------------------+----------------------+---------------------|
+| Action                               | Configuration Option | Shortcut            |
+|--------------------------------------+----------------------+---------------------|
+| Order front "Run" panel              | RunKey               | Mod4 + r            |
+| Start new instance of application    | WindowRelaunchKey    | Mod4 + Shift + r    |
+|                                      |                      |                     |
+| Change ordering level of Dock        | DockRaiseLowerKey    | Mod4 + Shift + l    |
+|                                      |                      |                     |
+| Shade window                         | ShadeKey             | Mod4 + KP_Substract |
+| Maximize window at all edges         | MaximizeKey          | Mod4 + KP_Add       |
+|                                      |                      |                     |
+| Switch focus to the next window      | FocusNextKey         | Mod1 + Tab          |
+| Switch focus to the prevoious window | FocusPrevKey         | Mod1 + Shift + Tab  |
 
-The Command-m (Mod1+m) and Command-h (Mod1+h) shortcuts should work for both GNUstep and X11 applications.
-To make it work Workspace (WindowMaker) use this shortcuts but treat them special for GNUstep applications - does not hide or miniaturize windows and bypass shortcut to GNUstep application.
+Some window manager shortcuts will overlap with Workspace shortcuts (as GNUstep application).
+Here they are (`WS` is for Workspace and `WM` is for WindowMaker):
+|--------------------+-------------+-------------------------+------------------|
+| WS menu item title | WS shortcut | WM configuration option | WM shortcut      |
+|--------------------+-------------+-------------------------+------------------|
+| Miniaturize Window | Command + m | MiniaturizeKey          | Mod1 + m         |
+| Hide               | Command + h | HideKey                 | Mod1 + h         |
+| Minimize All       | Command + M | MinimizeAllKey          | Mod1 + Shift + m |
+| Hide Others        | Command + H | HideOthersKey           | Mod1 + Shift + h |
 
-Some window manager shortcuts will overlap with Workspace shortcuts here they are:
-|---------------------------------------------+----------------------+---------------------|
-| Workspace menu item                        | Configuration Option | Shortcut            |
-|---------------------------------------------+----------------------+---------------------|
-| Miniaturize Window                     | RunKey               | Mod4 + R            |
-| Hide                     | WindowRelaunchKey    | Mod4 + Shift + R    |
+To make these shortcuts work for GNUstep and X11 applications Workspace treat them 
+special for GNUstep applications - does not hide or miniaturize windows and bypass 
+shortcut to GNUstep application.
+
+It is essential to keep these shortcuts intact between Workspace and WindowMaker.
+
