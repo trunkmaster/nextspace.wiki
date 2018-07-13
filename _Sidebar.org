@@ -5,6 +5,8 @@
     - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard][Keyboard]]
     - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-Cursors][Mouse Cursors]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Workspace-internals][Workspace internals]]
+    - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-actions][Mouse actions]]
+    - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard-shortcuts][Keyboard shortcuts]]
   - GNUstep patches
 + User
   - Introduction
