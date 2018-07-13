@@ -1,5 +1,7 @@
+#+BEGIN_QUOTE
 Warning: this document is in "work in progress" state and will be changed as
 implementation of Workspace evolves.
+#+END_QUOTE
 
 * Workspace and WindowMaker integration
 
