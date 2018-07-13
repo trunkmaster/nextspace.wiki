@@ -2,8 +2,8 @@
   - [[https://github.com/trunkmaster/nextspace/wiki/Project-tasks-and-goals][Project tasks and goals]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Build-and-install][Build and install]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Architecture-and-design][Architecture and design]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard][Keyboard]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-Cursors][Mouse Cursors]]
+    - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard][Keyboard]]
+    - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-Cursors][Mouse Cursors]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Workspace-internals][Workspace internals]]
   - GNUstep patches
 + User
