@@ -1,5 +1,3 @@
-* Introduction
-
 As far as I know, there are several modifiers usage styles:
 - Ctrl - Windows, GNOME, KDE. Shift and Alt — used as additional modifiers.
 - Command — NeXT, Apple — physically located where Alt key located at PC-style
@@ -70,7 +68,7 @@ symbol. For instance typing Compose followed by ~ and then n will insert ñ."
 
 - If you want to use some shortcuts in your application that overlapped with shortcuts bound to menu items — your shortcuts will be ignored and actions connected to menu items will be called. Application level (AppKit, menu items, popup buttons etc.) shortcuts have higher priority.
 - Actions in application uses Command modifier for keyboard alternatives.
-- Window management actions called with Alternate modifier (except some shortcuts described in [[https://github.com/trunkmaster/nextspace/wiki/Keyboard#reserved-shortcuts-for-window-manager-actions][Reserved shortcuts for window manager actions]]).
+- Window management actions called with Alternate modifier (except some shortcuts described in [[https://github.com/trunkmaster/nextspace/wiki/Keyboard#reserved-shortcuts-for-workspace][Reserved shortcuts for Workspace]]).
 - X Window applications usually uses CUA standard (Control or Ctrl modifier).
 - If you plan to use Alternate as key modifier for shortcut in your application,
 please check if this shortcut is not used for window management functions.
