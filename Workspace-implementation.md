@@ -199,7 +199,7 @@
    GNUSTEP_USER_ROOT environment variable. Original WindowMaker's prefix is
    'GNUstep' and path to main configuration file is `~/GNUstep/Defaults/WindowMaker`.
 
-   In NEXTSPACE GNUSTEP_USER_ROOT is set to "~/Library" so configuration directories hierarchy looks like this:
+   In NEXTSPACE `GNUSTEP_USER_ROOT` is set to "~/Library" so configuration directories hierarchy looks like this:
    * **~/Library/Preferences** - holds .plist files of GNUstep applications which use NSUserDefaults class;
    * **~/Library/Preferences/.NextSpace** - holds configuration files for NEXTSPACE system applications (Login, Workspace);
    * **~/Library/Preferences/.WindowMaker** - WindowMaker configuration files (WMGLOBAL, WMState, WMWindowAttributes...).
