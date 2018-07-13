@@ -1,0 +1,1 @@
+> Will be described: window resizing, windows selections, minimize, hide, menu button, drag and drop.
