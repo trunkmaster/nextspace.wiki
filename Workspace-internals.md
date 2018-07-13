@@ -142,22 +142,30 @@
   `workspace_q`. It works. The opposite is bad, runing Workspace's code
   inside `wmaker_q`, most probably, will lead to crash.
 
-# Another method of Workspace and WindowMaker communication
+# ICCCM method of Workspace and WindowMaker communication
 
+  GNUstep is designed and developed to work with different window managers.
+  GNUstep applications need to communicate to window manager they are running with.
+  The best way to this is use method described in section 4 of ICCCM document.
+  
+  I've discovered how GNUstep and WindowMaker interconnects to earch other.
+  I'll continue to check if this method would be applicable to integration task described
+  in previous sections. Below is my notes on findings and unanswered questions.
  
   Based on information from back/Documentation/Back/Standards.txt, GNUstep Back and
-  WindowMaker source code I concluded that WindowMaker and application can interconnect
+  WindowMaker source code I concluded that WindowMaker and application can communicate
   by several methods:
   1. Application set to owned window some `attributes`. Attributes can be set with some
      `property` name known to both: window manager and application. Window manager then
      checks for property value with XGetWindowProperty() Xlib function call.
      Property `\_GNUSTEP\_WM\_ATTR` created to assign to window extra attributes not
-     existed in Xlib header files.
+     covered by ICCCM.
   2. Sending messages with XSendEevent() with event type `XClientMessageEvent` structure.
      `message_type` atom is set to known protocol or property name and `data` union field
-     is set to some values known to both application (window) and window manager.
+     is set to some values known to both application (window) and window manager. This is
+     a true ICCCM method of client responses to window manager actions.
 
-  Let's take a look at "WindowMaker Protocols and Client Messages" section.
+  Let's take a look at "WindowMaker Protocols and Client Messages" section of back/Documentation/Back/Standards.txt:
   - `_GNUSTEP_WM_MINIATURIZE_WINDOW` - tells to window manager that window, accepts
     requests to Miniaturize window with client message.
   - `_GNUSTEP_TITLEBAR_STATE` - tells to window manager that window, accepts
@@ -168,11 +176,13 @@
     `WMFHideOtherApplications` and `WMFHideApplication`! What? Are they protocols?
     Are they message types? (rememeber this is value of field in structure called
     GNUstepWM*Attributes*). What these attributes should tell to window manager? Some variants:
-    _WMFHideOtherApplications_
+    
+    *WMFHideOtherApplications*
     - window can hide other aplications;
     - window can be hidden while somebody hides applications;
-    - window want to send request to hide othe applications to window manager.
-    _WMFHideApplication_
+    - window want to send request to hide other applications to window manager.
+
+    *WMFHideApplication*
     - window accept requests to hide application - why it's not protocol (property) and
       not called \_GNUSTEP\_WM\_HIDE\_APP like protocol property for Miniaturize action?;
 
@@ -192,7 +202,6 @@
   Window manager must support:
   - `_GNUSTEP_WM_HIDE_OTHERS` - application can request to hide windows of other applications.
   - `_GNUSTEP_FRAME_OFFSETS` - application can get information to calculate window geometry.
-
 
 # Automatic launch of applications at startup
 
