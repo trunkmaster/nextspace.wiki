@@ -193,19 +193,18 @@
   - mouse click on titlebar buttons changes buttons to highlighted state instead of pushed in;
   - click on inactive window titlebar now the same for GNUstep and X11 applications: application window raises and titlebar changed to focused state (for GNUstep applications application menu appears);
 
-# Configuration
+# Configuration files
 
    Some hardcoded paths in WindowMaker will add prefix path defined in
    GNUSTEP_USER_ROOT environment variable. Original WindowMaker's prefix is
-   'GNUstep' and path to main configuration file is
-   `~/GNUstep/Defaults/WindowMaker`.
+   'GNUstep' and path to main configuration file is `~/GNUstep/Defaults/WindowMaker`.
 
-   In NEXTSPACE configuration directories hierarchy looks like this:
+   In NEXTSPACE GNUSTEP_USER_ROOT is set to "~/Library" so configuration directories hierarchy looks like this:
    * **~/Library/Preferences** - holds .plist files of GNUstep applications which use NSUserDefaults class;
    * **~/Library/Preferences/.NextSpace** - holds configuration files for NEXTSPACE system applications (Login, Workspace);
    * **~/Library/Preferences/.WindowMaker** - WindowMaker configuration files (WMGLOBAL, WMState, WMWindowAttributes...).
 
-   Finally if you want to start original WindowMaker, configuration files wil
+   Finally if you want to start original WindowMaker, configuration files will
    not be overlapped. Original WindowMaker files are in `~/GNUstep`, NEXTSPACE files - in `~/Library`.
 
 # Logout and Power Off
