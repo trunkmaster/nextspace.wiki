@@ -80,10 +80,50 @@ Other required packages will be installed as dependencies later.
 
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-devel-0.9-1.el7.centos.x86_64.rpm=
 5. NEXTSPACE GNUstep libraries
+This is a patched version of GNUstep libraries. At the time of reading this document they are probably outdated.
+You can install packages or build libraries from source. To install prebuilt packages:
 
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm=
 
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm=
+
+To install it from source, go to the directory with sources and current version of patches inside cloned tree:
+
+ =$ cd Libraries/gnustep=
+
+Unarchive GNUstep sources, apply patches to gnustep-gui and gnustep-back
+
+ =$ tar zxvf gnustep-gui-0.24.1.tar.gz=
+
+ =$ patch -p0 < gnustep-gui-*.patch=
+
+ =$ tar zxvf gnustep-back-0.24.1.tar.gz=
+
+ =$ patch -p0 < gnustep-back-*.patch=
+
+Build and install GNUstep GUI:
+
+ =$ cd gnustep-gui-0.24.1=
+
+ =$ ./configure && make=
+
+ =$ su -=
+
+ =# make install=
+
+ =# exit=
+
+Build and install GNUstep Back:
+
+ =$ cd ../gnustep-gui-0.24.1=
+
+ =$ ./configure --enable-server=x11 --enable-graphics=art --with-name=art=
+
+ =$ make=
+
+ =$ su -=
+
+ =# make fonts=no install=
 
 ** 3. Build NEXTSPACE
 1. Create user you plan to use NEXTSPACE with.
