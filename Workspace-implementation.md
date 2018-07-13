@@ -137,12 +137,11 @@
    2. Call WindowMaker's `EventLoop()` in `wmaker_q` asynchronously. At this
       point WindowMaker is running, no Dock visible yet.
    3. Start GNUstep part of Workspace on `workspace_q` queue -
-      `NSApplicationMain()`.
+      `NSApplicationMain()` (Workspace_main.m).
    4. Prepare Workspace to run in `-applicationDidFinishLaunching:`
       (Controller.m).
-   5. Show Dock: `WWMDockShowIcons()` (location as at step 4).
-   6. Autolaunch docked applications `wDockDoAutoLaunch()` (location as at step
-      4).
+   5. Show Dock: `WWMDockShowIcons()` (Controller.m).
+   6. Autolaunch docked applications `WWMDockAutoLaunch()` (Workspace+Windowmaker.m).
 
    You may notice some weird logic: some WindowMaker's functions (showing dock
    and autolaunching docked applications) are run inside `workspace_q`
