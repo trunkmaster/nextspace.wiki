@@ -80,50 +80,12 @@ Other required packages will be installed as dependencies later.
 
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-devel-0.9-1.el7.centos.x86_64.rpm=
 5. NEXTSPACE GNUstep libraries
-This is a patched version of GNUstep libraries. At the time of reading this document they are probably outdated.
-You can install packages or build libraries from source. To install prebuilt packages:
-
+ 
+ If you want to install these libraries with fresh patches - skip this step and take step 3.5.
+ 
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm=
 
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-devel-1.24.8_0.24.1-10.el7.centos.x86_64.rpm=
-
-To install it from source, go to the directory with sources and current version of patches inside cloned tree:
-
- =$ cd Libraries/gnustep=
-
-Unarchive GNUstep sources, apply patches to gnustep-gui and gnustep-back
-
- =$ tar zxvf gnustep-gui-0.24.1.tar.gz=
-
- =$ patch -p0 < gnustep-gui-*.patch=
-
- =$ tar zxvf gnustep-back-0.24.1.tar.gz=
-
- =$ patch -p0 < gnustep-back-*.patch=
-
-Build and install GNUstep GUI:
-
- =$ cd gnustep-gui-0.24.1=
-
- =$ ./configure && make=
-
- =$ su -=
-
- =# make install=
-
- =# exit=
-
-Build and install GNUstep Back:
-
- =$ cd ../gnustep-gui-0.24.1=
-
- =$ ./configure --enable-server=x11 --enable-graphics=art --with-name=art=
-
- =$ make=
-
- =$ su -=
-
- =# make fonts=no install=
 
 ** 3. Build NEXTSPACE
 1. Create user you plan to use NEXTSPACE with.
@@ -140,7 +102,46 @@ Build and install GNUstep Back:
  =$ git clone https://github.com/trunkmaster/nextspace.git=
 
  =$ cd nextspace=
-5. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
+5. If you've installed GNUstep libraries at step 2.5 skip this step. To install it from source take these actions:
+
+ =$ cd Libraries/gnustep=
+ 
+ Unarchive GNUstep sources, apply patches to gnustep-gui and gnustep-back
+
+ =$ tar zxvf gnustep-gui-0.24.1.tar.gz=
+
+ =$ patch -p0 < gnustep-gui-*.patch=
+
+ =$ tar zxvf gnustep-back-0.24.1.tar.gz=
+
+ =$ patch -p0 < gnustep-back-*.patch=
+ 
+ Build and install GNUstep GUI:
+
+ =$ cd gnustep-gui-0.24.1=
+
+ =$ ./configure && make=
+
+ =$ su -=
+
+ =# make install=
+
+ =# exit=
+ 
+ Build and install GNUstep Back:
+
+ =$ cd ../gnustep-gui-0.24.1=
+
+ =$ ./configure --enable-server=x11 --enable-graphics=art --with-name=art=
+
+ =$ make=
+
+ =$ su -=
+
+ =# make fonts=no install=
+
+ =# exit=
+6. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
 
  =# su -=
 
@@ -149,7 +150,7 @@ Build and install GNUstep Back:
  =# yum install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print $2}'`=
 
  =# exit=
-6. Build and install frameworks
+7. Build and install frameworks
 
  =$ cd Frameworks=
 
@@ -160,14 +161,14 @@ Build and install GNUstep Back:
  =# make install=
 
  =# ldconfig=
-7. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
+8. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
 
  =# cd ../Applications=
 
  =# yum install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'`=
 
  =# exit=
-8. Build and install applications:
+9. Build and install applications:
 
  =$ cd ../Applications=
 
@@ -176,9 +177,9 @@ Build and install GNUstep Back:
  =$ su -=
 
  =# make install=
-9. Add login panel service to systemd and start it
+10. Add login panel service to systemd and start it
 
  =# systemctl enable /usr/NextSpace/Apps/Login.app/Resources/loginwindow.service=
 
  =# systemctl start loginwindow=
-10. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
+11. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
