@@ -119,28 +119,80 @@
    - `real_main()` was modified to disable redundant code (it's not quite
      neccessary, but simplifies some things a lot) plus commented out call to `EventLoop()`.
 
-   So rough description of Workspace startup sequence is the following:
-   1. Initialize WindowMaker in `wmaker_q` queue synchronously
-      (call `WWMInitializeWindowMaker()1 in Workspace_main.m). More things
-      are done at this step like: applying displays layout, signal handling
-      overrides, some hacks.
-   2. Call WindowMaker's `EventLoop()` in `wmaker_q` asynchronously. At this
-      point WindowMaker is running, no Dock visible yet.
-   3. Start GNUstep part of Workspace on `workspace_q` queue -
-      `NSApplicationMain()` (Workspace_main.m).
-   4. Prepare Workspace to run in `-applicationDidFinishLaunching:`
-      (Controller.m).
-   5. Show Dock: `WWMDockShowIcons()` (Controller.m).
-   6. Autolaunch docked applications `WWMDockAutoLaunch()` (Workspace+Windowmaker.m).
+  So rough description of Workspace startup sequence is the following:
+  1. Initialize WindowMaker in `wmaker_q` queue synchronously
+     (call `WWMInitializeWindowMaker()1 in Workspace_main.m). More things
+     are done at this step like: applying displays layout, signal handling
+     overrides, some hacks.
+  2. Call WindowMaker's `EventLoop()` in `wmaker_q` asynchronously. At this
+     point WindowMaker is running, no Dock visible yet.
+  3. Start GNUstep part of Workspace on `workspace_q` queue -
+     `NSApplicationMain()` (Workspace_main.m).
+  4. Prepare Workspace to run in `-applicationDidFinishLaunching:`
+     (Controller.m).
+  5. Show Dock: `WWMDockShowIcons()` (Controller.m).
+  6. Autolaunch docked applications `WWMDockAutoLaunch()` (Workspace+Windowmaker.m).
 
-   You may notice some weird logic: some WindowMaker's functions (showing dock
-   and autolaunching docked applications) are run inside `workspace_q`
-   instead of `wmaker_q`. Actually this is intentional: after step #2
-   WindowMaker runs its code only as reaction to the X11 events. In other
-   words, `wmaker_q` queue is blocked until some X11 events received. So the only
-   active thread (queue) to run these functions in is Workspace queue -
-   `workspace_q`. It works. The opposite is bad, runing Workspace's code
-   inside `wmaker_q`, most probably, will lead to crash.
+  You may notice some weird logic: some WindowMaker's functions (showing dock
+  and autolaunching docked applications) are run inside `workspace_q`
+  instead of `wmaker_q`. Actually this is intentional: after step #2
+  WindowMaker runs its code only as reaction to the X11 events. In other
+  words, `wmaker_q` queue is blocked until some X11 events received. So the only
+  active thread (queue) to run these functions in is Workspace queue -
+  `workspace_q`. It works. The opposite is bad, runing Workspace's code
+  inside `wmaker_q`, most probably, will lead to crash.
+
+# Another method of Workspace and WindowMaker communication
+
+ 
+  Based on information from back/Documentation/Back/Standards.txt, GNUstep Back and
+  WindowMaker source code I concluded that WindowMaker and application can interconnect
+  by several methods:
+  1. Application set to owned window some `attributes`. Attributes can be set with some
+     `property` name known to both: window manager and application. Window manager then
+     checks for property value with XGetWindowProperty() Xlib function call.
+     Property `\_GNUSTEP\_WM\_ATTR` created to assign to window extra attributes not
+     existed in Xlib header files.
+  2. Sending messages with XSendEevent() with event type `XClientMessageEvent` structure.
+     `message_type` atom is set to known protocol or property name and `data` union field
+     is set to some values known to both application (window) and window manager.
+
+  Let's take a look at "WindowMaker Protocols and Client Messages" section.
+  - `_GNUSTEP_WM_MINIATURIZE_WINDOW` - tells to window manager that window, accepts
+    requests to Miniaturize window with client message.
+  - `_GNUSTEP_TITLEBAR_STATE` - tells to window manager that window, accepts
+    requests to get or set titlebar appearnce of window.
+  - `_GNUSTEP_WM_ATTR` - property for setting various attributes about the window.
+    One of the fields in GNUstepWMAttributes structure is `extra_flags`. It takes OR'ed
+    values of window attributes (style, level, pixmaps, etc). And now something unexpected:
+    `WMFHideOtherApplications` and `WMFHideApplication`! What? Are they protocols?
+    Are they message types? (rememeber this is value of field in structure called
+    GNUstepWM*Attributes*). What these attributes should tell to window manager? Some variants:
+    _WMFHideOtherApplications_
+    - window can hide other aplications;
+    - window can be hidden while somebody hides applications;
+    - window want to send request to hide othe applications to window manager.
+    _WMFHideApplication_
+    - window accept requests to hide application - why it's not protocol (property) and
+      not called \_GNUSTEP\_WM\_HIDE\_APP like protocol property for Miniaturize action?;
+
+  I've failed to find answer for these questions and decided to:
+  - create new protocol property `_GNUSTEP_WM_HIDE_APP` - tells to window manager that
+    window, accepts requests to Hide application with client message.
+  - create new protocol property `_GNUSTEP_WM_HIDE_OTHERS` - tells to clients that window
+    manager accepts message to hide all windows of applications except caller application.
+
+  To sum up, here are some interconnection agreement statements.
+  AppKit (GNUstep) application must support:
+  - `_GNUSTEP_TITLEBAR_STATE` - WM can manage titlebar state app window;
+  - `_GNUSTEP_WM_ATTR` - WM can manage some specific atrributes of AppKit app;
+  - `_GNUSTEP_WM_MINIATURIZE_WINDOW` - protocol, WM can request app window to iconify itself;
+  - `_GNUSTEP_WM_HIDE_APP` - protocol, WM can request app window to hide application windows.
+
+  Window manager must support:
+  - `_GNUSTEP_WM_HIDE_OTHERS` - application can request to hide windows of other applications.
+  - `_GNUSTEP_FRAME_OFFSETS` - application can get information to calculate window geometry.
+
 
 # Automatic launch of applications at startup
 
