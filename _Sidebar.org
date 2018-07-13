@@ -4,7 +4,7 @@
   - [[https://github.com/trunkmaster/nextspace/wiki/Architecture-and-design][Architecture and design]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard][Keyboard]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-Cursors][Mouse Cursors]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Workspace-implementation][Workspace implementation]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Workspace-internals][Workspace internals]]
   - GNUstep patches
 + User
   - Introduction
