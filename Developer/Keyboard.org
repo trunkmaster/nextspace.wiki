@@ -66,23 +66,14 @@ that indicates that the following (usually 2 or more) keystrokes trigger the
 insertion of an alternate character, typically a precomposed character or a
 symbol. For instance typing Compose followed by ~ and then n will insert ñ."
 
-
 * Design Rules
 
-- if you want to use some shortcuts in your application that overlapped
-with shortcuts bound to menu items — your shortcuts will be ignored and actions
-connected to menu items will be called. Application level (AppKit, menu items,
-popup buttons etc.) shortcuts have higher priority.
-  
+- If you want to use some shortcuts in your application that overlapped with shortcuts bound to menu items — your shortcuts will be ignored and actions connected to menu items will be called. Application level (AppKit, menu items, popup buttons etc.) shortcuts have higher priority.
 - Actions in application uses Command modifier for keyboard alternatives.
-
 - Window management actions called with Alternate modifier (except some shortcuts described in [[https://github.com/trunkmaster/nextspace/wiki/Keyboard#reserved-shortcuts-for-window-manager-actions][Reserved shortcuts for window manager actions]]).
-
 - X Window applications usually uses CUA standard (Control or Ctrl modifier).
-
 - If you plan to use Alternate as key modifier for shortcut in your application,
 please check if this shortcut is not used for window management functions.
-
 
 * Reserved keyboard shortcuts
 
