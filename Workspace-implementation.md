@@ -1,11 +1,9 @@
-#+BEGIN_QUOTE
-Warning: this document is in "work in progress" state and will be changed as
-implementation of Workspace evolves.
-#+END_QUOTE
+> Warning: this document is in "work in progress" state and will be changed as
+> implementation of Workspace evolves.
 
-* Workspace + WindowMaker = Workspace Manager
+# Workspace + WindowMaker = Workspace Manager
 
-** Integration
+## Integration
 
   This is the most challenging and important part of the whole project.
 
@@ -22,7 +20,7 @@ implementation of Workspace evolves.
     and lightweight).
   It is lightweight and fast.
 
-*** The Problem
+### The Problem
 
   It looks like superior window manager for NEXTSPACE project. WindowMaker
   (and every X11 window manager) main task is to listen to X11 events in it's
@@ -39,18 +37,18 @@ implementation of Workspace evolves.
   and establish communication with GNUstep-based Workspace application.
 
 
-*** The Solution
+### The Solution
 
   There were a number of tries to reach that goal with different results.
   I don't remember all of them, but I can list a couple types of it:
   * Workspace and WindowMaker are two seperate applications which communicate
-    through NSNotifications (NSNotificationCenter or
-    NSDistributedNotificationCenter). WindowMaker must be converted to true
+    through `NSNotifications` (`NSNotificationCenter` or
+    `NSDistributedNotificationCenter`). WindowMaker must be converted to true
     Obj-C application and still needs to solve problem with 2 different type
     of run loops because sending NSNotification inside WindowMaker blocks
     reacting to X11 events.
   * Workspace and WindowMaker is one application with X11 event processing
-    inside main NSApp run loop. X11 events can be received with help of
+    inside main `NSApp` run loop. X11 events can be received with help of
     NSFileHandle. The result of this experiment behaves
     unpredictably. Probably it's due to overlapping of X11 and AppKit events
     inside AppKit run loop.
@@ -89,27 +87,27 @@ implementation of Workspace evolves.
   - Workspace has execution priority over WindowMaker thread; Workspace thread
     created with
 
-    =dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0);=
+    `dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0);`
     
     so WindowMaker can't block Workspace's run loop.
 
     As an example, here is the code executed inside WindowMaker
     (application.c) on X11 application start:
     
-    =dispatch_sync(workspace_q, ^{XWApplicationDidAddWindow(wapp, wwin);});=
+    `dispatch_sync(workspace_q, ^{XWApplicationDidAddWindow(wapp, wwin);});`
     
     Here, 
 
-    =workspace_q= is libdispatch global queue
+    `workspace_q` is libdispatch global queue
 
-    =XWApplicationDidAddWindow= is a function implemented at Workspace side
+    `XWApplicationDidAddWindow` is a function implemented at Workspace side
 
   Of course, there might be some other more ellegant methods. But this method
   is just works without any side effects like blocking run loops. Feel free to
   create issue/pull request if you have better approach.
 
 
-** Startup sequence
+### Startup sequence
    I describe briefly what happens when Workspace starts touching the points
    where Workspace and WindowMaker intersects.
    
@@ -119,49 +117,61 @@ implementation of Workspace evolves.
 
    Vanilla WindowMaker starts creating 2 processes: first is a process that
    monitors real WindowMaker process. Both of them implemented in
-   WindowMaker's main.c file. Branching is started in =main()= into
-   =MonitorLoop()= and =real_main()=. =real_main()= ends with call to
-   =EventLoop()= - that is, main WindowMaker's run loop.
+   WindowMaker's main.c file. Branching is started in `main()` into
+   `MonitorLoop()` and `real_main()`. `real_main()` ends with call to
+   `EventLoop()` - that is, main WindowMaker's run loop.
 
    That said, to allow compilation of WindowMaker into Workspace sources and
    further communication between them, I've made some modifications:
-   - =main()= was completely disabled at compile time with =#ifndef NEXTSPACE=;
-   - essential code from =main()= was copied into =WWMInitializeWindowMaker()=;
-   - =real_main()= was modified to disable redundant code (it's not quite
+   - `main()` was completely disabled at compile time with `#ifndef NEXTSPACE`;
+   - essential code from `main()` was copied into `WWMInitializeWindowMaker()`;
+   - `real_main()` was modified to disable redundant code (it's not quite
      neccessary, but simplifies some things a lot) plus commented out call to
-     =EventLoop()=.
+     `EventLoop()`.
 
    So rough description of Workspace startup sequence is the following:
-   1. Initialize WindowMaker in =wmaker_q= queue synchronously
-      (call =WWMInitializeWindowMaker()= in Workspace_main.m). More things
+   1. Initialize WindowMaker in `wmaker_q` queue synchronously
+      (call `WWMInitializeWindowMaker()1 in Workspace_main.m). More things
       are done at this step like: applying displays layout, signal handling
       overrides, some hacks.
-   2. Call WindowMaker's =EventLoop()= in =wmaker_q= asynchronously. At this
+   2. Call WindowMaker's `EventLoop()` in `wmaker_q` asynchronously. At this
       point WindowMaker is running, no Dock visible yet.
-   3. Start GNUstep part of Workspace on =workspace_q= queue -
-      =NSApplicationMain()=.
-   4. Prepare Workspace to run in =-applicationDidFinishLaunching:=
+   3. Start GNUstep part of Workspace on `workspace_q` queue -
+      `NSApplicationMain()`.
+   4. Prepare Workspace to run in `-applicationDidFinishLaunching:`
       (Controller.m).
-   5. Show Dock: =WWMDockShowIcons()= (location as at step 4).
-   6. Autolaunch docked applications =wDockDoAutoLaunch()= (location as at step
+   5. Show Dock: `WWMDockShowIcons()` (location as at step 4).
+   6. Autolaunch docked applications `wDockDoAutoLaunch()` (location as at step
       4).
 
    You may notice some weird logic: some WindowMaker's functions (showing dock
-   and autolaunching docked applications) are run inside =workspace_q=
-   instead of =wmaker_q=. Actually this is intentional: after step #2
+   and autolaunching docked applications) are run inside `workspace_q`
+   instead of `wmaker_q`. Actually this is intentional: after step #2
    WindowMaker runs its code only as reaction to the X11 events. In other
-   words, =wmaker_q= queue is blocked until some X11 events received. So the only
+   words, `wmaker_q` queue is blocked until some X11 events received. So the only
    active thread (queue) to run these functions in is Workspace queue -
-   =workspace_q=. It works. The opposite is bad, runing Workspace's code
-   inside =wmaker_q=, most probably, will lead to crash.
+   `workspace_q`. It works. The opposite is bad, runing Workspace's code
+   inside `wmaker_q`, most probably, will lead to crash.
 
-** Events
-   WindowMaker notice application start when first window of application gets created.
-*** Applications
-*** XRandR
-*** Mouse
-*** Keyboard
-** Configuration
+## Events handling
+
+### Applications registration
+   To manage running applications through *Tools->Processes* panel Workspace must register 
+   applications as they appears on screen. This is handled for two types of applications:
+   1. GNUstep applications: Workspace receives NSNotification while GNUstep applications start.
+   2. X11 (Xlib, GTK, Qt, etc) applications: WindowMaker registers applications while its window(s)
+      appear on screen. During registration process WindowMaker informs Workspace about it by calling 
+      Workspace's functions: `XWApplicationDidCreate()` and `XWApplicationDidAddWindow()`. Workspace then 
+      gets needed information from the suuplied WApplication structure and adds to the list of running 
+      applications. When application loses its windows WindowMaker informs Workspace with 
+      `XWApplicationDidCloseWindow()` call. When application loses its last window WindowMaker unregister
+      application and call `XWApplicationDidDestroy()` Workspace's function.
+
+### Display resolution and layout changes
+   WindowMaker listens to `XRandR` events and call Workspace's `XWUpdateScreenInfo()` function. This function
+   updates screen and display layout and adjusts placement of Dock and Icon Yard.
+
+## Configuration
 
    Some hardcoded paths in WindowMaker will add prefix path defined in
    GNUSTEP_USER_ROOT environment variable. Original WindowMaker's prefix is
@@ -179,16 +189,36 @@ implementation of Workspace evolves.
    Finally if you want to start original WindowMaker configuration files wil
    not be overlapped. Original is in ~/GNUstep , NEXTSPACE - in ~/Library.
 
-** Automatic launch of applications at startup
+## Automatic launch of applications at startup
 
-** Look and feel
+   Original WindowMaker manages automatic launch of docked applications which have `AutoLaunch=Yes`
+   set in `WMState` file. Workspace also uses this attribute from file with two significant changes:
+   1. Value of this attribute can be changed from Workspace's Dock Prefences panel.
+   2. WindowMaker is no more managing launching applications at startup - Workspace now do it.
+
+   The second part of this change is support of GNUstep applications to properly handle autolaunch.
+   The patched GNUstep Back and GNUstep GUI make applications start smooth - without focus flickering 
+   from Workspace menu to autolaunched application's menu - but displaying appicon and its contents
+   (for example, Preferences appicon with time and date view).
+
+   Applications have no distinct method to know if it autolaunched since NSApplication removes 
+   `-NXAutoLaunch YES` argument to omit flickering. But if application reaches it's 
+   `-applicationDidFinishLaunching:` methods and still is not in active state it's sure sign - 
+    application was autolaunched. So this code should work (and used in NEXTSPACE applications):
+
+    - (void)applicationDidFinishLaunching:(NSNotification *)aNotif
+    {
+      if ([NSApp isActive] == NO) {
+        // This is a place for code if application was autolaunched
+      }
+    }
+
+## Look and feel
   Despite the fact the WindowMaker looks very NeXTish I've made some changes to provide more native look and feel.
   These changes are:
   - the same look of miniwindow for GNUstep and X11 applications (tile image, title);
   - titlebar buttons click change buttons to highlighted instead of pushed in;
-  - 
+  - ...
 
-* Logout and Power Off
-  #+BEGIN_QUOTE
-  Not implemented yet.
-  #+END_QUOTE
+# Logout and Power Off
+> Not implemented yet.
