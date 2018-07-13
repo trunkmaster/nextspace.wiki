@@ -1,0 +1,1 @@
+> Will be described: Dock and Icon Yard show/hide, windows maximizations, window miniaturizations, applications hiding, switching between applications
