@@ -185,4 +185,4 @@ Other required packages will be installed as dependencies later.
 11. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
 12. If you want to start Login panel on system startup automatically change default systemd target:
 
- =# systemctl set-default graphical.target
+ =# systemctl set-default graphical.target=
