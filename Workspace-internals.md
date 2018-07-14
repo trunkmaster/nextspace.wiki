@@ -158,7 +158,7 @@
   1. Application set to owned window some `attributes`. Attributes can be set with some
      `property` name known to both: window manager and application. Window manager then
      checks for property value with XGetWindowProperty() Xlib function call.
-     Property `\_GNUSTEP\_WM\_ATTR` created to assign to window extra attributes not
+     Property `_GNUSTEP_WM_ATTR` created to assign to window extra attributes not
      covered by ICCCM.
   2. Sending messages with XSendEevent() with event type `XClientMessageEvent` structure.
      `message_type` atom is set to known protocol or property name and `data` union field
