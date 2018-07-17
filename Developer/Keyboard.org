@@ -140,19 +140,21 @@ Interface Guidelines" document.
 
 Since Workspace is a GNUstep application and window manager, it handles actions 
 called by any of those two parts. In the table below you find window manager part of shortcuts:
-|--------------------------------------+----------------------+---------------------|
-| Action                               | Configuration Option | Shortcut            |
-|--------------------------------------+----------------------+---------------------|
-| Order front "Run" panel              | RunKey               | Mod4 + r            |
-| Start new instance of application    | WindowRelaunchKey    | Mod4 + Shift + r    |
-|                                      |                      |                     |
-| Change ordering level of Dock        | DockRaiseLowerKey    | Mod4 + Shift + l    |
-|                                      |                      |                     |
-| Shade window                         | ShadeKey             | Mod4 + KP_Substract |
-| Maximize window at all edges         | MaximizeKey          | Mod4 + KP_Add       |
-|                                      |                      |                     |
-| Switch focus to the next window      | FocusNextKey         | Mod4 + Tab          |
-| Switch focus to the prevoious window | FocusPrevKey         | Mod4 + Shift + Tab  |
+|------------------------------------------+----------------------+---------------------|
+| Action                                   | Configuration Option | Shortcut            |
+|------------------------------------------+----------------------+---------------------|
+| Order front "Run" panel                  | RunKey               | Mod4 + r            |
+| Start new instance of application        | WindowRelaunchKey    | Mod4 + Shift + r    |
+|                                          |                      |                     |
+| Change ordering level of Dock            | DockRaiseLowerKey    | Mod4 + Shift + l    |
+|                                          |                      |                     |
+| Shade window                             | ShadeKey             | Mod4 + KP_Substract |
+| Maximize window at all edges             | MaximizeKey          | Mod4 + KP_Add       |
+|                                          |                      |                     |
+| Switch focus to the next application     | FocusNextKey         | Mod1 + Tab          |
+| Switch focus to the previous application | FocusPrevKey         | Mod1 + Shift + Tab  |
+| Switch focus to the next window          | GroupNextKey         | Mod1 + `            |
+| Switch focus to the previous window      | GroupPrevKey         | Mod1 + Shift + `    |
 
 Some window manager shortcuts will overlap with Workspace shortcuts (as GNUstep application).
 Here they are (`WS` is for Workspace and `WM` is for WindowMaker):
