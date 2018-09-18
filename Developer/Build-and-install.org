@@ -81,7 +81,7 @@ Other required packages will be installed as dependencies later.
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-core-devel-0.9-1.el7.centos.x86_64.rpm=
 5. NEXTSPACE GNUstep libraries
  
- If you want to install these libraries with fresh patches - skip this step and take step 3.5.
+ Even if you want to install GNUstep libraries with fresh patches (step 3.5) - take this step before 3.5 to install required packages as dependencies.
  
  =# yum install https://github.com/trunkmaster/nextspace/releases/download/0.8/nextspace-gnustep-1.24.8_0.24.1-10.el7.centos.x86_64.rpm=
 
@@ -102,7 +102,13 @@ Other required packages will be installed as dependencies later.
  =$ git clone https://github.com/trunkmaster/nextspace.git=
 
  =$ cd nextspace=
-5. If you've installed GNUstep libraries at step 2.5 skip this step. To install it from source take these actions:
+5. Take this step if you want GNUstep libraries with fresh patches:
+
+ Install `patch` tool as `root`:
+
+ =# yum install patch=
+
+ Go to directory with GNUstep sources inside NEXTSPACE cloned repo:
 
  =$ cd Libraries/gnustep=
  
