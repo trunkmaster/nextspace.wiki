@@ -111,6 +111,10 @@ Other required packages will be installed as dependencies later.
  Go to directory with GNUstep sources inside NEXTSPACE cloned repo:
 
  =$ cd Libraries/gnustep=
+
+ Install required development packages as `root`:
+
+ =# yum install `grep "BuildRequires" nextspace-gnustep.spec | awk -c '{print $2}'`=
  
  Unarchive GNUstep sources, apply patches to gnustep-gui and gnustep-back
 
@@ -136,7 +140,7 @@ Other required packages will be installed as dependencies later.
  
  Build and install GNUstep Back:
 
- =$ cd ../gnustep-gui-0.24.1=
+ =$ cd ../gnustep-back-0.24.1=
 
  =$ ./configure --enable-server=x11 --enable-graphics=art --with-name=art=
 
