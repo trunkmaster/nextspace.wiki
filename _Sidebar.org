@@ -7,8 +7,8 @@
   - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-actions][Mouse actions]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard-shortcuts][Keyboard shortcuts]]
 + GNUstep patches
-  - Compiling RPM package
-  - Applications autolaunching
+  - RPM packages
+  - Autolaunching
   - Window levels
   - Miniwindow style
   - Mouse cursors
