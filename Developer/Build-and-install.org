@@ -4,13 +4,6 @@ Disclaimer: NEXTSPACE is still in active development. Some steps in this guide m
 2. Wait for release and install everything from tested packages.
 Stay tuned, patient and hungry. :)
 #+END_QUOTE
-* Core technologies the project is based on
-- [[https://www.centos.org][CentOS Linux 7]] and its technologies (systemd, UDisks2, Xorg, etc.) - stable, enterprise level OS with long term support.
-- [[http://www.llvm.org/][Clang]] 3.8.1 - Compiler from LLVM project.
-- [[https://github.com/gnustep/libobjc2][libobjc2]] - Objective-C 2.0 runtime by David Chisnall.
-- [[https://github.com/apple/swift-corelibs-libdispatch][libdispatch]] - multithreading library by Apple.
-- [[http://www.gnustep.org][GNUstep]] - [[https://en.wikipedia.org/wiki/OpenStep][OpenStep]] and beyond implementation. Additional functionality and fixes will go upstream when it will be ready.
-- [[https://windowmaker.org][WindowMaker]] - window manager most closely looks and feels like OPENSTEP's. It's still alive and in active development. All changes I'm packaging as a set of patches (to the original 0.95.7 version) which can be pushed to upstream project later.
 
 * Available packages
 
