@@ -52,7 +52,7 @@ Below is a description functionality defined for release 1.0.
 |[[Images/SwitchOn.png]]|Dock: show/hide with keyboard shortcut, autostart docked applications (with configuration in Workspace->Info->Preferences)||
 |[[Images/SwitchOn.png]]|Icon Yard: show/hide with keyboard shortcut||
 |[[Images/SwitchOn.png]]|Tools->Launcher: run command and applications with history and completion||
-||Tools->Finder: search files by name and contents|[[https://github.com/trunkmaster/nextspace/projects/4#card-9318015][Project task]]|
+||Tools->Finder: search files by name and contents|[[https://github.com/trunkmaster/nextspace/projects/4#card-9318015][Card]]|
 ||Implement "Compress" operation on files/directories||
 
 ** Preferences
