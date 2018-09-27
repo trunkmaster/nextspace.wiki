@@ -1,4 +1,4 @@
-![Architecture](Architecture.png)
+[[Developer/Architecture.png]]
 
 Core technologies the NEXTSPACE project is based on:
 * [CentOS Linux 7](https://www.centos.org) and its technologies (systemd, UDisks2, Xorg, etc.) - stable, enterprise level OS with long term support.
