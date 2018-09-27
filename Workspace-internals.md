@@ -220,12 +220,14 @@
    `-applicationDidFinishLaunching:` methods and still is not in active state it's sure sign - 
     application was autolaunched. So this code should work (and used in NEXTSPACE applications):
 
-    - (void)applicationDidFinishLaunching:(NSNotification *)aNotif
-    {
-      if ([NSApp isActive] == NO) {
-        // This is a place for code if application was autolaunched
-      }
-    }
+```objectivec 
+- (void)applicationDidFinishLaunching:(NSNotification *)aNotif
+{
+  if ([NSApp isActive] == NO) {
+    // This is a place for code if application was autolaunched
+  }
+}
+```
 
 # Events handling
 
