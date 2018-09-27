@@ -60,10 +60,21 @@ Below is a description functionality defined for release 1.0.
 ** Terminal
 |Done|Functionality|Project task|
 |-----+-------------+------------|
-|[[Images/SwitchOn.png]]|rewrite preferences||
-|[[Images/SwitchOn.png]]|Shell||
-|[[Images/SwitchOn.png]]|Startup file||
-|[[Images/SwitchOn.png]]|Sessions (save to file, load via File>Open...)||
+|[[Images/SwitchOn.png]]|Preferences->Window: size, font, open/close behaviour||
+|[[Images/SwitchOn.png]]|Preferences->Title Bar: title display components||
+|[[Images/SwitchOn.png]]|Preferences->Linux emulation: character set and Escape key settings||
+|[[Images/SwitchOn.png]]|Preferences->Display: scrollback buffer and others||
+|[[Images/SwitchOn.png]]|Preferences->Shell: shell selection||
+|[[Images/SwitchOn.png]]|Preferences->Startup: Terminal app startup behaviour||
+|[[Images/SwitchOn.png]]|Preferences->Colors: colors for contents display||
+|[[Images/SwitchOn.png]]|Preferences: apply on per window or in application-wide manner||
+|[[Images/SwitchOn.png]]|Preferences->Window: size, font, open/close behaviour||
+|[[Images/SwitchOn.png]]|Shell->Set Title...||
+|[[Images/SwitchOn.png]]|Save, Save As, Open: session management functionality||
+|[[Images/SwitchOn.png]]|Edit: select all, Find panel, Clear Buffer||
+|[[Images/SwitchOn.png]]|Font selelection on per window basis||
+|[[Images/SwitchOn.png]]|Support of drop from Workspace for paths||
+|[[Images/SwitchOn.png]]|Terminal Services: configuration panel rewrite and implementation fixes||
 
 * CentOS integration
 |Done|Functionality|Task Context|
