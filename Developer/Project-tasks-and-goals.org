@@ -75,6 +75,7 @@ Below is a description functionality defined for release 1.0.
 |[[Images/SwitchOn.png]]|Font selelection on per window basis||
 |[[Images/SwitchOn.png]]|Support of drop from Workspace for paths||
 |[[Images/SwitchOn.png]]|Terminal Services: configuration panel rewrite and implementation fixes||
+|[[Images/SwitchOn.png]]|Fix reaction to window resize: cursor and commandline text position, scrollback buffer state||
 
 * CentOS integration
 |Done|Functionality|Task Context|
