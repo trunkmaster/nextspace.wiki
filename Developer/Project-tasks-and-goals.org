@@ -13,18 +13,18 @@ Below is a description functionality defined for release 1.0.
 ** Login
 |Done|Functionality|Project task|
 |-----+-------------+------------|
-|[[Images/SwitchOn.png]]|start as systemd service||
-|[[Images/SwitchOn.png]]|initialize and start Xorg on application start||
-|[[Images/SwitchOn.png]]|setup display layout and place itself on display with mouse cursor||
-|[[Images/SwitchOn.png]]|setup mouse cursor and desktop background||
-|[[Images/SwitchOn.png]]|user authentication||
-|[[Images/SwitchOn.png]]|set environment for authenticated user||
-|[[Images/SwitchOn.png]]|wait for user session to finish||
-|[[Images/SwitchOn.png]]|show Login panel when user session was finished||
-|[[Images/SwitchOn.png]]|poweroff and restart computer||
-|[[Images/SwitchOn.png]]|save display layout upon exit/poweroff/restart||
-||handle display connect/disconnect and resolution change events||
-||implement Preferneces module||
+|[[Images/SwitchOn.png]]|Start as systemd service||
+|[[Images/SwitchOn.png]]|Initialize and start Xorg on application start||
+|[[Images/SwitchOn.png]]|Setup display layout and place itself on display with mouse cursor||
+|[[Images/SwitchOn.png]]|Setup mouse cursor and desktop background||
+|[[Images/SwitchOn.png]]|User authentication||
+|[[Images/SwitchOn.png]]|Set environment for authenticated user||
+|[[Images/SwitchOn.png]]|Wait for user session to finish||
+|[[Images/SwitchOn.png]]|Show Login panel when user session was finished||
+|[[Images/SwitchOn.png]]|Poweroff and restart of the computer||
+|[[Images/SwitchOn.png]]|Save display layout upon exit/poweroff/restart||
+||Handle display connect/disconnect and resolution change events||
+||Preferneces module||
 
 ** Workspace
 |Done|Functionality|Project task|
@@ -34,7 +34,6 @@ Below is a description functionality defined for release 1.0.
 |[[Images/SwitchOn.png]]|Browsing filesystem with "Icon" viewer||
 |[[Images/SwitchOn.png]]|Shelf and Path view implementation||
 |[[Images/SwitchOn.png]]|File/directories operations with drag and drop (copy, move, link, destroy, duplicate)||
-||Implement "Compress" operation on files/directories||
 |[[Images/SwitchOn.png]]|Open applications, files by assosiated applications with visual feedback||
 |[[Images/SwitchOn.png]]|Media management: automount, eject, mount (Check for Disks)||
 |[[Images/SwitchOn.png]]|Applications/processes management: register (show in Processes->Applications), kill, activate||
@@ -52,8 +51,9 @@ Below is a description functionality defined for release 1.0.
 |[[Images/SwitchOn.png]]|Tools->Inspector: Attributes, Contents, Tools, Permissions||
 |[[Images/SwitchOn.png]]|Dock: show/hide with keyboard shortcut, autostart docked applications (with configuration in Workspace->Info->Preferences)||
 |[[Images/SwitchOn.png]]|Icon Yard: show/hide with keyboard shortcut||
-||Tools->Finder: search files by name and contents||
 |[[Images/SwitchOn.png]]|Tools->Launcher: run command and applications with history and completion||
+||Tools->Finder: search files by name and contents|[[https://github.com/trunkmaster/nextspace/projects/4#card-9318015][Project task]]|
+||Implement "Compress" operation on files/directories||
 
 ** Preferences
 
