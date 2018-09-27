@@ -27,12 +27,37 @@ Below is a description functionality defined for release 1.0.
 ||implement Preferneces module||
 
 ** Workspace
+|Done|Functionality|Project task|
+|-----+-------------+------------|
+|[[Images/SwitchOn.png]]|Smooth start of Workspace application after logon (without focus flicker between applications)||
+|[[Images/SwitchOn.png]]|Browsing filesystem with "Browser" viewer||
+|[[Images/SwitchOn.png]]|Browsing filesystem with "Icon" viewer||
+|[[Images/SwitchOn.png]]|Shelf and Path view implementation||
+|[[Images/SwitchOn.png]]|File/directories operations with drag and drop (copy, move, link, destroy, duplicate)||
+||Implement "Compress" operation on files/directories||
+|[[Images/SwitchOn.png]]|Open applications, files by assosiated applications with visual feedback||
+|[[Images/SwitchOn.png]]|Media management: automount, eject, mount (Check for Disks)||
+|[[Images/SwitchOn.png]]|Applications/processes management: register (show in Processes->Applications), kill, activate||
+|[[Images/SwitchOn.png]]|Display background processes in Processes->Background||
+|[[Images/SwitchOn.png]]|Recycler: locked icon in Dock, display number of items, restore to original location||
 
+|[[Images/SwitchOn.png]]|Save/restore session: opened apps and window with state (minimized, maximized, shaded)||
+|[[Images/SwitchOn.png]]|Window management: maximize with Alternate+Click on Miniaturize titlebar button||
+|[[Images/SwitchOn.png]]|Window management: kill with Alternate+Click on Close titlebar button||
+|[[Images/SwitchOn.png]]|Window management: show active virtual desktop number on Workspace application icon||
+|[[Images/SwitchOn.png]]|Window management: adopt screen resolution changes without restart||
+|[[Images/SwitchOn.png]]|Style: make style(tile, font) of appicons and miniwindows identical for GNUstep and X11 applications||
+|[[Images/SwitchOn.png]]|Style: make miniaturize and close titlebar buttons visual feedback identical to close buttons on GNUstepp apps tear-off menus||
+|[[Images/SwitchOn.png]]|Tools->Console: shows messages from applications started during user session||
+|[[Images/SwitchOn.png]]|Tools->Inspector: Attributes, Contents, Tools, Permissions||
+|[[Images/SwitchOn.png]]|Dock: show/hide with keyboard shortcut, autostart docked applications (with configuration in Workspace->Info->Preferences)||
+|[[Images/SwitchOn.png]]|Icon Yard: show/hide with keyboard shortcut||
+||Tools->Finder: search files by name and contents||
+|[[Images/SwitchOn.png]]|Tools->Launcher: run command and applications with history and completion||
 
 ** Preferences
 
 ** Terminal
-*** v1.0
 |Done|Functionality|Project task|
 |-----+-------------+------------|
 |[[Images/SwitchOn.png]]|rewrite preferences||
