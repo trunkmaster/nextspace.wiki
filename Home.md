@@ -2,7 +2,7 @@ Welcome to the NEXTSPACE wiki!
 
 This wiki pages is my notes aimed for people who want to understand design principles which project is buit around. Also it's the place where I put description of some changes/patches, findings and so on for myself.
 
-Documentation for users will be available at ![GitHub Pages](https://trunkmaster.github.io/nextspace/).
+Documentation for users will be available at [GitHub Pages](https://trunkmaster.github.io/nextspace/).
 
 Core technologies the NEXTSPACE project is based on:
 * [CentOS Linux 7](https://www.centos.org) and its technologies (systemd, UDisks2, Xorg, etc.) - stable, enterprise level OS with long term support.
