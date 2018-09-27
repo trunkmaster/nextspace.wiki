@@ -66,5 +66,14 @@ Below is a description functionality defined for release 1.0.
 |[[Images/SwitchOn.png]]|Sessions (save to file, load via File>Open...)||
 
 * CentOS integration
+|Done|Functionality|Task Context|
+|-----+-------------+------------|
+||Create Plymouth boot screen||
+|[[Images/SwitchOn.png]]|UDisks integratation for media management|NXSystem, Workspace|
+|[[Images/SwitchOn.png]]|XRandR integration for display and screen management|NXSystem, Workspace, Preferences|
+|[[Images/SwitchOn.png]]|Xorg mouse and keyboard configuration|NXSystem, Preferences|
+||Sound subsystem(ALSA, PulseAudio) integration|NXSystem, Preferences|
+||Network management (NetworkManager) subsystem integration|NXSystem, Preferences|
+||Power management subsystem (UPower) integration|NXSystem, Preferences|
 
 * GNUstep enhancements
