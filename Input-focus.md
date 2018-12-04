@@ -28,27 +28,27 @@ Here I describe desired behaviour of focus management part of Workspace Window M
 - (NSEvent *)_handleTakeFocusAtom:(XEvent)xEvent forContext:(NSGraphicsContext *)gcontext
 ### Process ButtonPress event
 ```objectivec
-if (generic.flags.useWindowMakerIcons == 1)
-          {
-            /*
-             * We must hand over control of our icon/miniwindow
-             * to Window Maker.
-             */
-            if ((cWin->win_attrs.window_style
-                 & (NSMiniWindowMask | NSIconWindowMask)) != 0
-                && eventType == NSLeftMouseDown /*&& clickCount == 1*/)
-              {
-                if (cWin->parent == None)
-                  break;
-                xEvent.xbutton.window = cWin->parent;
-                XUngrabPointer(dpy, CurrentTime);
-                XSendEvent(dpy, cWin->parent, True, ButtonPressMask, &xEvent);
-                XFlush(dpy);
-                if (clickCount != 2) {
-                  break;
-                }
-              }
+  if (generic.flags.useWindowMakerIcons == 1)
+    {
+      /*
+       * We must hand over control of our icon/miniwindow
+       * to Window Maker.
+       */
+      if ((cWin->win_attrs.window_style
+           & (NSMiniWindowMask | NSIconWindowMask)) != 0
+          && eventType == NSLeftMouseDown /*&& clickCount == 1*/)
+        {
+          if (cWin->parent == None)
+            break;
+          xEvent.xbutton.window = cWin->parent;
+          XUngrabPointer(dpy, CurrentTime);
+          XSendEvent(dpy, cWin->parent, True, ButtonPressMask, &xEvent);
+          XFlush(dpy);
+          if (clickCount != 2) {
+            break;
           }
+        }
+    }
 ```
 
 # Window Manager of Workspace
