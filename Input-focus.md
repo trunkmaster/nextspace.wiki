@@ -23,7 +23,33 @@ There are several user actions which triggers focus switch:
 Here I describe desired behaviour of focus management part of Workspace Window Manager.
 
 # GNUstep GUI backend (gnustep-back) part
-Sources/x11/XGServerEvent.m
+## Sources/x11/XGServerEvent.m
+### 
+- (NSEvent *)_handleTakeFocusAtom:(XEvent)xEvent forContext:(NSGraphicsContext *)gcontext
+### Process ButtonPress event
+```objectivec
+if (generic.flags.useWindowMakerIcons == 1)
+          {
+            /*
+             * We must hand over control of our icon/miniwindow
+             * to Window Maker.
+             */
+            if ((cWin->win_attrs.window_style
+                 & (NSMiniWindowMask | NSIconWindowMask)) != 0
+                && eventType == NSLeftMouseDown /*&& clickCount == 1*/)
+              {
+                if (cWin->parent == None)
+                  break;
+                xEvent.xbutton.window = cWin->parent;
+                XUngrabPointer(dpy, CurrentTime);
+                XSendEvent(dpy, cWin->parent, True, ButtonPressMask, &xEvent);
+                XFlush(dpy);
+                if (clickCount != 2) {
+                  break;
+                }
+              }
+          }
+```
 
 # Window Manager of Workspace
 ### WApplication (application.h)
