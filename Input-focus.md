@@ -20,13 +20,22 @@ There are several user actions which triggers focus switch:
 
 # Focus Handling Concepts
 
-Here I describe desired behaviour of focus management part of Workspace Window Manager.
+Here I describe desired behavior of focus management part of Workspace Window Manager (WM).
 
-# GNUstep GUI backend (gnustep-back) part
-## Sources/x11/XGServerEvent.m
-### 
-- (NSEvent *)_handleTakeFocusAtom:(XEvent)xEvent forContext:(NSGraphicsContext *)gcontext
-### Process ButtonPress event
+# Anatomy of X11 application from WM's POV
+
+# GNUstep applications are special
+In X11 world it's normal to pass focus management functions to window manager. X11 applications are responsible for window creation/destroying and providing hints to window manager if particular window can receive input focus.
+When window appears on screen window manager starts managing window to perform its duties. When window is withdrawn from screen, window manager stops management of this window (drops information about window meta data).
+
+GNUstep applications are special because they have special window: main menu. When GNUstep application deactivates it hides main menu (and vice versa: main menu appears on screen when application becomes active). From window manager perspective window becomes withdrawn from screen (unmapped). So window manager stops managing such windows.
+
+# GNUstep's part
+Essential part of communicating with window manager resides in Sources/x11/XGServerEvent.m file of GUI backend (gnustep-back).
+To make things work right focus management should be intact in window manager and in GNUstep application GUI backend.
+### Process receiving of TakeFocus atom from Window Manager
+`- (NSEvent *)_handleTakeFocusAtom:(XEvent)xEvent forContext:(NSGraphicsContext *)gcontext`
+### Processing of ButtonPress event
 ```objectivec
   if (generic.flags.useWindowMakerIcons == 1)
     {
@@ -51,7 +60,7 @@ Here I describe desired behaviour of focus management part of Workspace Window M
     }
 ```
 
-# Window Manager of Workspace
+# Window Manager's part
 ### WApplication (application.h)
 Every running application has WApplication instance.
 Normal X11 application exists only if at least one window was mapped.
