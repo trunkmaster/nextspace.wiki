@@ -21,21 +21,44 @@ There are several user actions which triggers focus switch:
 # Focus Handling Concepts
 
 Here I describe desired behavior of focus management part of Workspace Window Manager (WM).
+1. If there's no application to focus - Workspace should grab focus - main menu should be visible.
 
 # Anatomy of X11 application from WM's POV
 
+In X11 world it's normal to pass focus management functions to window manager. X11 applications are responsible for window creation/destroying and providing hints to window manager (as described in previous section) if particular window can receive input focus.
+When window appears on screen window manager starts managing window to perform its duties. When window is withdrawn from screen (UnmapNotify event), window manager stops management of this window (drops information about window meta data) with wUnmanageWindow() function call.
+
+WM takes into account several Xlib windows:
+- "group leader" - special window: not visible (withdrawn) on screen, set with `XWMHints.window_group` to window created with XCreateWindow();
+- one or more windows with `XWMHints.window_group` set to "group leader" window.
+
+When Xlib application starts, WM register windows with `wManageWindow()` (window.c) function call. This function returns structure `WWindow`.
+During registering WM, among other, saves Xlib's ID of the window `Window client_win` and "group leader" into `Window main_window`.
+After `WWindow` structure was filled, WM can identify window's application by reading it's `main_window` field. That's simple.
+Set of WWindow is a linked list (every WWindow has a link next and previous WWindow).
+
+In other words - application can exist if at least 2 windows were created: "group leader" and window with `XWMHints.window_group` set to "group leader" window ID. So "group leader" is a key search and identify windows which belongs to application.
+
+Another meta information is created on application windows appearing: WApplication. This structure contains some usefull information about application - main window ("group leader" again), application icon, last focused window, array of windows, last workspace application was active on, etc. Set of WApplication is also a linked list.
+
+When one application's window closes (UnmapNotify), WWindow structure is removed from WApplicatiton and deleted. When application is destroyed (DestroyNotify) WApplication is deleted.
+
 # GNUstep applications are special
-In X11 world it's normal to pass focus management functions to window manager. X11 applications are responsible for window creation/destroying and providing hints to window manager if particular window can receive input focus.
-When window appears on screen window manager starts managing window to perform its duties. When window is withdrawn from screen, window manager stops management of this window (drops information about window meta data).
 
-GNUstep applications are special because they have special window: main menu. When GNUstep application deactivates it hides main menu (and vice versa: main menu appears on screen when application becomes active). From window manager perspective window becomes withdrawn from screen (unmapped). So window manager stops managing such windows.
+GNUstep applications are special because they have special window: main menu. When GNUstep application deactivates it hides main menu (and vice versa: main menu appears on screen when application becomes active). From window manager perspective main menu window becomes withdrawn from screen (unmapped). So window manager stops managing such windows. And it can be a problem because minimal GNUstep application contains only main menu and application becomes invisible for WM on main menu withdrawal from screen. 
 
-# GNUstep's part
+That's why I added `menu_win` field to WApplication structure and prevent deletion of main menu window's `WWindow`. This is important part of focus switch to GNUstep application. For example, Cmd-Tab switch panel basically uses WApplication information. When user makes selction, WM needs some window to switch focus to. For GNUstep applications it's main menu window.
+
+## NXAutoLaunch
+
+# Code
+## GNUstep's part
 Essential part of communicating with window manager resides in Sources/x11/XGServerEvent.m file of GUI backend (gnustep-back).
-To make things work right focus management should be intact in window manager and in GNUstep application GUI backend.
+To make things work right, focus management should be intact at both sides: window manager and GNUstep application GUI backend.
 ### Process receiving of TakeFocus atom from Window Manager
 `- (NSEvent *)_handleTakeFocusAtom:(XEvent)xEvent forContext:(NSGraphicsContext *)gcontext`
 ### Processing of ButtonPress event
+Original version of GNUstep GUI backend sends only first click on appicon to WM. Double-click operations should be handled by WM too. I made modification to original GNUstep code make things work.
 ```objectivec
   if (generic.flags.useWindowMakerIcons == 1)
     {
@@ -45,7 +68,7 @@ To make things work right focus management should be intact in window manager an
        */
       if ((cWin->win_attrs.window_style
            & (NSMiniWindowMask | NSIconWindowMask)) != 0
-          && eventType == NSLeftMouseDown /*&& clickCount == 1*/)
+          && eventType == NSLeftMouseDown /*&& clickCount == 1*/) <<< commented out
         {
           if (cWin->parent == None)
             break;
@@ -53,14 +76,14 @@ To make things work right focus management should be intact in window manager an
           XUngrabPointer(dpy, CurrentTime);
           XSendEvent(dpy, cWin->parent, True, ButtonPressMask, &xEvent);
           XFlush(dpy);
-          if (clickCount != 2) {
+          if (clickCount != 2)			<<< added
             break;
-          }
         }
     }
 ```
 
-# Window Manager's part
+
+## Window Manager's part
 ### WApplication (application.h)
 Every running application has WApplication instance.
 Normal X11 application exists only if at least one window was mapped.
