@@ -4,20 +4,26 @@ This page is dedicated to description of input focus management problems, findin
 
 There are several user actions which triggers focus switch:
 1. Window open (including application's start) or close (including application's quit).
+   
    [actions.c: wSetFocusTo()]
    [event.c: handleMapRequest(), handleMapNotify(), handleUnmapNotify(), handleDestroyNotify()]
 2. Click on window titlebar.
-   [actions.c: wSetFocusTo()]
+   
+   [actions.c: `wSetFocusTo()`]
 3. Click inside window.	
-   [actions.c: wSetFocusTo()]
+   
+   [actions.c: `wSetFocusTo()`]
 5. Double-click on application icon (in Dock or Icon Yard).
-   [dock.c: iconDblClick(); appicon.c: iconDblClick()]
+   
+   [dock.c: `iconDblClick()`; appicon.c: `iconDblClick()`]
 6. Switch between applications with 'Cmd-Tab' key equivalent.
-   [switchpanel.c: makeWindowListArray() cycling.c: StartWindozeCycle()]
+
+   [switchpanel.c: `makeWindowListArray()` cycling.c: `StartWindozeCycle()`]
 7. Miniaturize/deminiaturize window (with mouse or keyboard).
 8. Hide/unhide application (with mouse or keyboard).
 9. Workspace switch.
-   [workspace.c: wWorkspaceForceChange()]
+
+   [workspace.c: `wWorkspaceForceChange()`]
 
 # Focus Handling Concepts
 
