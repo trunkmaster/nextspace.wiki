@@ -6,17 +6,18 @@ There are several user actions which triggers focus switch:
 1. Window open (including application's start) or close (including application's quit).
    [actions.c: wSetFocusTo()]
    [event.c: handleMapRequest(), handleMapNotify(), handleUnmapNotify(), handleDestroyNotify()]
-2. Click on desired window titlebar. 
+2. Click on window titlebar.
    [actions.c: wSetFocusTo()]
-3. Click inside desired window.	
+3. Click inside window.	
    [actions.c: wSetFocusTo()]
 5. Double-click on application icon (in Dock or Icon Yard).
    [dock.c: iconDblClick(); appicon.c: iconDblClick()]
 6. Switch between applications with 'Cmd-Tab' key equivalent.
-   [cycling.c: ]
+   [switchpanel.c: makeWindowListArray() cycling.c: StartWindozeCycle()]
 7. Miniaturize/deminiaturize window (with mouse or keyboard).
 8. Hide/unhide application (with mouse or keyboard).
 9. Workspace switch.
+   [workspace.c: wWorkspaceForceChange()]
 
 # Focus Handling Concepts
 
@@ -49,7 +50,7 @@ GNUstep applications are special because they have special window: main menu. Wh
 
 That's why I added `menu_win` field to WApplication structure and prevent deletion of main menu window's `WWindow`. This is important part of focus switch to GNUstep application. For example, Cmd-Tab switch panel basically uses WApplication information. When user makes selction, WM needs some window to switch focus to. For GNUstep applications it's main menu window.
 
-## NXAutoLaunch
+## AutoLaunch
 
 # Code
 ## GNUstep's part
