@@ -6,6 +6,7 @@ There are several user actions which triggers focus switch:
 1. Window open (including application's start) or close (including application's quit).
    
    [actions.c: `wSetFocusTo()`]
+
    [event.c: `handleMapRequest()`, `handleMapNotify()`, `handleUnmapNotify()`, `handleDestroyNotify()`]
 2. Click on window titlebar.
    
