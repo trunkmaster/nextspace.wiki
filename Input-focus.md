@@ -41,7 +41,7 @@ Here I describe desired behavior of focus management part of Workspace Window Ma
 1. If there's no application to focus - Workspace should grab focus - Workspace's _main menu_ should become visible.
 2. If last application window was closed:
     - GNUstep: _main menu_ stays on screen, application is active;
-    - X11: focus switches to previously active application.
+    - Xlib: focus switches to previously active application.
 3. If application opens window or attention panel - focus switches to currently focused window (main menu appears for 
 GNUstep applications).
 
@@ -54,9 +54,9 @@ duties. When window is withdrawn from screen (UnmapNotify event), window manager
 (drops information about window meta data) with wUnmanageWindow() function call.
 
 WM takes into account several Xlib windows:
-- "group leader" - special window: not visible (withdrawn) on screen, set with `XWMHints.window_group` to window created 
-with XCreateWindow();
-- one or more windows with `XWMHints.window_group` set to "group leader" window.
+- **group leader** - special window: not visible (withdrawn) on screen, with `XWMHints.window_group` set to window 
+created with XCreateWindow();
+- one or more windows with `XWMHints.window_group` set to _group leader_ window.
 
 When Xlib application starts, WM register windows with `wManageWindow()` (window.c) function call. This function 
 returns structure `WWindow`. During registering WM, among other, saves Xlib's ID of the window `Window client_win` 
@@ -123,7 +123,6 @@ handled by WM too. I made modification to original GNUstep code make things work
         }
     }
 ```
-
 
 ## Window Manager's part
 ### WApplication (application.h)
