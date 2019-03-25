@@ -125,7 +125,7 @@ Other required packages will be installed as dependencies later.
 
  =$ ./configure && make=
 
- =$ su -=
+ =$ su=
 
  =# make install=
 
@@ -139,14 +139,14 @@ Other required packages will be installed as dependencies later.
 
  =$ make=
 
- =$ su -=
+ =$ su=
 
  =# make fonts=no install=
 
  =# exit=
 6. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
 
- =# su -=
+ =# su=
 
  =# cd <directory with nextspace sources/>Frameworks=
 
@@ -159,7 +159,7 @@ Other required packages will be installed as dependencies later.
 
  =$ make=
 
- =$ su -=
+ =$ su=
 
  =# make install=
 
@@ -177,7 +177,7 @@ Other required packages will be installed as dependencies later.
 
  =$ make=
 
- =$ su -=
+ =$ su=
 
  =# make install=
 10. Add login panel service to systemd and start it
