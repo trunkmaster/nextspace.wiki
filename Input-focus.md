@@ -11,7 +11,7 @@ There are several user actions which triggers focus switch:
 2. Click on window decorations (title and resize bars).
    
    [actions.c: `wSetFocusTo()`]
-3. Click inside window (contents managed by the application).	
+3. Click inside window (contents managed by the application).
    
    [actions.c: `wSetFocusTo()`]
 5. Double-click on application icon (in Dock or Icon Yard).
@@ -34,8 +34,8 @@ There are several user actions which triggers focus switch:
 **Main menu** - only for GNUstep applications - separate window that represents vertically aligned menu items with 
 titlebar with application name. 
 
-**Active application** - it's an application that has visible _focused window_. For GNUstep - application that has _main 
-menu_ visible on screen.
+**Active application** - it's an application that has visible _focused window_. For GNUstep - application that has 
+_main menu_ visible on screen.
 
 Here I describe desired behavior of focus management part of Workspace Window Manager (WM).
 1. If there's no application to focus - Workspace should grab focus - Workspace's _main menu_ should become visible.
@@ -45,7 +45,7 @@ Here I describe desired behavior of focus management part of Workspace Window Ma
 3. If application opens window or attention panel - focus switches to currently focused window (main menu appears for 
 GNUstep applications).
 
-# Anatomy of X11 application from WM's POV
+## Anatomy of X11 application from WM's POV
 
 In X11 world it's normal to pass focus management functions to window manager. X11 applications are responsible for 
 window creation/destroying and providing hints to window manager (as described in previous section) if particular 
@@ -75,7 +75,7 @@ windows, last workspace application was active on, etc. Set of WApplication is a
 When one application's window closes (UnmapNotify), WWindow structure is removed from WApplicatiton and deleted. When 
 application is destroyed (DestroyNotify) WApplication is deleted.
 
-# GNUstep applications are special
+## GNUstep applications are special
 
 GNUstep applications are special because they have special window: main menu. When GNUstep application deactivates it 
 hides main menu (and vice versa: main menu appears on screen when application becomes active). From window manager 
@@ -85,8 +85,8 @@ for WM on main menu withdrawal from screen.
 
 That's why I added `menu_win` field to WApplication structure and prevent deletion of main menu window's `WWindow`. 
 This is important part of focus switch to GNUstep application. For example, Cmd-Tab switch panel basically uses 
-WApplication information. When user makes selction, WM needs some window to switch focus to. For GNUstep applications 
-it's main menu window.
+WApplication information. When user makes selection, WM needs some application's window to switch focus to. 
+For GNUstep applications it's main menu window at least.
 
 ## AutoLaunch
 
@@ -99,8 +99,8 @@ backend.
 ### Process receiving of TakeFocus atom from Window Manager
 `- (NSEvent *)_handleTakeFocusAtom:(XEvent)xEvent forContext:(NSGraphicsContext *)gcontext`
 ### Processing of ButtonPress event
-Original version of GNUstep GUI backend sends only first click on appicon to WM. Double-click operations should be 
-handled by WM too. I made modification to original GNUstep code make things work.
+Original version of GNUstep GUI backend sends only first click on appicon to WM. But double-click actions should be 
+handled by WM too. I made modification to original GNUstep code to make things work.
 ```objectivec
   if (generic.flags.useWindowMakerIcons == 1)
     {
