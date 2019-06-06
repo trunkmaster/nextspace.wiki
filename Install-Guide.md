@@ -1,29 +1,29 @@
-# NEXTSPACE Install Guide
+# CentOS
 1. Install CentOS 7 using the following landmarks:
 	- use "Minimal" install mode;
 	- do not create users during install;
 2. Add [EPEL](https://fedoraproject.org/wiki/EPEL) package repository with command:
 ```
-	# yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
-	# yum update
+# yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+# yum update
 ```
-3. Install updates
+3. Install updates 
 ```
-	# yum upgrade
+# yum upgrade
 ```
 4. Install X Window System:
 ```
-	# yum -y groupinstall "X Window System"
+# yum -y groupinstall "X Window System"
 ```
-- Disable SELinux. Edit file `/etc/sysconfig/selinux` and replace line `SELINUX=enforcing` with 
+5. Disable SELinux. Edit file `/etc/sysconfig/selinux` and replace line `SELINUX=enforcing` with 
 `SELINUX=disabled`. Other required packages will be installed as dependencies later.
-- If during install of CentOS you've set hostname to something that differs from `localhost.localdomain`, add your hostname into `/etc/hosts` file. For example, my hostname is `nextspace.localdomain`. My 
+6. If during install of CentOS you've set hostname to something that differs from `localhost.localdomain`, add your hostname into `/etc/hosts` file. For example, my hostname is `nextspace.localdomain`. My 
 `/etc/hosts` file looks like this:
 ```
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 nextspace nextspace.localdomain
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 nextspace nextspace.localdomain
 ```
-** 2. Install packages
+# NEXTSPACE
 
 1. LLVM and Clang
 
