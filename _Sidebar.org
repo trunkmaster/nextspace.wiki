@@ -1,4 +1,5 @@
 + [[https://github.com/trunkmaster/nextspace/wiki/Project-tasks-and-goals][Project Tasks and Goals]]
++ [[https://github.com/trunkmaster/nextspace/wiki/Install-Guide][Install Guide]]
 + [[https://github.com/trunkmaster/nextspace/wiki/Build-and-install][Build and Install Guide]]
 + [[https://github.com/trunkmaster/nextspace/wiki/Architecture-and-design][Architecture]]
 + [[https://github.com/trunkmaster/nextspace/wiki/Keyboard][Keyboard Style Guide]]
