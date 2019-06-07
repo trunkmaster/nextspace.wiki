@@ -7,8 +7,7 @@ Stay tuned, patient and hungry. :)
 
 * Available packages
 
-To start acquaintance with project I've prepared packages that are not part of NEXTSPACE. 
-They are mandatory to compile NEXTSPACE sources. Here is a brief description of them:
+I've prepared some packages that are not part of NEXTSPACE. Although they are needed to compile NEXTSPACE from sources and run applications. Here is a brief description of them:
 - fresh LLVM and Clang (llvm-libs, clang-libs, clang)
 #+BEGIN_QUOTE
     Note: CentOS Extras repository contains outdated version of clang - 3.4.2
