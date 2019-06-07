@@ -1,4 +1,4 @@
-# Installation and configuration of CentOS
+# 1. Prepare CentOS
 1. Install CentOS 7 using the following landmarks:
    - use "Minimal" install mode;
    - do not create users during install;
@@ -26,7 +26,7 @@
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 nextspace nextspace.localdomain
 ::1         localhost localhost.localdomain localhost6 localhost6.localdomain6 nextspace nextspace.localdomain
 ```
-# NEXTSPACE installation
+# 2. Install NEXTSPACE
 
 1. LLVM and Clang
 
@@ -68,3 +68,14 @@
      `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-applications-0.85-1.el7.x86_64.rpm`
 
      `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-applications-devel-0.85-1.el7.x86_64.rpm`
+
+# 3. Start NEXTSPACE
+
+1. Create user you plan to use NEXTSPACE with.
+
+    `# adduser -b /Users -s /bin/zsh <username>`
+
+    `# passwd <username>`
+2. Start Login Panel
+
+    `# systemctl start loginwindow`
