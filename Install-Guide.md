@@ -56,7 +56,7 @@
 
 1. Create user you plan to use NEXTSPACE with.
 
-    `# adduser -b /Users -s /bin/zsh <username>`
+    `# adduser -b /Users -s /bin/zsh -G audio <username>`
 
     `# passwd <username>`
 2. Start Login Panel
