@@ -6,11 +6,9 @@
 
     `# yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm`
 
-    `# yum -y update`
-
 3. Install updates 
 
-    `# yum -y upgrade`
+    `# yum -y update`
 
 4. Install X Window System:
 
