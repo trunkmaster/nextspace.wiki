@@ -44,9 +44,9 @@
 
 6. NEXTSPACE frameworks and applications
 
-     `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-frameworks-0.85-1.el7.x86_64.rpm`
+     `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-frameworks-0.85-2.el7.x86_64.rpm`
 
-     `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-applications-0.85-1.el7.x86_64.rpm`
+     `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-applications-0.85-3.el7.x86_64.rpm`
 
 # 3. Start NEXTSPACE
 
