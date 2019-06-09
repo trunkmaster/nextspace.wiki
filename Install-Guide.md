@@ -1,6 +1,6 @@
 # 1. Install CentOS
 1. Install CentOS 7 using the following landmarks:
-   - use "Minimal" install mode;
+   - use "Minimal Install" in "SOFTWARE SELECTION" section;
    - do not create users during install;
 2. Add [EPEL](https://fedoraproject.org/wiki/EPEL) package repository with command:
 
