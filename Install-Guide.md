@@ -40,7 +40,7 @@
 
 3. NEXTSPACE Core
 
-     `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-core-0.95-6.el7.x86_64.rpm`
+     `# yum -y install https://github.com/trunkmaster/nextspace/releases/download/0.85/nextspace-core-0.95-8.el7.x86_64.rpm`
 
 4. NEXTSPACE GNUstep libraries
 
