@@ -42,65 +42,65 @@ Install the following development packages from the latest [[https://github.com/
 1. Install =git= tool:
 
  =# yum -y install git=
-3. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
-4. Fetch sources from github:
+2. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
+3. Fetch sources from github:
 
  =$ git clone https://github.com/trunkmaster/nextspace.git=
 
  =$ cd nextspace=
-5. Take this step if you want GNUstep libraries with fresh patches:
+4. Take this step if you want GNUstep libraries with fresh patches:
 
- Install =patch= tool as =root=:
+ - Install =patch= tool as =root=:
 
- =# yum install patch=
+   =# yum install patch=
 
- Go to directory with GNUstep sources inside NEXTSPACE cloned repository:
+ - Go to directory with GNUstep sources inside NEXTSPACE cloned repository:
 
- =$ cd Libraries/gnustep=
+   =$ cd Libraries/gnustep=
 
- Install required development packages as `root`:
+ - Install required development packages as `root`:
 
- =# yum install `grep "BuildRequires" nextspace-gnustep.spec | awk -c '{print $2}'`=
+   =# yum install `grep "BuildRequires" nextspace-gnustep.spec | awk -c '{print $2}'`=
  
- Unarchive GNUstep sources, apply patches to gnustep-gui and gnustep-back
+ - Extract GNUstep sources, apply patches to gnustep-gui and gnustep-back
 
- =$ tar zxvf gnustep-gui-0.25.0.tar.gz=
+   =$ tar zxvf gnustep-gui-0.25.0.tar.gz=
 
- =$ patch -p0 < gnustep-gui-*.patch=
+   =$ patch -p0 < gnustep-gui-*.patch=
 
- =$ tar zxvf gnustep-back-0.25.0.tar.gz=
+   =$ tar zxvf gnustep-back-0.25.0.tar.gz=
 
- =$ patch -p0 < gnustep-back-*.patch=
+   =$ patch -p0 < gnustep-back-*.patch=
  
- Build and install GNUstep GUI:
+ - Build and install GNUstep GUI:
 
- =$ cd gnustep-gui-0.25.0=
+   =$ cd gnustep-gui-0.25.0=
 
- =$ ./configure && make=
+   =$ ./configure && make=
 
- =$ su=
+   =$ su=
 
- =# make install=
+   =# make install=
 
- =# ldconfig=
+   =# ldconfig=
 
- =# exit=
+   =# exit=
  
- Build and install GNUstep Back:
+ - Build and install GNUstep Back:
 
- =$ cd ../gnustep-back-0.25.0=
+   =$ cd ../gnustep-back-0.25.0=
 
- =$ ./configure --enable-server=x11 --enable-graphics=art --with-name=art=
+   =$ ./configure --enable-server=x11 --enable-graphics=art --with-name=art=
 
- =$ make=
+   =$ make=
 
- =$ su=
+   =$ su=
 
- =# make fonts=no install=
+   =# make fonts=no install=
 
- =# ldconfig=
+   =# ldconfig=
 
- =# exit=
+   =# exit=
 6. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
 
  =# su=
