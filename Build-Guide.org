@@ -124,7 +124,7 @@ Install the following development packages from the latest [[https://github.com/
 
 8. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
 
- =# yum -y install `grep "BuildRequires" nextspace-desktop.spec | awk -c '{print $2}'`=
+ =# yum -y install `grep "BuildRequires" nextspace-applications.spec | awk -c '{print $2}'`=
 
  =# exit=
 9. Build and install applications:
