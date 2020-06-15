@@ -1,6 +1,5 @@
-#+BEGIN_QUOTE
-NOTE: this guide describe install process of NEXTSPACE release 0.90. You may find old document [here](https://github.com/trunkmaster/nextspace/wiki/Install-Guide-0.85).
-#+END_QUOTE
+> NOTE: this guide describe install process of NEXTSPACE release 0.90. You may find old document [here](https://github.com/trunkmaster/nextspace/wiki/Install-Guide-0.85).
+
 
 1. Install  CentOS 7, CentOS 8 or Fedora 31 using the following landmarks:
    - use "Minimal Install" in "SOFTWARE SELECTION" section;
@@ -14,9 +13,14 @@ NOTE: this guide describe install process of NEXTSPACE release 0.90. You may fin
 ```
 # cd NextSpace-0.90
 # ./nextspace_install.sh
+This script will install NEXTSPACE release  and configure system.
+Do you want to continue? [yn]:
 ```
+
 5. Answer to the questions of nextspace_install.sh.
 
 6. Start Login Panel
 
-    `# systemctl start loginwindow`
+```
+# systemctl start loginwindow
+```
