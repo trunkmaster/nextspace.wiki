@@ -1,4 +1,4 @@
-This page is dedicated to description of input focus management problems, findings and my vision of solutions.
+This page is dedicated to description of input focus management problems, findings and my vision of solutions, notes.
 
 # Focus Handling Concepts
 
@@ -23,11 +23,7 @@ GNUstep applications).
 ## Actions
 There are several actions which either directly or indirectly trigger focus switch.
 
-1. Window/panel opening:
-   - during start of application;
-   - new document creation;
-   - Open/Save dialogs;
-   - alert panels.
+1. Window/panel opening (application start, windows creation, Open/Save dialogs, alert panels).
 2. Window closing:
    - initiated by application (user selects menu item, use keyboard shortcuts);
    - initiated by WM (titlebbar "Close"/"Kill" button click);
@@ -73,7 +69,6 @@ When one application's window closes (UnmapNotify), WWindow structure is removed
 application is destroyed (DestroyNotify) WApplication is deleted.
 
 ## GNUstep applications traits
-
 ### Main application menu
 GNUstep applications are special because they have special window: main menu. When GNUstep application deactivates it 
 hides main menu (and vice versa: main menu appears on screen when application becomes active). From window manager 
@@ -97,28 +92,18 @@ Roughly it works like this:
   - if app is active - set focus to window;
   - if app is inactive - activates it (main menu becomes visible) and set focus to window.
   
-Custom focus handling of GNUstep application should be treated specially by WM. 
-For example, application activation generates extra events (MapNotify, FocusIn/FocusOut).
-WM has its own window focus stack and should correctly respond to focus changes when GNUstep application change focused window.
-
-/*Let me illustrate the diffrences between WM and GNUstep worlds. 
-Example 1: you have Firefox(X11) window focused and manually switch to Emacs(X11) clicking inside Emacs window.
-WM:
-- Firefox window marked as "unfocused" - titlebar becomes light gray.
-- Input focus is set to Emacs window (`XSetInputFocus` in wSetFocusTo).
-- Firefox window placed next to Emacs window in focus list order (wSetFocusTo).
-- Emacs window becomes "focused" and titlebar becomes black (wWindowFocus).
-Example 2: you have Firefox(X11) window focused and manually switch to TextEdit(GNUstep) clicking inside document window "UNTITLED.rtf".
-WM:
-- Firefox window marked as "unfocused" - titlebar becomes light gray (wSetFocusTo).
-- Send `WM_TAKE_FOCUS` in wSetFocusTo.
-- Firefox window placed next to TextEdit window in focus list order (wSetFocusTo).
-TextEdit:
-- TextEdit shows main menu (MapNotify, FocusIn events).
-- TextEdit set input focus to document window, it becomes "focused" and titlebar becomes black (event.c, handleFocusIn()->wSetFocusTo()).*/
+Custom focus handling of GNUstep application should be treated specially by WM.
 
 ## AutoLaunch
+## Known problems
+WM has focus order list(stack): last focused window. 
+`WScreen->focused_window` holds current focused window (WWindow structure). 
+Sometimes this value points to window that is not focused yet (XGetInputFocus).
+When window is in shaded state WM set focus to titlebar.
 
+GNUstep focus handling code triggers X11 events and mutiple extra focus switches may take place.
+
+GNUstep app unhiding 
 
 # Code
 ## GNUstep's part
@@ -230,3 +215,34 @@ There are several user actions which triggers focus switch:
 9. Workspace switch.
 
    workspace.c: `wWorkspaceForceChange()`
+
+
+# Actions teardown
+1. Click on window decorations (title and resize bars).
+   - handleButtonPress()          - event.c
+     - *desc->handle_mousedown(); - event.c
+       - titlebarMouseDown()      - window.c
+         - wSetFocusTo()          - actions.c
+           - wWindowUnfocus()     - window.c
+           - wWindowFocus()       - window.c
+         - wRaiseFrame()
+2. Click inside window (contents managed by the application).
+   Click inside GNUstep window is not handled by WM.
+   - handleButtonPress()
+     - *desc->handle_mousedown(); - event.c
+       - frameMouseDown()         - window.c   - for X11
+         - wSetFocusTo()          - actions.c
+           - wWindowUnfocus()     - window.c
+           - wWindowFocus()       - window.c
+         - wRaiseFrame()
+3. Window/panel opening (application start, windows creation, Open/Save dialogs, alert panels).
+4. Window closing:
+   - initiated by application (user selects menu item, use keyboard shortcuts);
+   - initiated by WM (titlebbar "Close"/"Kill" button click);
+   - GNUstep application deactivation: main menu, some panels.
+5. Double-click on application icon (in Dock or Icon Yard).
+6. Switch between applications with 'Cmd-Tab' key equivalent.
+7. Miniaturize/deminiaturize window (with mouse or keyboard).
+8. Hide/unhide application (with mouse or keyboard).
+9. Shade/unshade window (with mouse or keyboard).
+10. Workspace switch.
