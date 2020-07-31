@@ -92,7 +92,29 @@ Roughly it works like this:
   - if app is active - set focus to window;
   - if app is inactive - activates it (main menu becomes visible) and set focus to window.
   
+<<<<<<< HEAD
 Custom focus handling of GNUstep application should be treated specially by WM.
+=======
+Custom focus handling of GNUstep application should be treated specially by WM. 
+For example, application activation generates extra events (MapNotify, FocusIn/FocusOut).
+WM has its own window focus stack and should correctly respond to events when GNUstep application change focused window.
+
+Let me illustrate the WM and GNUstep app interactions. 
+Example 1: you have Firefox(X11) window focused and manually switch to Emacs(X11) clicking inside Emacs window.
+WM:
+- Firefox window marked as "unfocused" - titlebar becomes light gray.
+- Input focus is set to Emacs window (`XSetInputFocus` in wSetFocusTo).
+- Firefox window placed next to Emacs window in focus list order (wSetFocusTo).
+- Emacs window becomes "focused" and titlebar becomes black (wWindowFocus).
+Example 2: you have Firefox(X11) window focused and manually switch to TextEdit(GNUstep) clicking inside document window "UNTITLED.rtf".
+WM:
+- Firefox window marked as "unfocused" - titlebar becomes light gray (wSetFocusTo).
+- Send `WM_TAKE_FOCUS` in wSetFocusTo.
+- Firefox window placed next to TextEdit window in focus list order (wSetFocusTo).
+TextEdit:
+- TextEdit shows main menu (MapNotify, FocusIn events).
+- TextEdit set input focus to document window, it becomes "focused" and titlebar becomes black (event.c, handleFocusIn()->wSetFocusTo()).
+>>>>>>> c087491ec80db6feaa381b71e902901d548a80da
 
 ## AutoLaunch
 ## Known problems
