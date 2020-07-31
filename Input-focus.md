@@ -4,9 +4,10 @@ This page is dedicated to description of input focus management problems, findin
 
 ## Definitions
 **Focused window** - window with titlebar of black color and white title text. _Focused window_ receives keyboard input.
+In OpenStep focused window often referred as `key window`.
 
 **Main menu** - only for GNUstep applications - separate window that represents vertically aligned menu items with 
-titlebar with application name. 
+titlebar and application name on it.
 
 **Active application** - it's an application that has visible _focused window_. For GNUstep - application that has 
 _main menu_ visible on screen.
@@ -19,7 +20,29 @@ Here I describe desired behavior of focus management part of Workspace Window Ma
 3. If application opens window or attention panel - focus switches to currently focused window (main menu appears for 
 GNUstep applications).
 
-## Anatomy of X11 application from WM's POV
+## Actions
+There are several actions which either directly or indirectly trigger focus switch.
+
+1. Window/panel opening:
+   - during start of application;
+   - new document creation;
+   - Open/Save dialogs;
+   - alert panels.
+2. Window closing:
+   - initiated by application (user selects menu item, use keyboard shortcuts);
+   - initiated by WM (titlebbar "Close"/"Kill" button click);
+   - GNUstep application deactivation: main menu, some panels.
+2. Click on window decorations (title and resize bars).
+3. Click inside window (contents managed by the application).
+5. Double-click on application icon (in Dock or Icon Yard).
+6. Switch between applications with 'Cmd-Tab' key equivalent.
+7. Miniaturize/deminiaturize window (with mouse or keyboard).
+8. Hide/unhide application (with mouse or keyboard).
+9. Shade/unshade window (with mouse or keyboard).
+10. Workspace switch.
+
+
+## Anatomy of X11 application from WM's point of view
 
 In X11 world it's normal to pass focus management functions to window manager. X11 applications are responsible for 
 window creation/destroying and providing hints to window manager (as described in previous section) if particular 
@@ -49,12 +72,13 @@ windows, last workspace application was active on, etc. Set of WApplication is a
 When one application's window closes (UnmapNotify), WWindow structure is removed from WApplicatiton and deleted. When 
 application is destroyed (DestroyNotify) WApplication is deleted.
 
-## GNUstep applications are special
+## GNUstep applications traits
 
+### Main application menu
 GNUstep applications are special because they have special window: main menu. When GNUstep application deactivates it 
 hides main menu (and vice versa: main menu appears on screen when application becomes active). From window manager 
 perspective main menu window becomes withdrawn from screen (unmapped). So window manager stops managing such windows. 
-And it can be a problem because minimal GNUstep application contains only main menu and application becomes invisible 
+It can be a problem because minimal GNUstep application contains only main menu and application becomes invisible 
 for WM on main menu withdrawal from screen. 
 
 That's why I added `menu_win` field to WApplication structure and prevent deletion of main menu window's `WWindow`. 
@@ -62,7 +86,39 @@ This is important part of focus switch to GNUstep application. For example, Cmd-
 WApplication information. When user makes selection, WM needs some application's window to switch focus to. 
 For GNUstep applications it's main menu window at least.
 
+### Custom focus handling
+Unlike other applications every GNUstep application has its own focus management engine.
+Roughly it works like this:
+- if window loses focus (`FocusOut` event):
+  - there is other window that belongs to this app - transfer focus to it;
+  - otherwise focus goes to main menu;
+  - if focused window doesn't belong to this app - app deactivates
+- if window receives focus (`FocusIn` event, `WM_TAKE_FOCUS` protocol message):
+  - if app is active - set focus to window;
+  - if app is inactive - activates it (main menu becomes visible) and set focus to window.
+  
+Custom focus handling of GNUstep application should be treated specially by WM. 
+For example, application activation generates extra events (MapNotify, FocusIn/FocusOut).
+WM has its own window focus stack and should correctly respond to focus changes when GNUstep application change focused window.
+
+/*Let me illustrate the diffrences between WM and GNUstep worlds. 
+Example 1: you have Firefox(X11) window focused and manually switch to Emacs(X11) clicking inside Emacs window.
+WM:
+- Firefox window marked as "unfocused" - titlebar becomes light gray.
+- Input focus is set to Emacs window (`XSetInputFocus` in wSetFocusTo).
+- Firefox window placed next to Emacs window in focus list order (wSetFocusTo).
+- Emacs window becomes "focused" and titlebar becomes black (wWindowFocus).
+Example 2: you have Firefox(X11) window focused and manually switch to TextEdit(GNUstep) clicking inside document window "UNTITLED.rtf".
+WM:
+- Firefox window marked as "unfocused" - titlebar becomes light gray (wSetFocusTo).
+- Send `WM_TAKE_FOCUS` in wSetFocusTo.
+- Firefox window placed next to TextEdit window in focus list order (wSetFocusTo).
+TextEdit:
+- TextEdit shows main menu (MapNotify, FocusIn events).
+- TextEdit set input focus to document window, it becomes "focused" and titlebar becomes black (event.c, handleFocusIn()->wSetFocusTo()).*/
+
 ## AutoLaunch
+
 
 # Code
 ## GNUstep's part
@@ -149,7 +205,7 @@ When application quits (DestroyNotify, event.c):
   - `wapp->refcount--`
   - `wapp` is freed
 
-# Points of interest inside WM
+## Points of interest inside WM
 
 There are several user actions which triggers focus switch:
 1. Window opening (including application's start) or closing (including application).
