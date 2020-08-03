@@ -93,19 +93,19 @@ Roughly it works like this:
   - if app is inactive - activates it (main menu becomes visible) and set focus to window.
   
 <<<<<<< HEAD
-Custom focus handling of GNUstep application should be treated specially by WM.
-=======
 Custom focus handling of GNUstep application should be treated specially by WM. 
 For example, application activation generates extra events (MapNotify, FocusIn/FocusOut).
 WM has its own window focus stack and should correctly respond to events when GNUstep application change focused window.
 
 Let me illustrate the WM and GNUstep app interactions. 
+
 Example 1: you have Firefox(X11) window focused and manually switch to Emacs(X11) clicking inside Emacs window.
 WM:
 - Firefox window marked as "unfocused" - titlebar becomes light gray.
 - Input focus is set to Emacs window (`XSetInputFocus` in wSetFocusTo).
 - Firefox window placed next to Emacs window in focus list order (wSetFocusTo).
 - Emacs window becomes "focused" and titlebar becomes black (wWindowFocus).
+
 Example 2: you have Firefox(X11) window focused and manually switch to TextEdit(GNUstep) clicking inside document window "UNTITLED.rtf".
 WM:
 - Firefox window marked as "unfocused" - titlebar becomes light gray (wSetFocusTo).
@@ -114,7 +114,12 @@ WM:
 TextEdit:
 - TextEdit shows main menu (MapNotify, FocusIn events).
 - TextEdit set input focus to document window, it becomes "focused" and titlebar becomes black (event.c, handleFocusIn()->wSetFocusTo()).
->>>>>>> c087491ec80db6feaa381b71e902901d548a80da
+
+I hope you've noticed difference between examples. Also interesting things happen if after described steps user closes focused window (Emacs in Example 1 and TextEdit document window in Example 2).
+In Example 1 WM switch focus to the next window in focus order list (Firefox). In Example 2 it's not happend, GNUstep switches focus to the last opened application's window - main menu. It's unnatural to WM for 2 reasons: main menu is not in focus list of WM (skip-window-list window) and next window in focus list is Firefox. Although during GNUstep application start main menu is mapped (appears) first and document window mapped next. During this actions window order is updated to this: Firefox->TextEdit menu->TextEdit document. If active application changes from Firefox to TextEdit the same updates happen (main menu mapped and thus focused, document window focused next by TextEdit).
+
+
+Above examples should direct us to the simple conclusion: if WM asked to focus window of GNUstep application it should notify GNUstep application via `WM_TAKE_FOCUS` protocol message and handle consequent events as usual. 
 
 ## AutoLaunch
 ## Known problems
@@ -245,20 +250,32 @@ There are several user actions which triggers focus switch:
      - *desc->handle_mousedown(); - event.c
        - titlebarMouseDown()      - window.c
          - wSetFocusTo()          - actions.c
-           - wWindowUnfocus()     - window.c
            - wWindowFocus()       - window.c
+           - wWindowUnfocus()     - window.c
          - wRaiseFrame()
+
 2. Click inside window (contents managed by the application).
-   Click inside GNUstep window is not handled by WM.
    - handleButtonPress()
      - *desc->handle_mousedown(); - event.c
-       - frameMouseDown()         - window.c   - for X11
+       - frameMouseDown()         - window.c
          - wSetFocusTo()          - actions.c
-           - wWindowUnfocus()     - window.c
            - wWindowFocus()       - window.c
+           - wWindowUnfocus()     - window.c
          - wRaiseFrame()
+   Click inside GNUstep window is not handled by WM.
+   - handleMapRequest()           - event.c:632
+     - wSetFocusTo()              - actions.c
+       - wWindowFocus()           - window.c
+       - wWindowUnfocus()         - window.c
+
 3. Window/panel opening (application start, windows creation, Open/Save dialogs, alert panels).
-4. Window closing:
+   - handleMapRequest()           - event.c
+     - wManageWindow              - window.c
+       - wSetFocusTo()            - actions.c
+         - wWindowFocus()         - window.c
+         - wWindowUnfocus()       - window.c
+       
+4. Window/panel closing:
    - initiated by application (user selects menu item, use keyboard shortcuts);
    - initiated by WM (titlebbar "Close"/"Kill" button click);
    - GNUstep application deactivation: main menu, some panels.
