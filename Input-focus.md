@@ -167,35 +167,47 @@ handled by WM too. I made modification to original GNUstep code to make things w
 ```
 
 ## Window Manager's part
-### WApplication (application.h)
-Every running application has WApplication instance.
-Normal X11 application exists only if at least one window was mapped.
+### `WApplication` (application.h)
+Every running application has WApplication instance. Application exists only if at least one window was mapped. 
+GNUstep application exists until main application menu exists. If window was unmapped from screen WM unmanages 
+this window (remove WWindow structure), window will be managed again upon receiving MapNotify event 
+(WM/src/event.c, handleMapNotify()).
 
-WApplication instance for registered application should contain defined:
-- app_icon - appplication icon
-- windows - list of windows (at least one) which belongs to application
-- menu_win for GNUstep application
+New WApplication structure holds GNUstep application main menu window. Thus WApplication instance must contain:
+- `WAppIcon *app_icon` - appplication icon
+- `WArray *windows` - list of windows (at least one) which belongs to application
+- `WWindow *menu_win` - main application menu window for GNUstep application
 
-GNUstep application minimal appearance is appicon and menu. For focus handling/switching tasks `menu_win` must be set to
- make correct focus switching.
+It means:
+- X11 application must contain at least `app_icon` and one element in `windows` arry.
+- GNUstep application must contain at least `app_icon` and `menu_win`. For application without windows `windows` 
+array must contain only one element - menu_win.
+
+To service this purpose Workspace WM - unlike WindowMaker - doesn't unmanage `menu_win` when application 
+deactivates - it's treated specially:
+- On application start: menu window sends MapNotify, WM starts managing it. 
+- On application deactivation (focus switch to other app, application hiding): menu window disappears 
+from screen - UnmapNotify event occurs - but WM doesn't unmanage it.
+- On application activation: GNUstep maps main menu window, MapRequest event is generated (instead of MapNotify). 
+WM recognizes it as main menu window and calls wWindowMap() to proceed with menu window appearing on screen.
 
 
-### Description of some field inside `struct WApplication {}`
-`main_window` - this is the invisible window that identifies application as a group of windows. Also it's called as 
+#### Other fields of `WApplication`
+- `main_window` - this is the invisible window that identifies application as a group of windows. Also it's called as 
 "group leader". Every WWindow and WAppIcon contains field `Window main_window`. That's how application icon, menu and 
-windows/panels can be identified as single application.
+windows/panels can be connected into single application.
 
-`main_window_desc` - generated WWindow structure for `main_window`. So `main_window` can be used as managed WWindow.
+- `main_window_desc` - generated WWindow structure for `main_window`. So `main_window` can be used as managed WWindow.
 
-`last_focused` - should be set to last window of application that has focus before FocusOut, hide, workspace switch e
-vents. Set in `wSetFocusTo()`.
+- `last_focused` - should be set to last window of application that has focus before FocusOut, hide, workspace switch 
+events. Set in `wSetFocusTo()`.
 
-`last_workspace` - contains workspace number of last_focused window workspace. If, for exmaple, application has 2 
+- `last_workspace` - contains workspace number of last_focused window workspace. If, for exmaple, application has 2 
 windows on different workspaces, double-click on appicon should: switch to workspace where last_focused window resides, 
 set focus to that window (activate application). Set in `wSetFocusTo()`.
 
 
-### New GNUstep application handling by WM
+### New GNUstep application handling by Workspace WM
 On application start wApplicationCreate() is called:
 - creates wapp->windows array
 - adds `wwin` to this array
@@ -208,7 +220,7 @@ When new window opens (MapRequest/MapNotify, event.c) wApplicationAdd() is calle
 When window is closed (UnmapNotify, event.c) and window is not main menu `wApplicationRemoveWindow()` is called:
 - removes `wwin` from `wapp->windows` array
 - `wapp->refcount--`
-                                                                                                                                                                                                         
+                                                                                                                                                                                                        
 When application quits (DestroyNotify, event.c):
 - several calls to `wApplicationRemoveWindow()` is performed
 - `wApplicationDestroy()` is called:
