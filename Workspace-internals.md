@@ -80,14 +80,16 @@
   Such approach allow to gain some positive effects:
   - WindowMaker remains pure C application, no need to convert it to Obj-C;
   - WindowMaker can be modified with minimum changes to call some code inside Workspace; 
-  - Workspace has acces to internal WindowMaker structures if executed inside WindowMaker libdispatch queue;
+  - Workspace has acces to internal WindowMaker structures if executed inside WindowMaker 
+  libdispatch queue;
   - Workspace has execution priority over WindowMaker thread; Workspace thread created with
 
     `dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_HIGH, 0);`
     
     so WindowMaker can't block Workspace's run loop.
 
-    As an example, here is the code executed inside WindowMaker (application.c) on X11 application start:
+    As an example, here is the code executed inside WindowMaker (application.c) on X11 
+    application start:
     
     `dispatch_sync(workspace_q, ^{XWApplicationDidAddWindow(wapp, wwin);});`
     
@@ -165,7 +167,8 @@
      is set to some values known to both application (window) and window manager. This is
      a true ICCCM method of client responses to window manager actions.
 
-  Let's take a look at "WindowMaker Protocols and Client Messages" section of back/Documentation/Back/Standards.txt:
+  Let's take a look at "WindowMaker Protocols and Client Messages" section of 
+  back/Documentation/Back/Standards.txt:
   - `_GNUSTEP_WM_MINIATURIZE_WINDOW` - tells to window manager that window, accepts
     requests to Miniaturize window with client message.
   - `_GNUSTEP_TITLEBAR_STATE` - tells to window manager that window, accepts
@@ -175,7 +178,8 @@
     values of window attributes (style, level, pixmaps, etc). And now something unexpected:
     `WMFHideOtherApplications` and `WMFHideApplication`! What? Are they protocols?
     Are they message types? (rememeber this is value of field in structure called
-    GNUstepWM*Attributes*). What these attributes should tell to window manager? Some variants:
+    GNUstepWM*Attributes*). What these attributes should tell to window manager? 
+    Some variants are:
     
     *WMFHideOtherApplications*
     - window can hide other aplications;
@@ -205,15 +209,17 @@
 
 # Automatic launch of applications at startup
 
-   Original WindowMaker manages automatic launch of docked applications which have `AutoLaunch=Yes`
-   set in `WMState` file. Workspace also uses this attribute from file with two significant changes:
+   Original WindowMaker manages automatic launch of docked applications which have 
+   `AutoLaunch=Yes` set in `WMState` file. Workspace also uses this attribute from file with 
+   two significant changes:
    1. Value of this attribute can be changed from Workspace's Dock Preferences panel.
    2. WindowMaker is not managing launching applications at startup - Workspace now do it.
 
-   The second part of this change is support of GNUstep applications to properly handle autolaunch.
-   The patched GNUstep Back and GNUstep GUI make applications start smooth - without focus flickering 
-   from Workspace menu to autolaunched application's menu - but displaying appicon and its contents
-   (for example, Preferences appicon with time and date view).
+   The second part of this change is support of GNUstep applications to properly handle 
+   autolaunch.
+   The patched GNUstep Back and GNUstep GUI make applications start smooth - without 
+   focus flickering from Workspace menu to autolaunched application's menu - but displaying 
+   appicon and its contents (for example, Preferences appicon with time and date view).
 
    Applications have no distinct method to know if it autolaunched since NSApplication removes 
    `-NXAutoLaunch YES` argument to omit flickering. But if application reaches it's 
@@ -245,16 +251,18 @@
 
 ## Display resolution and layout changes
 
-   Display and resolution changes may be spawned from Preferences application as well as by `xrandr` tool.
-   WindowMaker listens to `XRandR` events and call Workspace's `XWUpdateScreenInfo()` function. This function
-   updates screen and display layout and adjusts placement of Dock and Icon Yard.
+   Display and resolution changes may be spawned from Preferences application as well as by 
+   `xrandr` tool. WindowMaker listens to `XRandR` events and call Workspace's `XWUpdateScreenInfo()` 
+   function. This function updates screen and display layout and adjusts placement of Dock and 
+   Icon Yard.
 
 # Look and feel
-  Despite the fact the WindowMaker looks very NeXTish I've made some changes to provide more native look and feel.
-  These changes are:
+  Despite the fact the WindowMaker looks very NeXTish I've made some changes to provide more 
+  native look and feel. These changes are:
   - the same look of miniwindow for GNUstep and X11 applications (tile image, title font);
   - mouse click on titlebar buttons changes buttons to highlighted state instead of pushed in;
-  - click on inactive window titlebar now the same for GNUstep and X11 applications: application window raises and titlebar changed to focused state (for GNUstep applications application menu appears);
+  - click on inactive window titlebar now the same for GNUstep and X11 applications: application 
+  window raises and titlebar changed to focused state (for GNUstep applications application menu appears);
 
 # Configuration files
 
