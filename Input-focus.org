@@ -228,8 +228,8 @@ There are several user actions which triggers focus switch:
 ** Window click
    1. Desired behaviour
       + Target application:
-        - window titlebar becomes black
-        - window ordered front (no other app windows should go front)
+        - clicked window titlebar becomes black
+        - clicked window ordered front (other app windows should at the old level)
         - main menu appeared
         - input focus stays on focused window (keyboard presses should go to this window)
         - WM's `scr->focused_window` should point to this window
@@ -246,8 +246,8 @@ There are several user actions which triggers focus switch:
                  - wWindowUnfocus()     - window.c
                - wRaiseFrame()
       2) Click inside window (contents managed by the application).
-         - handleButtonPress()
-           - *desc->handle_mousedown(); - event.c
+         - handleButtonPress()          - event.c
+           - *desc->handle_mousedown()  - event.c
              - frameMouseDown()         - window.c
                - wSetFocusTo()          - actions.c
                  - wWindowFocus()       - window.c
@@ -260,17 +260,32 @@ There are several user actions which triggers focus switch:
              - wWindowFocus()           - window.c
              - wWindowUnfocus()         - window.c
    3. Bugs
-      - 
+      + If window clicked inside window, other app's windows are ordered front of other apps' windows.
+        Possible cause of a problem: window click activates application (-activateIgnoringOtherApps:).
+        This leads to ordering front all application windows. It is correct for appicon double-clicking
+        but not for clicking inside window.
 ** Appicon double-click
    1. Desired behaviour
       + Target application
-        - all windows of application ordered front
+        - all windows of application ordered to front of other apps' windows
         - main menu appeared
         - *key window* becomes focused
       + Source application
         - key window titlebar becomes gray
         - main menu disappeared
    2. Action calls
+      1) Click on NOT docked app icon
+         - processEvent:                 - XGServerEvent.m
+           - handleButtonPress()         - event.c
+             - appIconMouseDown()        - appicon.c
+               - iconDblClick()          - appicon.c
+                 - wUnhideApplication()  - actions.c
+      2) Click on docked app icon
+         - processEvent:                 - XGServerEvent.m
+           - handleButtonPress()         - event.c
+             - iconMouseDown()           - dock.c
+               - iconDblClick()          - dock.c
+                 - wUnhideApplication()  - actions.c
    3. Bugs
       - 
 ** Switch between applications with 'Cmd-Tab' key equivalent
@@ -288,15 +303,27 @@ There are several user actions which triggers focus switch:
    3. Bugs
       - 
 ** Window/panel close
-   - initiated by application (user selects menu item, use keyboard shortcuts);
-   - initiated by WM (titlebbar "Close"/"Kill" button click);
-   - GNUstep application deactivation: main menu, some panels.
-
-   1. Other app window exists - next app window becomes focused
-   2. Last window - main menu receives input focus
+   1. Desired behaviour
+      * While other app window exists 
+        - GNUstep: next app window becomes focused
+        - X11: previously focused window becomes focused (even if it's other application) (??!!)
+      * Last window 
+        - GNUstep: main menu receives input focus
+        - X11: previously focused window of other application becomes focused
+   2. Action calls
+      1) Closed by WM (titlebbar "Close"/"Kill" button click);
+         - handleButtonPress()		- event.c
+           - buttonMouseDown()		- framewin.c
+             - windowCloseClick()	- window.c
+               - wClientSendProtocol()	- window.c [sends DELETE_WINDOW atom to client window]
+      2) Closed by application (user selects menu item, use keyboard shortcuts, main menu and panels hiding).
+         - handleUnmapNotify()          - event.c
+           - wUnmanageWindow()		- window.c
+   3. Bugs
+      - 
+** Miniaturize/deminiaturize window (with mouse or keyboard).
+** Hide/unhide application (with mouse or keyboard).
 ** Application quit
    1. Previous app with window opened
    2. Previous app menu-only
-** Miniaturize/deminiaturize window (with mouse or keyboard).
-** Hide/unhide application (with mouse or keyboard).
 ** Workspace switch
