@@ -225,7 +225,7 @@ There are several user actions which triggers focus switch:
 
 *Target* - application or window that becomes active or focused.
 
-** Window click
+** TODO Window click
    1. Desired behaviour
       + Target application:
         - clicked window titlebar becomes black
@@ -269,7 +269,7 @@ There are several user actions which triggers focus switch:
       + Target application
         - all windows of application ordered to front of other apps' windows
         - main menu appeared
-        - *key window* becomes focused
+        - *key window* becomes focused (WApplication->last_focused)
       + Source application
         - key window titlebar becomes gray
         - main menu disappeared
@@ -289,10 +289,15 @@ There are several user actions which triggers focus switch:
    3. Bugs
       - 
 ** Switch between applications with 'Cmd-Tab' key equivalent
+   1. Desired behaviour
+      - identical to "Appicon double-click"
+   2. Action calls
+   3. Bugs
+      - 
 ** Window/panel open
    1. Desired behaviour
       Events: application start, windows creation, Open/Save dialogs, alert panels.
-      - opened window/panel becmes focused
+      - opened window/panel becomes focused
       - main menu appears
    2. Action calls
       - handleMapRequest()           - event.c
@@ -302,11 +307,10 @@ There are several user actions which triggers focus switch:
             - wWindowUnfocus()       - window.c
    3. Bugs
       - 
-** Window/panel close
+** TODO Window/panel close
    1. Desired behaviour
       * While other app window exists 
-        - GNUstep: next app window becomes focused
-        - X11: previously focused window becomes focused (even if it's other application) (??!!)
+        - next app window becomes focused
       * Last window 
         - GNUstep: main menu receives input focus
         - X11: previously focused window of other application becomes focused
@@ -320,7 +324,9 @@ There are several user actions which triggers focus switch:
          - handleUnmapNotify()          - event.c
            - wUnmanageWindow()		- window.c
    3. Bugs
-      - 
+      + For X11 applications: previously focused window becomes focused even
+        if other app windows exist. Should focus next application window.
+        
 ** Miniaturize/deminiaturize window (with mouse or keyboard).
 ** Hide/unhide application (with mouse or keyboard).
 ** Application quit
