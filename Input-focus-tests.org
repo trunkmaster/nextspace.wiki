@@ -5,7 +5,7 @@
 *Target* - application or window that becomes active or focused.
 
 ** TODO Window click
-   1. Desired behaviour
+**** Desired behaviour
       + Target application:
         - clicked window titlebar becomes black
         - clicked window ordered front (other app windows should at the old level)
@@ -15,7 +15,7 @@
       + Source application:
         - previously focused window titlebar becomes gray
         - main menu disappeared
-   2. Action calls
+**** Action calls
       1) Click on window decorations (title and resize bars).
          - handleButtonPress()          - event.c
            - *desc->handle_mousedown(); - event.c
@@ -40,14 +40,14 @@
            - wSetFocusTo()              - actions.c
              - wWindowFocus()           - window.c
              - wWindowUnfocus()         - window.c
-   3. Bugs
+**** Bugs
       + If GNUstep app non-key window was clicked inside, previsous key window is raised.
         Possible cause of a problem: window click activates application (-activateIgnoringOtherApps:).
         This leads to ordering front all application windows. It is correct for appicon double-clicking
         but not for clicking inside window.
         Possible solution: send TAKE_FOCUS to clicked window and then pass click to window.
 ** DONE Appicon double-click
-   1. Desired behaviour
+**** Desired behaviour
       + Target application
         - all windows of application ordered to front of other apps' windows
         - main menu appeared
@@ -55,7 +55,7 @@
       + Source application
         - key window titlebar becomes gray
         - main menu disappeared
-   2. Action calls
+**** Action calls
       1) Click on NOT docked app icon
          - processEvent:                 - XGServerEvent.m
            - handleButtonPress()         - event.c
@@ -68,29 +68,29 @@
              - iconMouseDown()           - dock.c
                - iconDblClick()          - dock.c
                  - wUnhideApplication()  - actions.c
-   3. Bugs
+**** Bugs
       - 
 ** DONE Window/panel open
-   1. Desired behaviour
+**** Desired behaviour
       Events: application start, windows creation, Open/Save dialogs, alert panels.
       - opened window/panel becomes focused
       - main menu appears
-   2. Action calls
+**** Action calls
       - handleMapRequest()           - event.c
         - wManageWindow              - window.c
           - wSetFocusTo()            - actions.c
             - wWindowFocus()         - window.c
             - wWindowUnfocus()       - window.c
-   3. Bugs
+**** Bugs
       - 
 ** TODO Window/panel close
-   1. Desired behaviour
+**** Desired behaviour
       * While other app window exists 
         - next app window becomes focused
       * Last window 
         - GNUstep: main menu receives input focus
         - X11: previously focused window of other application becomes focused
-   2. Action calls
+**** Action calls
       1) Closed by WM (titlebbar "Close"/"Kill" button click);
          - handleButtonPress()		- event.c
            - buttonMouseDown()		- framewin.c
@@ -99,46 +99,50 @@
       2) Closed by application (user selects menu item, use keyboard shortcuts, main menu and panels hiding).
          - handleUnmapNotify()          - event.c
            - wUnmanageWindow()		- window.c
-   3. Bugs
+**** Bugs
       + For X11 applications: previously focused window becomes focused even
         if other app windows exist. Should focus next application window.
 ** TODO Miniaturize/deminiaturize window (with mouse or keyboard).
-   1. Desired behaviour - the same as "Window/panel close"
-   2. Action calls
-   3. Bugs
-      + For X11 applications: previously focused window becomes focused even
-        if other app windows exist. Should focus next application window.        
+**** Desired behaviour
+     The same as in "Window/panel close" test
+**** Action calls
+**** Bugs
+     + For X11 applications: previously focused window becomes focused even
+       if other app windows exist. Should focus next application window.        
 ** Hide application (with mouse or keyboard)
-   1. Desired behaviour
-      - all windows are unmapped
-      - previously focused window of other application becomes focused
-   2. Action calls
-      1) Key press (Cmd-h)
-         - handleKeyPress()		- event.c
-           - [GNUstep] XSendEvent(KeyPressMask)
-           - [X11] wHideApplication()	- actions.c
-      2) Left titlebar button right-click
-         - windowIconifyClick()		- window.c
-           - [GNUstep] wClientSendProtocol(w_global.atom.gnustep.wm_hide_app)
-           - [X11] wHideApplication()	- actions.c
-      3) "Hide" menu item
-         - hideApplication:		- XGServerWindow.m
-           - _sendRoot:::::::		- XGServerWindow.m
-             - XSendEvent()		_WINDOWMAKER_WM_FUNCTION_ATOM, WMFHideApplication
-         - handleClientMessage()	- event.c
-           - wHideApplication()		- actions.c
-   3. Bugs
+**** Desired behaviour
+     - all windows are unmapped
+     - previously focused window of other application becomes focused
+**** Action calls
+     1) Key press (Cmd-h)
+        - handleKeyPress()		- event.c
+          - [GNUstep] XSendEvent(KeyPressMask)
+          - [X11] wHideApplication()	- actions.c
+     2) Left titlebar button right-click
+        - windowIconifyClick()		- window.c
+          - [GNUstep] wClientSendProtocol(w_global.atom.gnustep.wm_hide_app)
+          - [X11] wHideApplication()	- actions.c
+     3) "Hide" menu item
+        - hideApplication:		- XGServerWindow.m
+          - _sendRoot:::::::		- XGServerWindow.m
+            - XSendEvent()		_WINDOWMAKER_WM_FUNCTION_ATOM, WMFHideApplication
+        - handleClientMessage()		- event.c
+          - wHideApplication()		- actions.c
+**** Bugs
       - 
 ** Switch between applications with 'Cmd-Tab' key equivalent
-   1. Desired behaviour - identical to "Appicon double-click"
-   2. Action calls
-   3. Bugs
-      - 
+**** Desired behaviour
+     Identical to "Appicon double-click"
+**** Action calls
+**** Bugs
+     - 
 ** Application quit
-   1. Desired behaviour
-      * Previous app with window opened
-      * Previous app menu-only
-   2. Action calls
+**** Desired behaviour
+     - Previous app with window opened
+     - Previous app menu-only
+**** Action calls
       - handleDestroyNotify()		- event.c [?]
         - wApplicationDestroy()		- application.c
 ** Workspace switch
+**** Desired behaviour
+**** Action calls
