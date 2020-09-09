@@ -10,7 +10,7 @@ As far as I know, there are several modifiers usage styles:
 On Linux there are some applications that has it's own keyboard usage style (Emacs,
 Blender, Maya). Usually it's applications that not bound to specific DE.
 
-This obvious that I need to use keyboard modifiers with respect to as much as
+This is obvious that I need to use keyboard modifiers with respect to as much as
 possible application usage styles.
 
 In this part of documentation I want to define some rules for applications
@@ -45,7 +45,7 @@ if no free letters for Command modifier shortcuts.
 
 *Control, Shift*
 
-This keys has the same meaning everywhere.
+This keys have the same meaning everywhere.
 
 ** Special modifiers
 
@@ -70,8 +70,7 @@ symbol. For instance typing Compose followed by ~ and then n will insert ñ."
 - Actions in application uses Command modifier for keyboard alternatives.
 - Window management actions called with Alternate modifier (except some shortcuts described in [[https://github.com/trunkmaster/nextspace/wiki/Keyboard#reserved-shortcuts-for-workspace][Reserved shortcuts for Workspace]]).
 - X Window applications usually uses CUA standard (Control or Ctrl modifier).
-- If you plan to use Alternate as key modifier for shortcut in your application,
-please check if this shortcut is not used for window management functions.
+- If you plan to use Alternate as key modifier for shortcut in your application, please check if this shortcut is not used for window management functions.
 
 * Reserved keyboard shortcuts
 
