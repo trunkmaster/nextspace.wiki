@@ -7,4 +7,4 @@
 + [[https://github.com/trunkmaster/nextspace/wiki/Workspace-internals][Workspace internals]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Mouse-actions][Mouse actions]]
   - [[https://github.com/trunkmaster/nextspace/wiki/Keyboard-shortcuts][Keyboard shortcuts]]
-  - [[https://github.com/trunkmaster/nextspace/wiki/Input-focus.org][Input focus]]
+  - [[https://github.com/trunkmaster/nextspace/wiki/Input-focus][Input focus]]
