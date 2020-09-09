@@ -3,8 +3,9 @@ This page is dedicated to description of input focus management problems, findin
 # Focus Handling Concepts
 
 ## Definitions
-**Focused window** - window with titlebar of black color and white title text. _Focused window_ 
-receives keyboard input. In OpenStep focused window often referred as _key window_.
+**Focused window** - window with titlebar of black color and white title text. 
+_Focused window_ receives keyboard input. In OpenStep focused window often referred 
+as _key window_.
 
 **Main menu** - separate window that represents vertically aligned menu items with titlebar 
 and application name on it. Only GNUstep applications have _main menu_. Other application
@@ -14,12 +15,15 @@ toolkits use concept of in-window menu (menu bar).
 For GNUstep - application that has _main menu_ visible on screen.
 
 **WM** - window manager, part of Workspace application that responsible for various 
-window management tasks (draws titlebar and resizebar, application icons, dock, workspaces etc).
+window management tasks (draws titlebar and resizebar, application icons, dock, 
+workspaces etc).
 
 Here I describe desired behavior of focus management part of _WM_.
-1. If there's no application to focus - Workspace should grab focus - Workspace's _main menu_ should become visible.
+1. If there's no application to focus - Workspace should grab focus - Workspace's 
+_main menu_ should become visible.
 2. If last application window was closed:
-    - GNUstep: _main menu_ stays on screen, application is active no matter what application was focused before;
+    - GNUstep: _main menu_ stays on screen, application is active no matter what 
+application was focused before;
     - Xlib: focus switches to previously active application.
 3. If application opens window or attention panel - focus switches to that window/panel.
 
@@ -222,44 +226,3 @@ There are several user actions which triggers focus switch:
    workspace.c: `wWorkspaceForceChange()`
 
 
-# Actions teardown
-1. Click on window decorations (title and resize bars).
-   - handleButtonPress()          - event.c
-     - *desc->handle_mousedown(); - event.c
-       - titlebarMouseDown()      - window.c
-         - wSetFocusTo()          - actions.c
-           - wWindowFocus()       - window.c
-           - wWindowUnfocus()     - window.c
-         - wRaiseFrame()
-
-2. Click inside window (contents managed by the application).
-   - handleButtonPress()
-     - *desc->handle_mousedown(); - event.c
-       - frameMouseDown()         - window.c
-         - wSetFocusTo()          - actions.c
-           - wWindowFocus()       - window.c
-           - wWindowUnfocus()     - window.c
-         - wRaiseFrame()
-   Click inside GNUstep window is not handled by WM.
-   - handleMapRequest()           - event.c:632
-     - wSetFocusTo()              - actions.c
-       - wWindowFocus()           - window.c
-       - wWindowUnfocus()         - window.c
-
-3. Window/panel opening (application start, windows creation, Open/Save dialogs, alert panels).
-   - handleMapRequest()           - event.c
-     - wManageWindow              - window.c
-       - wSetFocusTo()            - actions.c
-         - wWindowFocus()         - window.c
-         - wWindowUnfocus()       - window.c
-       
-4. Window/panel closing:
-   - initiated by application (user selects menu item, use keyboard shortcuts);
-   - initiated by WM (titlebbar "Close"/"Kill" button click);
-   - GNUstep application deactivation: main menu, some panels.
-5. Double-click on application icon (in Dock or Icon Yard).
-6. Switch between applications with 'Cmd-Tab' key equivalent.
-7. Miniaturize/deminiaturize window (with mouse or keyboard).
-8. Hide/unhide application (with mouse or keyboard).
-9. Shade/unshade window (with mouse or keyboard).
-10. Workspace switch.
