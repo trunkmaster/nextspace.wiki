@@ -4,7 +4,7 @@
 
 *Target* - application or window that becomes active or focused.
 
-** TODO Window click
+** DONE Window click
 **** Desired behaviour
      + Target application:
        - clicked window titlebar becomes black
@@ -41,12 +41,10 @@
             - wWindowFocus()           - window.c
             - wWindowUnfocus()         - window.c
 **** Bugs
-     + If GNUstep app non-key window was clicked inside, previsous key window is raised.
-       Possible cause of a problem: window click activates application (-activateIgnoringOtherApps:).
-       This leads to ordering front all application windows. It is correct for appicon double-clicking
-       but not for clicking inside window.
-       Possible solution: send TAKE_FOCUS to clicked window and then pass click to window.
-       Solution: [NSWindow makeKeyAndOrderFront:] calls [NSApp unhide:] without check if app is hidden.
+     + If GNUstep app non-key window was clicked inside, previsous key window raises and focus flickers.
+       Possible cause: window click activates application (-activateIgnoringOtherApps:). This leads to ordering front all application windows. It is correct for appicon double-clicking but not
+       for clicking inside window. 
+       Solution: [NSWindow makeKeyAndOrderFront:] calls [NSApp unhide:] (-activateIgnoringOtherApps: is called) before key and main window was set.
 ** DONE Appicon double-click
 **** Desired behaviour
       + Target application
@@ -101,8 +99,10 @@
          - handleUnmapNotify()          - event.c
            - wUnmanageWindow()		- window.c
 **** Bugs
-      + For X11 applications: previously focused window becomes focused even
-        if other app windows exist. Should focus next application window.
+     + For X11 applications: previously focused window becomes focused even
+       if other app windows exist. Should focus next application window.
+     + GNUstep: if perviously focused windows is other app's window and available
+       current app's window is shaded - focus goes to other app's window.
 ** TODO Appicon right-click menu
 **** Desired behaviour
      + GNUstep appicon
