@@ -104,7 +104,7 @@
        if other app windows exist. Should focus next application window.
      + GNUstep: if perviously focused windows is other app's window and available
        current app's window is shaded - focus goes to other app's window.
-** TODO Appicon right-click menu
+** DONE Appicon right-click menu
 **** Desired behaviour
      + GNUstep appicon
        - main menu appears without focus switch, app activation or unhiding.
@@ -113,11 +113,28 @@
          No focus switch, app activation or unhiding.
 **** Action calls
       1) GNUstep appicon
-         - 
+         - [NSIconWindow rightMouseDown]			- NSApplication.m
+           - [NSMenu popUpContextMenu:withEvent:forView:]
+         - handleMapRequest()					- event.c
+           - wManageWindow()					- window.c
       2) X11 appicon
-         - handleButtonPress()		- event.c
+         - handleButtonPress()					- event.c
 **** Bugs
       + Hidden GNUstep application activates with blacked "Hide" menu item.
+        Fixed: wManageWindow() called on MapRequest of transient menu window
+        calls wUnhideApplication(). Since GNUstep app handles this case,
+        wUnhideApplication() call was disabled for GNUstep applications.
+** DONE Open window via right-click menu of hidden GNUstep app
+**** Desired behaviour
+       - window opened focused
+       - aplication displays hidden windows, focus stays on window desired for
+         this action
+**** Action calls
+     Actions from "Appicon right-click menu" plus actions from "Window/panel open".
+**** Bugs
+      + When window/panel ordered front key (focused) window incorrect - window
+        then was key before hide instead newly opened.
+        Fixed: do not call WM's wUnhideApplication() for GNUstep apps.
 ** TODO Miniaturize/deminiaturize window (with mouse or keyboard).
 **** Desired behaviour
      The same as in "Window/panel close" test
