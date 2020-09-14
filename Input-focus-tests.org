@@ -83,7 +83,7 @@
             - wWindowUnfocus()       - window.c
 **** Bugs
       - N/A
-** TODO Window/panel close
+** DONE Window/panel close
 **** Desired behaviour
       * While other app window exists 
         - next app window becomes focused
@@ -100,7 +100,7 @@
          - handleUnmapNotify()          - event.c
            - wUnmanageWindow()		- window.c
 **** Bugs
-     + For X11 applications: previously focused window becomes focused even
+     + *[FIXED]* For X11 applications: previously focused window becomes focused even
        if other app windows exist. Should focus next application window.
      + *[FIXED]* GNUstep: if perviously focused windows is other app's window and available
        current app's window is shaded - focus goes to other app's window.
