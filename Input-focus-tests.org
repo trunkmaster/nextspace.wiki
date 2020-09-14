@@ -41,7 +41,7 @@
             - wWindowFocus()           - window.c
             - wWindowUnfocus()         - window.c
 **** Bugs
-     + [FIXED] If GNUstep app non-key window was clicked inside, previsous key window raises and focus flickers.
+     + *[FIXED]* If GNUstep app non-key window was clicked inside, previsous key window raises and focus flickers.
        Possible cause: window click activates application (-activateIgnoringOtherApps:). This leads to ordering front all application windows. It is correct for appicon double-clicking but not
        for clicking inside window. 
        Solution: [NSWindow makeKeyAndOrderFront:] calls [NSApp unhide:] (-activateIgnoringOtherApps: is called) before key and main window was set.
@@ -120,7 +120,7 @@
       2) X11 appicon
          - handleButtonPress()					- event.c
 **** Bugs
-      + [FIXED] Hidden GNUstep application activates with blacked "Hide" menu item.
+      + *[FIXED]* Hidden GNUstep application activates with blacked "Hide" menu item.
         Fixed: wManageWindow() called on MapRequest of transient menu window
         calls wUnhideApplication(). Since GNUstep app handles this case,
         wUnhideApplication() call was disabled for GNUstep applications.
