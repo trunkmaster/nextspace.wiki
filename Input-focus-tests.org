@@ -41,7 +41,7 @@
             - wWindowFocus()           - window.c
             - wWindowUnfocus()         - window.c
 **** Bugs
-     + If GNUstep app non-key window was clicked inside, previsous key window raises and focus flickers.
+     + [FIXED] If GNUstep app non-key window was clicked inside, previsous key window raises and focus flickers.
        Possible cause: window click activates application (-activateIgnoringOtherApps:). This leads to ordering front all application windows. It is correct for appicon double-clicking but not
        for clicking inside window. 
        Solution: [NSWindow makeKeyAndOrderFront:] calls [NSApp unhide:] (-activateIgnoringOtherApps: is called) before key and main window was set.
@@ -69,7 +69,7 @@
                - iconDblClick()          - dock.c
                  - wUnhideApplication()  - actions.c
 **** Bugs
-      - 
+      - N/A
 ** DONE Window/panel open
 **** Desired behaviour
       Events: application start, windows creation, Open/Save dialogs, alert panels.
@@ -82,7 +82,7 @@
             - wWindowFocus()         - window.c
             - wWindowUnfocus()       - window.c
 **** Bugs
-      - 
+      - N/A
 ** TODO Window/panel close
 **** Desired behaviour
       * While other app window exists 
@@ -102,7 +102,7 @@
 **** Bugs
      + For X11 applications: previously focused window becomes focused even
        if other app windows exist. Should focus next application window.
-     + GNUstep: if perviously focused windows is other app's window and available
+     + *[FIXED]* GNUstep: if perviously focused windows is other app's window and available
        current app's window is shaded - focus goes to other app's window.
 ** DONE Appicon right-click menu
 **** Desired behaviour
@@ -120,7 +120,7 @@
       2) X11 appicon
          - handleButtonPress()					- event.c
 **** Bugs
-      + Hidden GNUstep application activates with blacked "Hide" menu item.
+      + [FIXED] Hidden GNUstep application activates with blacked "Hide" menu item.
         Fixed: wManageWindow() called on MapRequest of transient menu window
         calls wUnhideApplication(). Since GNUstep app handles this case,
         wUnhideApplication() call was disabled for GNUstep applications.
@@ -132,7 +132,7 @@
 **** Action calls
      Actions from "Appicon right-click menu" plus actions from "Window/panel open".
 **** Bugs
-      + When window/panel ordered front key (focused) window incorrect - window
+      + [FIXED] When window/panel ordered front key (focused) window incorrect - window
         then was key before hide instead newly opened.
         Fixed: do not call WM's wUnhideApplication() for GNUstep apps.
 ** TODO Miniaturize/deminiaturize window (with mouse or keyboard).
@@ -141,7 +141,7 @@
 **** Action calls
 **** Bugs
      + For X11 applications: previously focused window becomes focused even
-       if other app windows exist. Should focus next application window.        
+       if other app windows exist. Should focus next application window.
 ** Hide application (with mouse or keyboard)
 **** Desired behaviour
      - all windows are unmapped
@@ -162,13 +162,7 @@
         - handleClientMessage()		- event.c
           - wHideApplication()		- actions.c
 **** Bugs
-      - 
-** Switch between applications with 'Cmd-Tab' key equivalent
-**** Desired behaviour
-     Identical to "Appicon double-click"
-**** Action calls
-**** Bugs
-     - 
+      - N/A
 ** Application quit
 **** Desired behaviour
      1) Previously active app has opened window
@@ -177,6 +171,16 @@
 **** Action calls
       - handleDestroyNotify()		- event.c [?]
         - wApplicationDestroy()		- application.c
+**** Bugs
+     - N/A
+** Switch between applications with 'Cmd-Tab' key equivalent
+**** Desired behaviour
+     Identical to "Appicon double-click"
+**** Action calls
+**** Bugs
+     - N/A
 ** Workspace switch
 **** Desired behaviour
 **** Action calls
+**** Bugs
+     - N/A
