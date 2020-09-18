@@ -135,17 +135,23 @@
       + [FIXED] When window/panel ordered front key (focused) window incorrect - window
         then was key before hide instead newly opened.
         Fixed: do not call WM's wUnhideApplication() for GNUstep apps.
-** TODO Miniaturize/deminiaturize window (with mouse or keyboard).
+** DONE Miniaturize/deminiaturize window (with mouse or keyboard).
 **** Desired behaviour
      The same as in "Window/panel close" test
 **** Action calls
+     - handleButtonPress()		- event.c
+       - buttonMouseDown()		- framewin.c
+         - wIconifyWindow()		- actions.c
+           - wClientSetState()		- client.c
+           - wSetFocusTo()		- actions.c
 **** Bugs
-     + For X11 applications: previously focused window becomes focused even
+     + *[FIXED]* For X11 applications: previously focused window becomes focused even
        if other app windows exist. Should focus next application window.
 ** Hide application (with mouse or keyboard)
 **** Desired behaviour
      - all windows are unmapped
      - previously focused window of other application becomes focused
+     - Workspace application should hide all windows except main menu
 **** Action calls
      1) Key press (Cmd-h)
         - handleKeyPress()		- event.c
