@@ -168,7 +168,11 @@
         - handleClientMessage()		- event.c
           - wHideApplication()		- actions.c
 **** Bugs
-      - N/A
+      - Workspace should hide all windows exept main menu if no other
+        applications available.
+      - For application that has windows on different workspaces: 
+        - on uhide those windows become visible which belongs to this workspace;
+        - on workspace switch unhidden (before) windows should be visible.
 ** Application quit
 **** Desired behaviour
      1) Previously active app has opened window
