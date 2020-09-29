@@ -83,7 +83,7 @@
             - wWindowUnfocus()       - window.c
 **** Bugs
       - N/A
-** DONE Window/panel close
+** TODO Window/panel close
 **** Desired behaviour
       * While other app window exists 
         - next app window becomes focused
@@ -104,6 +104,7 @@
        if other app windows exist. Should focus next application window.
      + *[FIXED]* GNUstep: if perviously focused windows is other app's window and available
        current app's window is shaded - focus goes to other app's window.
+     - If next focused window is on different workspace - switch to it.
 ** DONE Appicon right-click menu
 **** Desired behaviour
      + GNUstep appicon
@@ -147,7 +148,7 @@
 **** Bugs
      + *[FIXED]* For X11 applications: previously focused window becomes focused even
        if other app windows exist. Should focus next application window.
-** Hide application (with mouse or keyboard)
+** TODO Hide application (with mouse or keyboard)
 **** Desired behaviour
      - all windows are unmapped
      - previously focused window of other application becomes focused
@@ -168,9 +169,9 @@
         - handleClientMessage()		- event.c
           - wHideApplication()		- actions.c
 **** Bugs
-      - Workspace should hide all windows exept main menu if no other
+      + *[FIXED]* Workspace should hide all windows exept main menu if no other
         applications available.
-      - For application that has windows on different workspaces: 
+      - *[FIXED]* For application that has windows on different workspaces: 
         - on uhide those windows become visible which belongs to this workspace;
         - on workspace switch unhidden (before) windows should be visible.
 ** Application quit
