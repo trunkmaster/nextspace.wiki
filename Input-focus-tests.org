@@ -147,7 +147,7 @@
 **** Bugs
      + *[FIXED]* For X11 applications: previously focused window becomes focused even
        if other app windows exist. Should focus next application window.
-** TODO Hide application (with mouse or keyboard)
+** DONE Hide application (with mouse or keyboard)
 **** Desired behaviour
      - all windows are unmapped
      - previously focused window of other application becomes focused
@@ -173,13 +173,13 @@
       + *[FIXED]* For application that has windows on different workspaces: 
         - on uhide those windows become visible which belongs to this workspace;
         - on workspace switch unhidden (before) windows should be visible.
-      - Workspace becomes unhidden if main menu received WM_TAKE_FOCUS atom.
-        Focus request sent in a response to wSetFocusTo() call where window
-        parameter is NULL.
+      + *[FIXED]*(back-art + Workspace) Workspace becomes unhidden if main menu 
+        received WM_TAKE_FOCUS atom. Focus request sent in a response to 
+        wSetFocusTo() call where window parameter is NULL.
 ** Application quit
 **** Desired behaviour
      1) Previously active app has opened window
-     2) Previously active app has minimized window 
+     2) Previously active app has minimized window
      3) Previously active app is menu-only
 **** Action calls
       - handleDestroyNotify()		- event.c [?]
