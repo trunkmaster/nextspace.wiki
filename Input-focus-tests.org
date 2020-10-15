@@ -196,4 +196,8 @@
 **** Desired behaviour
 **** Action calls
 **** Bugs
-     - If next focused window is on different workspace - switch to it.
+     - X11: if next focused window is on different workspace - switch to it.
+     - GNUstep: if next focused window is on different workspace - switch to it.
+       Needs changes in GNUstep: 
+       - synchronize visibility state between X11/AppKit;
+       - hold workspace number in NSWindow to be able check current workspace.
