@@ -208,6 +208,8 @@
        Needs changes in GNUstep: 
        - synchronize visibility state between X11/AppKit;
        - hold workspace number in NSWindow to be able check current workspace.
+     - On workspace switch due to window close focused window may stay below
+       other window.
 ** TODO Menu items autoenabling
 **** Bugs
    - Workspace menu visible on empty workspace should not have enabled items
