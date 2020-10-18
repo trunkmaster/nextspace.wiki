@@ -176,7 +176,7 @@
       + *[FIXED]*(back-art + Workspace) Workspace becomes unhidden if main menu 
         received WM_TAKE_FOCUS atom. Focus request sent in a response to 
         wSetFocusTo() call where window parameter is NULL.
-** TODO Application quit
+** DONE Application quit
 **** Desired behaviour
      1) Previously active app has opened window
      2) Previously active app has minimized window
@@ -185,9 +185,9 @@
       - handleDestroyNotify()		- event.c [?]
         - wApplicationDestroy()		- application.c
 **** Bugs
-     - GNUstep menu-only application doesn't receive focus if it's
+     - *[FIXED]* GNUstep menu-only application doesn't receive focus if it's
        previous application to just closed one in focus list.
-     - If application opened in workspace 1 was activated after switch from
+     - *[FIXED]* If application opened in workspace 1 was activated after switch from
        workspace 2 (were Workspace was active), closing the application on
        workspace 1 lead to switching to workspace 2.
 ** Switch between applications with 'Cmd-Tab' key equivalent
@@ -210,6 +210,6 @@
    - Workspace menu visible on empty workspace should not have enabled items
      which correspond to NSFirstResponder.
      For example, we have File Viewer opened on workspace 1. Next we
-     have made switch to empty workspace 2. Menu item "File->New Folder"
+     make switch to empty workspace 2. Menu item "File->New Folder"
      must be disabled because File Viewer was left on workspace 1 and is
      out of user's focus.
