@@ -203,13 +203,13 @@
 **** Desired behaviour
 **** Action calls
 **** Bugs
-     - X11: if next focused window is on different workspace - switch to it.
-     - GNUstep: if next focused window is on different workspace - switch to it.
-       Needs changes in GNUstep: 
-       - synchronize visibility state between X11/AppKit;
-       - hold workspace number in NSWindow to be able check current workspace.
-     - On workspace switch due to window close focused window may stay below
-       other window.
+     - *[FIXED]* X11: if next focused window is on different workspace - switch to it.
+     - *[FIXED]* GNUstep: if next focused window is on different workspace - switch to it.
+     - Focused window might stay below other window after switch. 
+       Actually this is a GNUstep's problem. It raises windows on application activation. 
+       Test to reproduce:
+       - 2 application should be opened and active on different workspace; 
+       - on switch fading workspace name is not visible because covered by app windows.
 ** TODO Menu items autoenabling
 **** Bugs
    - Workspace menu visible on empty workspace should not have enabled items
