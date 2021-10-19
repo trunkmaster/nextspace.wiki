@@ -5,7 +5,9 @@ Disclaimer: NEXTSPACE is still in active development. Some steps in this guide m
 Stay tuned, patient and hungry. :)
 #+END_QUOTE
 
-> NOTE: this guide describe build process of NEXTSPACE starting from 0.90 release. You may find old document [here](https://github.com/trunkmaster/nextspace/wiki/Build-Guide-0.85).
+#+BEGIN_QUOTE
+NOTE: this guide describe build process of NEXTSPACE starting from 0.90 release. You may find old document [here](https://github.com/trunkmaster/nextspace/wiki/Build-Guide-0.85).
+#+END_QUOTE
 
 * Install and build
 You don't need to have any installed NEXTSPACE packages to be able to build it. In other words: you can install NEXTSPACE on fresh system.
