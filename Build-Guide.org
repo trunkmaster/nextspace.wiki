@@ -42,11 +42,14 @@ Follow the the steps descibed below to build install and run NEXTSPACE:
 - libdispatch - Grand Central Dispatch multithreading library from Apple. Compiled sources from [[https://github.com/apple/swift-corelibs-libdispatch][Apple Swift repository]].
 - libfoundation - Apple Core Foundation library. Used by Workspace for WM data management, X11 events processing and notifications.
 - libobjc2 - [[https://github.com/gnustep/libobjc2][GNUstep Objective-C runtime]] with support of Objective-C 2.0.
-- libwraster - 
+- libwraster - raster image manipulation library. Used by Workspace and GNUstep Back.
 - nextspace-core - contains system related configuration files:
- * /etc - Xorg, linker (ld.so.conf.d), user shell profile (profile.d), UDisks2 (polkit and udev), home directory skeleton for newly created user;
- * /Library/Preferences - GNUstep configuration file;
- * /root - additional files for 'root' user. Essential for running Login application;
- * /usr/NextSpace - initial NEXTSPACE directory hierarchy with some configuration files.
-- nextspace-core-devel - contains prepared [[https://github.com/gnustep/tools-make][GNUstep Make]].
+ * OS configuration - Xorg, linker (ld.so.conf.d), user shell profile (profile.d), UDisks2 (polkit and udev), home directory skeleton for newly created user;
+ * Default GNUstep configuration files;
+ * Additional files for 'root' user. Essential for running Login application;
+ * Initial NEXTSPACE directory hierarchy with some configuration files;
+ * GNUstep services helper script;
+ * Boot screen theme (Plymouth);
+ * Mouse cursor theme.
+- nextspace-core-devel - NEXTSPACE-configured [[https://github.com/gnustep/tools-make][GNUstep Make]].
 - nextspace-gnustep - contains GNUstep libraries optimized for NEXTSPACE use and [[https://github.com/gnustep/apps-gorm][GORM]]. Version of GNUstep components represented in package name. For example, package nextspace-gnustep- *1.24.8* _ *0.24.1* -10.el7.centos.x86_64.rpm contains GNUstep Base *1.24.8*, GNUstep GUI and Back *0.24.1*.
