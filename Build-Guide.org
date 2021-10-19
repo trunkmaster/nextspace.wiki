@@ -14,28 +14,28 @@ Follow the the steps descibed below to build install and run NEXTSPACE:
  =# yum -y install git=
 2. Fetch sources from github:
 
- =$ git clone https://github.com/trunkmaster/nextspace.git=
+ =# git clone https://github.com/trunkmaster/nextspace.git=
 
- =$ cd nextspace=
+ =# cd nextspace=
 4. Build NEXTSPACE with commands:
 
- $ ~/nextspace/Packaging/RedHat/0.build_libraries.sh ~/nextspace
+ =# ~/nextspace/Packaging/RedHat/0.build_libraries.sh ~/nextspace=
 
- $ ~/nextspace/Packaging/RedHat/0.build_frameworks.sh ~/nextspace
+ =# ~/nextspace/Packaging/RedHat/0.build_frameworks.sh ~/nextspace=
 
- $ ~/nextspace/Packaging/RedHat/0.build_applications.sh ~/nextspace
+ =# ~/nextspace/Packaging/RedHat/0.build_applications.sh ~/nextspace=
 
  These commands install required dependencies, build and install NEXTSPACE RPM packages. NEXTSPACE's packages are placed into directory named by Linux distribution verasion (for example, "centos-7" for CentOS 7) under
  two subdirectories: NSDeveloper and NSUser. NSUser subdirectory conatains packages for NEXTSPACE desktop, NSDeveloper - packages that are needed for development of NEXTSPACE targeted applications.
 
 5. Start login panel service
 
- $ systemctl restart loginwindow
+ =# systemctl start loginwindow=
 
  Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
  If you need to start login panel automatically at system start, run the following command:
 
- $ sudo systemctl set-default graphical.target
+ =# systemctl set-default graphical.target=
 
 * Packages description
 
@@ -50,4 +50,3 @@ Follow the the steps descibed below to build install and run NEXTSPACE:
  * /usr/NextSpace - initial NEXTSPACE directory hierarchy with some configuration files.
 - nextspace-core-devel - contains prepared [[https://github.com/gnustep/tools-make][GNUstep Make]].
 - nextspace-gnustep - contains GNUstep libraries optimized for NEXTSPACE use and [[https://github.com/gnustep/apps-gorm][GORM]]. Version of GNUstep components represented in package name. For example, package nextspace-gnustep- *1.24.8* _ *0.24.1* -10.el7.centos.x86_64.rpm contains GNUstep Base *1.24.8*, GNUstep GUI and Back *0.24.1*.
-
