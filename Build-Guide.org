@@ -5,138 +5,49 @@ Disclaimer: NEXTSPACE is still in active development. Some steps in this guide m
 Stay tuned, patient and hungry. :)
 #+END_QUOTE
 
-* Available packages
-
-I've prepared some packages that are not part of NEXTSPACE. Although they are needed to compile NEXTSPACE from sources and run applications. Here is a brief description of them:
-- fresh LLVM and Clang (llvm-libs, clang-libs, clang)
-#+BEGIN_QUOTE
-    Note: CentOS Extras repository contains outdated version of clang - 3.4.2
-#+END_QUOTE
-- libdispatch - Grand Central Dispatch multithreading library from Apple. Compiled sources from [[https://github.com/apple/swift-corelibs-libdispatch][Apple Swift repository]].
-- libobjc2 - [[https://github.com/gnustep/libobjc2][GNUstep Objective-C runtime]] with support of Objective-C 2.0.
-- nextspace-core - contains system related files configuration files:
- * /etc - Xorg, linker (ld.so.conf.d), user shell profile (profile.d), UDisks2 (polkit and udev), home directory skeleton for newly created user;
- * /Library/Preferences - GNUstep configuration file;
- * /root - additional files for 'root' user. Essential for running Login application;
- * /usr/NextSpace - initial NEXTSPACE directory hierarchy with some configuration files.
-
-- nextspace-core-devel - contains prepared [[https://github.com/gnustep/tools-make][GNUstep Make]].
-- nextspace-gnustep (-devel) - contains patched GNUstep libraries and [[https://github.com/gnustep/apps-gorm][GORM]]. Version of GNUstep components represented in package name. For example, package nextspace-gnustep- *1.24.8* _ *0.24.1* -10.el7.centos.x86_64.rpm contains GNUstep Base *1.24.8*, GNUstep GUI and Back *0.24.1*.
-
 * Install and build
-** 1. Install NEXTSPACE
-Install NEXTSPACE as described in [[https://github.com/trunkmaster/nextspace/wiki/Install-Guide]["Install Guide"]] wiki page.
+You don't need to have any installed NEXTSPACE packages to be able to build it. In other words: you can install NEXTSPACE on fresh system.
 
-** 2. Prepare development environment
-
-Install the following development packages from the latest [[https://github.com/trunkmaster/nextspace/releases][NEXTSPACE release]] with =yum -y install=:
- - llvm-libs
- - clang-libs
- - clang
- - libdispatch-devel
- - libobjc2-devel
- - nextspace-core-devel
- - nextspace-gnustep-devel
-
-** 3. Build NEXTSPACE from git repository
+Follow the the steps descibed below to build install and run NEXTSPACE:
 1. Install =git= tool:
 
  =# yum -y install git=
-2. Log in as newly created user. And go to the directory where you want to place NEXTSPACE source code tree.
-3. Fetch sources from github:
+2. Fetch sources from github:
 
  =$ git clone https://github.com/trunkmaster/nextspace.git=
 
  =$ cd nextspace=
-4. Take this step if you want GNUstep libraries with fresh patches:
+4. Build NEXTSPACE with commands:
 
- - Install =patch= tool as =root=:
+ $ ~/nextspace/Packaging/RedHat/0.build_libraries.sh ~/nextspace
 
-   =# yum install patch=
+ $ ~/nextspace/Packaging/RedHat/0.build_frameworks.sh ~/nextspace
 
- - Go to directory with GNUstep sources inside NEXTSPACE cloned repository:
+ $ ~/nextspace/Packaging/RedHat/0.build_applications.sh ~/nextspace
 
-   =$ cd Libraries/gnustep=
+ These commands install required dependencies, build and install NEXTSPACE RPM packages. NEXTSPACE's packages are placed into directory named by Linux distribution verasion (for example, "centos-7" for CentOS 7) under
+ two subdirectories: NSDeveloper and NSUser. NSUser subdirectory conatains packages for NEXTSPACE desktop, NSDeveloper - packages that are needed for development of NEXTSPACE targeted applications.
 
- - Install required development packages as `root`:
+5. Start login panel service
 
-   =# yum install `grep "BuildRequires" nextspace-gnustep.spec | awk -c '{print $2}'`=
- 
- - Extract GNUstep sources, apply patches to gnustep-gui and gnustep-back
+ $ systemctl restart loginwindow
 
-   =$ tar zxvf gnustep-gui-0.25.0.tar.gz=
+ Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
+ If you need to start login panel automatically at system start, run the following command:
 
-   =$ patch -p0 < gnustep-gui-*.patch=
+ $ sudo systemctl set-default graphical.target
 
-   =$ tar zxvf gnustep-back-0.25.0.tar.gz=
+* Packages description
 
-   =$ patch -p0 < gnustep-back-*.patch=
- 
- - Build and install GNUstep GUI:
+- libdispatch - Grand Central Dispatch multithreading library from Apple. Compiled sources from [[https://github.com/apple/swift-corelibs-libdispatch][Apple Swift repository]].
+- libfoundation - Apple Core Foundation library. Used by Workspace for WM data management, X11 events processing and notifications.
+- libobjc2 - [[https://github.com/gnustep/libobjc2][GNUstep Objective-C runtime]] with support of Objective-C 2.0.
+- libwraster - 
+- nextspace-core - contains system related configuration files:
+ * /etc - Xorg, linker (ld.so.conf.d), user shell profile (profile.d), UDisks2 (polkit and udev), home directory skeleton for newly created user;
+ * /Library/Preferences - GNUstep configuration file;
+ * /root - additional files for 'root' user. Essential for running Login application;
+ * /usr/NextSpace - initial NEXTSPACE directory hierarchy with some configuration files.
+- nextspace-core-devel - contains prepared [[https://github.com/gnustep/tools-make][GNUstep Make]].
+- nextspace-gnustep - contains GNUstep libraries optimized for NEXTSPACE use and [[https://github.com/gnustep/apps-gorm][GORM]]. Version of GNUstep components represented in package name. For example, package nextspace-gnustep- *1.24.8* _ *0.24.1* -10.el7.centos.x86_64.rpm contains GNUstep Base *1.24.8*, GNUstep GUI and Back *0.24.1*.
 
-   =$ cd gnustep-gui-0.25.0=
-
-   =$ ./configure && make=
-
-   =$ su=
-
-   =# make install=
-
-   =# ldconfig=
-
-   =# exit=
- 
- - Build and install GNUstep Back:
-
-   =$ cd ../gnustep-back-0.25.0=
-
-   =$ ./configure --enable-server=x11 --enable-graphics=art --with-name=art=
-
-   =$ make=
-
-   =$ su=
-
-   =# make fonts=no install=
-
-   =# ldconfig=
-
-   =# exit=
-6. Install BuildRequires packages listed in 'nextspace-frameworks.spec' inside Frameworks subdir:
-
- =# su=
-
- =# cd <directory with nextspace sources/>Frameworks=
-
- =# yum -y install `grep "BuildRequires" nextspace-frameworks.spec | awk -c '{print $2}'`=
-
- =# exit=
-7. Build and install frameworks
-
- =$ cd Frameworks=
-
- =$ make=
-
- =$ su=
-
- =# make install=
-
- =# ldconfig=
-
-8. Install  BuildRequires packages listed in 'nextspace-desktop.spec' inside Applications subdir:
-
- =# yum -y install `grep "BuildRequires" nextspace-applications.spec | awk -c '{print $2}'`=
-
- =# exit=
-9. Build and install applications:
-
- =$ cd ../Applications=
-
- =$ make=
-
- =$ su=
-
- =# make install=
-10. Restart login panel service
-
- =# systemctl restart loginwindow=
-11. Xorg will be started and you should see Login panel. If not check your Xorg log (you may lack some drivers for your hardware).
