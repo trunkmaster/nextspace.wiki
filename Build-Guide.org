@@ -5,11 +5,11 @@ Disclaimer: NEXTSPACE is still in active development. Some steps in this guide m
 Stay tuned, patient and hungry. :)
 #+END_QUOTE
 
+* Install and build
 #+BEGIN_QUOTE
-NOTE: this guide describe build process of NEXTSPACE starting from 0.90 release. You may find old document [here](https://github.com/trunkmaster/nextspace/wiki/Build-Guide-0.85).
+NOTE: this guide describes build process of NEXTSPACE starting from 0.90 release. You may find old document [[https://github.com/trunkmaster/nextspace/wiki/Build-Guide-0.85)][here]].
 #+END_QUOTE
 
-* Install and build
 You don't need to have any installed NEXTSPACE packages to be able to build it. In other words: you can install NEXTSPACE on fresh system.
 
 Follow the the steps descibed below to build install and run NEXTSPACE:
@@ -29,8 +29,9 @@ Follow the the steps descibed below to build install and run NEXTSPACE:
 
  =# ~/nextspace/Packaging/RedHat/0.build_applications.sh ~/nextspace=
 
- These commands install required dependencies, build and install NEXTSPACE RPM packages. NEXTSPACE's packages are placed into directory named by Linux distribution verasion (for example, "centos-7" for CentOS 7) under
- two subdirectories: NSDeveloper and NSUser. NSUser subdirectory conatains packages for NEXTSPACE desktop, NSDeveloper - packages that are needed for development of NEXTSPACE targeted applications.
+ These commands install required dependencies, build and install NEXTSPACE RPM packages.
+
+ Built RPMs are placed into directory named by Linux distribution version (for example, "centos-7" for CentOS 7) under two subdirectories: NSDeveloper and NSUser. NSUser subdirectory conatains packages for NEXTSPACE desktop, NSDeveloper - packages that are needed for development of NEXTSPACE targeted applications.
 
 5. Start login panel service
 
