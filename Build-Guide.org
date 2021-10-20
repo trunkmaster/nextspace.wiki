@@ -25,15 +25,19 @@ Follow the the steps descibed below to build install and run NEXTSPACE:
 
  =# ~/nextspace/Packaging/RedHat/0.build_libraries.sh ~/nextspace=
 
- =# ~/nextspace/Packaging/RedHat/0.build_frameworks.sh ~/nextspace=
+ =# ~/nextspace/Packaging/RedHat/1.build_frameworks.sh ~/nextspace=
 
- =# ~/nextspace/Packaging/RedHat/0.build_applications.sh ~/nextspace=
+ =# ~/nextspace/Packaging/RedHat/2.build_applications.sh ~/nextspace=
 
  These commands install required dependencies, build and install NEXTSPACE RPM packages.
 
  Built RPMs are placed into directory named by Linux distribution version (for example, "centos-7" for CentOS 7) under two subdirectories: NSDeveloper and NSUser. NSUser subdirectory conatains packages for NEXTSPACE desktop, NSDeveloper - packages that are needed for development of NEXTSPACE targeted applications.
 
-5. Start login panel service
+5. Disable SELinux
+
+ Edit file `/etc/sysconfig/selinux` and replace line `SELINUX=enforcing` with `SELINUX=disabled`. Reboot to apply SELinux settings change.
+
+6. Start login panel service
 
  =# systemctl start loginwindow=
 
